@@ -1,0 +1,14 @@
+export const components=Object.freeze([
+ {id:'terrain.finite',capability:'terrain',entry:'procedural-terrains',variants:['finite']},
+ {id:'terrain.infinite',capability:'terrain',entry:'procedural-terrains/infinite',variants:['infinite']},
+ {id:'water.optics',capability:'water',entry:'procedural-terrains/water',variants:['legacy','realistic','volumetric','cinematic','stylized']},
+ {id:'clouds.volume',capability:'clouds',entry:'procedural-terrains/clouds',variants:['legacy','realistic']},
+ {id:'sky.scattering',capability:'sky',entry:'three/addons/objects/Sky.js',variants:['clear','haze','sunset']}
+].map(c=>Object.freeze({...c,backend:'webgl2',implementation:c.capability==='sky'?'three@0.185.1':'procedural-terrains@2.1.0',source:c.capability==='sky'?'https://github.com/mrdoob/three.js':'https://github.com/ZyFou/ProceduralTerrains',variants:Object.freeze(c.variants)})));
+export function findComponents(capability,{backend}={}){return components.filter(c=>c.capability===capability&&(!backend||c.backend===backend))}
+export function validateSelection(options={}){
+ const spec={terrain:'finite',water:'volumetric',clouds:'legacy',sky:'clear',seed:1337,...options};
+ for(const k of ['terrain','water','clouds','sky'])if(spec[k]!=='off'&&!findComponents(k).some(c=>c.variants.includes(spec[k])))throw new RangeError('Unknown '+k+' variant: '+spec[k]);
+ if(!Number.isSafeInteger(spec.seed)||spec.seed<0||spec.seed>0xffffffff)throw new RangeError('Seed must be uint32');
+ return Object.freeze(spec)
+}

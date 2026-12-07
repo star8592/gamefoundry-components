@@ -1,0 +1,4560 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-07T01:10:35.593Z",
+  "projects": [
+    {
+      "repo": "mrdoob/three.js",
+      "revision": "0f9ea4b144ce62dc49cc1a5be9e97f5b4d5af3d5",
+      "defaultBranch": "dev",
+      "license": "MIT",
+      "stars": 120506,
+      "updated": "2026-12-06T20:40:56Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "examples/jsm/objects/Sky.js",
+              "blob": "19203a2f53269dc7b356b3d797134d702204e4c7",
+              "bytes": 26214
+            },
+            {
+              "path": "examples/jsm/shaders/SubsurfaceScatteringShader.js",
+              "blob": "e4cbf26c1c2f2ed1ee8a9551c764387a64008b47",
+              "bytes": 3264
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "three",
+              "three/addons/objects/Sky.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "src/nodes/functions/VolumetricLightingModel.js",
+              "blob": "d654fcf4a2ede9141fc5e4eef6184b8ac05b4f95",
+              "bytes": 5775
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "../core/LightingModel.js",
+              "../core/PropertyNode.js",
+              "../tsl/TSLBase.js",
+              "../accessors/Position.js",
+              "../accessors/Camera.js",
+              "../utils/LoopNode.js",
+              "../display/ViewportDepthNode.js",
+              "../accessors/ModelNode.js",
+              "./BSDF/LTC.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "examples/jsm/generators/TerrainGenerator.js",
+              "blob": "d51055241602026a615fd48cab6e2c2576c3c193",
+              "bytes": 17934
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "three",
+              "three/webgpu",
+              "three/tsl",
+              "../math/ImprovedNoise.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "examples/jsm/objects/Water.js",
+              "blob": "c39e128de59ee3aa5f26e67c347bffec3adfc818",
+              "bytes": 13577
+            },
+            {
+              "path": "examples/jsm/objects/Water2.js",
+              "blob": "f9ea801e39942a6ae1c9c54e8cd663ecfcc35aaa",
+              "bytes": 11323
+            },
+            {
+              "path": "examples/jsm/objects/Water2Mesh.js",
+              "blob": "5c41ac497db5b4a59758d2ceb9547b018c50d8e6",
+              "bytes": 7230
+            },
+            {
+              "path": "examples/jsm/objects/WaterMesh.js",
+              "blob": "62d5877f733a7f7be83706e7eca1524529b4746d",
+              "bytes": 6762
+            },
+            {
+              "path": "examples/jsm/shaders/WaterRefractionShader.js",
+              "blob": "680c4ad5c7b6e9568db902879801683744ddfe45",
+              "bytes": 2046
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "three",
+              "three/addons/objects/Water.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "examples/jsm/generators/ForestGenerator.js",
+              "blob": "a22f0ad39f59d3a8e841e2ad43a1326e5b9c61d2",
+              "bytes": 12459
+            },
+            {
+              "path": "examples/jsm/generators/TreeGenerator.js",
+              "blob": "58a3c1a548b2aee93bb299284d390c112262c584",
+              "bytes": 13002
+            },
+            {
+              "path": "examples/jsm/helpers/OctreeHelper.js",
+              "blob": "b622fdd08ddc183a2d37668a27e1ff638b72c0c8",
+              "bytes": 2824
+            },
+            {
+              "path": "examples/jsm/math/Octree.js",
+              "blob": "b66bb46137d5debca6ad7859065357834c70cf0f",
+              "bytes": 18415
+            },
+            {
+              "path": "examples/jsm/shaders/SubsurfaceScatteringShader.js",
+              "blob": "e4cbf26c1c2f2ed1ee8a9551c764387a64008b47",
+              "bytes": 3264
+            },
+            {
+              "path": "examples/jsm/generators/city/StreetlightGenerator.js",
+              "blob": "833217ed253c4b8efbde45afe47366b02d6e68e4",
+              "bytes": 3793
+            },
+            {
+              "path": "examples/jsm/generators/city/StreetTreeGenerator.js",
+              "blob": "f5c8ea661fe6c180c9b24b845fb0376ddc96a21b",
+              "bytes": 9372
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "three",
+              "three/webgpu",
+              "three/tsl",
+              "../math/ImprovedNoise.js",
+              "../utils/BufferGeometryUtils.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/lights/DirectionalLightShadow.js",
+              "blob": "5c2b8243e5ac6e4c261742b43a3343064835c5d1",
+              "bytes": 609
+            },
+            {
+              "path": "src/lights/LightShadow.js",
+              "blob": "19cab60e5985f2b9e401ad1584c6c053042664ea",
+              "bytes": 10016
+            },
+            {
+              "path": "src/lights/PointLightShadow.js",
+              "blob": "6748fc91249f13fde1b218b29c510740ecd7fc9a",
+              "bytes": 567
+            },
+            {
+              "path": "src/lights/SpotLightShadow.js",
+              "blob": "5329a3eb25205cde0d0d46ae90707d386c46f99f",
+              "bytes": 1818
+            },
+            {
+              "path": "src/materials/ShadowMaterial.js",
+              "blob": "879749e30f85b6ed501f47fda608ee381a253362",
+              "bytes": 1758
+            },
+            {
+              "path": "src/materials/nodes/ShadowNodeMaterial.js",
+              "blob": "8378566a7f4b08d3df18fcf84db6825e7379b350",
+              "bytes": 1361
+            },
+            {
+              "path": "src/nodes/core/LightingModel.js",
+              "blob": "7e9f80225e7cc2a04e7d4eb382029c4556b359dd",
+              "bytes": 2452
+            },
+            {
+              "path": "src/nodes/display/ToneMappingFunctions.js",
+              "blob": "254c8f2346ec76da246706483e0e356a38be7cce",
+              "bytes": 6881
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "animation",
+          "paths": [
+            {
+              "path": "src/animation/AnimationAction.js",
+              "blob": "858d0a50daa9f3997545c9846b0baf7ebb42a567",
+              "bytes": 20161
+            },
+            {
+              "path": "src/animation/AnimationClip.js",
+              "blob": "e0ad57e8a5e3df18e588064fe514732eb518fb3e",
+              "bytes": 11691
+            },
+            {
+              "path": "src/animation/AnimationMixer.js",
+              "blob": "d595e0ef6817f3b99718906e7ec18f0be861c9aa",
+              "bytes": 19607
+            },
+            {
+              "path": "src/animation/AnimationObjectGroup.js",
+              "blob": "a73509942154474c99b74df6332e735d471aef6f",
+              "bytes": 10105
+            },
+            {
+              "path": "src/animation/AnimationUtils.js",
+              "blob": "330280e0bbc183fcb87013dbec424265eadda2e1",
+              "bytes": 12979
+            },
+            {
+              "path": "src/animation/KeyframeTrack.js",
+              "blob": "11514e893ff349a33404eddfe18890e74bc8c6bf",
+              "bytes": 14975
+            },
+            {
+              "path": "src/animation/PropertyBinding.js",
+              "blob": "01a04d299c43ff5593830f6eafde3bc2a208dbcf",
+              "bytes": 18238
+            },
+            {
+              "path": "src/animation/PropertyMixer.js",
+              "blob": "e591f50e17e6f869b17ad1822b537b741e3bb2fd",
+              "bytes": 8069
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "physics",
+          "paths": [
+            {
+              "path": "examples/jsm/physics/AmmoPhysics.js",
+              "blob": "87664185034ed5ed46061a006fbb26c6edf58959",
+              "bytes": 9214
+            },
+            {
+              "path": "examples/jsm/physics/JoltPhysics.js",
+              "blob": "811785bf4fe2fa0671d756d7de7a5f8f09f6158c",
+              "bytes": 8583
+            },
+            {
+              "path": "examples/jsm/physics/RapierPhysics.js",
+              "blob": "a39c41a1dff14f564e24c98cb3e00c49081660d4",
+              "bytes": 11380
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "src/renderers/shaders/ShaderChunk/map_particle_fragment.glsl.js",
+              "blob": "739bf5a99c5b0b43ad6e980b7beaab396e4fb395",
+              "bytes": 381
+            },
+            {
+              "path": "src/renderers/shaders/ShaderChunk/map_particle_pars_fragment.glsl.js",
+              "blob": "bf688193eace7d4c3449c48388aae3fcf3874d74",
+              "bytes": 292
+            },
+            {
+              "path": "examples/jsm/tsl/utils/SoftParticles.js",
+              "blob": "b7d96aa1374f6c14bf5a4994ea0d26d63f313587",
+              "bytes": 2530
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "src/nodes/accessors/VelocityNode.js",
+              "blob": "22a187ee4994af80c03f3711d1d6a312c1ff0402",
+              "bytes": 6209
+            },
+            {
+              "path": "examples/jsm/generators/CityGenerator.js",
+              "blob": "857142a422d41fffcc9f226fc60dc14400ad09f8",
+              "bytes": 25671
+            },
+            {
+              "path": "examples/jsm/shaders/VelocityShader.js",
+              "blob": "9c5ef710fa3864b8245b84082e5d63e9c5c38ec6",
+              "bytes": 3173
+            },
+            {
+              "path": "examples/jsm/generators/city/BenchGenerator.js",
+              "blob": "b59dbb9c7aaaa5dba74f2040be10e8b5d8b7dd5d",
+              "bytes": 4662
+            },
+            {
+              "path": "examples/jsm/generators/city/CarGenerator.js",
+              "blob": "87c4bed77578f60f06b9638540794befbeb8ddbc",
+              "bytes": 18106
+            },
+            {
+              "path": "examples/jsm/generators/city/CityGeneratorUtils.js",
+              "blob": "9c3b236582433af5b3607d665551cec76f0938f9",
+              "bytes": 1201
+            },
+            {
+              "path": "examples/jsm/generators/city/HydrantGenerator.js",
+              "blob": "bd0d895e0c84a9d1474f3a98edcfa904d05202d8",
+              "bytes": 4736
+            },
+            {
+              "path": "examples/jsm/generators/city/InstancedMeshGenerator.js",
+              "blob": "ca9a87eb872f1c681fbc311478684d479e647675",
+              "bytes": 2144
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "src/audio/Audio.js",
+              "blob": "2394ef87e1e34e86795611ddd5605bed5b80d4a4",
+              "bytes": 15611
+            },
+            {
+              "path": "src/audio/AudioAnalyser.js",
+              "blob": "04497b703b41e8044847f9dc13da19317012f978",
+              "bytes": 2483
+            },
+            {
+              "path": "src/audio/AudioContext.js",
+              "blob": "ba91e31d0dd8d3476e6dc69df76128ef0df92311",
+              "bytes": 631
+            },
+            {
+              "path": "src/audio/AudioListener.js",
+              "blob": "1d3081cf594cd1c2b4c950725075547942fe7968",
+              "bytes": 4904
+            },
+            {
+              "path": "src/audio/PositionalAudio.js",
+              "blob": "1f3d938510ab0425580a5b4f66404a7bf30dc0d5",
+              "bytes": 6217
+            },
+            {
+              "path": "src/loaders/AudioLoader.js",
+              "blob": "326e5f8d465cbbd232a85117fc9ab5f880f5a381",
+              "bytes": 2571
+            },
+            {
+              "path": "examples/jsm/helpers/PositionalAudioHelper.js",
+              "blob": "2f8095b905d7a18c231b3083125b97c3a9a4cd1b",
+              "bytes": 4434
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/Three.TSL.js",
+              "blob": "aa3eee24020635a11b0f3a5f7cc4700a29c30124",
+              "bytes": 34
+            },
+            {
+              "path": "src/loaders/MaterialLoader.js",
+              "blob": "ad76b57aae8da65aa96e3c7f3145b27bce5add17",
+              "bytes": 4599
+            },
+            {
+              "path": "src/materials/LineBasicMaterial.js",
+              "blob": "e51dbd0f648a899fb1ef61aee0217b234c39e7f8",
+              "bytes": 2583
+            },
+            {
+              "path": "src/materials/LineDashedMaterial.js",
+              "blob": "ceaadbdaf7b345c9c102a2e049e814ad8d71fffa",
+              "bytes": 1862
+            },
+            {
+              "path": "src/materials/Material.js",
+              "blob": "1de86db6fcbfea4f8b470cc3c5bcd3d2a1f0f972",
+              "bytes": 44330
+            },
+            {
+              "path": "src/materials/Materials.js",
+              "blob": "3497fac568b1825d1a5c35b6fa60f491c849d9a0",
+              "bytes": 1428
+            },
+            {
+              "path": "src/materials/MeshBasicMaterial.js",
+              "blob": "92ad849ad73585ddb3b06c7977bf5b30c473fd65",
+              "bytes": 7241
+            },
+            {
+              "path": "src/materials/MeshDepthMaterial.js",
+              "blob": "cd89eb5d8c4426ad4bb5c1fa4e56764e7b7c29e9",
+              "bytes": 4352
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "ZyFou/ProceduralTerrains",
+      "revision": "7eb6223a4301aab3342796f53631479d02a9e155",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 760,
+      "updated": "2026-11-24T19:28:48Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "src/engine/sky/CloudAdaptiveQualityController.js",
+              "blob": "a282337e3a9d323cbbfe5ed7abad9aa194a27a09",
+              "bytes": 3942
+            },
+            {
+              "path": "src/engine/sky/cloudFieldCPU.js",
+              "blob": "4f7fdb323989342f5285b2cf281c24030165f3ab",
+              "bytes": 9284
+            },
+            {
+              "path": "src/engine/sky/cloudFootprintGLSL.js",
+              "blob": "603ca1590c27319d3befdfe1a456053cf5938f7f",
+              "bytes": 1754
+            },
+            {
+              "path": "src/engine/sky/cloudGLSL.js",
+              "blob": "dd61fe6906992f66eda87b74efd65b5ab77b92b1",
+              "bytes": 16894
+            },
+            {
+              "path": "src/engine/sky/CloudLightingState.js",
+              "blob": "abfadfbedf5beb3c9d457af5179296e0bf055f28",
+              "bytes": 4072
+            },
+            {
+              "path": "src/engine/sky/CloudLowResPass.js",
+              "blob": "d9999d3084aa4fa7a8ec531439f2a305382f1f3d",
+              "bytes": 9521
+            },
+            {
+              "path": "src/engine/sky/CloudOccupancyPass.js",
+              "blob": "349d38bc123c214ce1e9a6d919c1fbf227e20dc6",
+              "bytes": 6022
+            },
+            {
+              "path": "src/engine/sky/CloudSettings.js",
+              "blob": "e5ebfbefe4c9f81b3a7bfb9dd08349f4ca7b4c65",
+              "bytes": 11321
+            }
+          ],
+          "api": {
+            "exports": [
+              "CLOUD_ADAPTIVE_DEFAULTS",
+              "CloudAdaptiveQualityController"
+            ],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "packages/procedural-terrains/clouds.js",
+              "blob": "84c034a926270532613af80d8f96b572f873f710",
+              "bytes": 168
+            },
+            {
+              "path": "packages/procedural-terrains/types/clouds.d.ts",
+              "blob": "049bbc15942af0499a0d63e1ddfdc46af17ddbf3",
+              "bytes": 2543
+            },
+            {
+              "path": "src/engine/sky/CloudAdaptiveQualityController.js",
+              "blob": "a282337e3a9d323cbbfe5ed7abad9aa194a27a09",
+              "bytes": 3942
+            },
+            {
+              "path": "src/engine/sky/cloudFieldCPU.js",
+              "blob": "4f7fdb323989342f5285b2cf281c24030165f3ab",
+              "bytes": 9284
+            },
+            {
+              "path": "src/engine/sky/cloudFootprintGLSL.js",
+              "blob": "603ca1590c27319d3befdfe1a456053cf5938f7f",
+              "bytes": 1754
+            },
+            {
+              "path": "src/engine/sky/cloudGLSL.js",
+              "blob": "dd61fe6906992f66eda87b74efd65b5ab77b92b1",
+              "bytes": 16894
+            },
+            {
+              "path": "src/engine/sky/CloudLightingState.js",
+              "blob": "abfadfbedf5beb3c9d457af5179296e0bf055f28",
+              "bytes": 4072
+            },
+            {
+              "path": "src/engine/sky/CloudLowResPass.js",
+              "blob": "d9999d3084aa4fa7a8ec531439f2a305382f1f3d",
+              "bytes": 9521
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "../../src/runtime/effects/TerrainClouds.js",
+              "../../src/engine/sky/CloudSettings.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "packages/procedural-terrains/index.js",
+              "blob": "db9734f752addb52936b81dc71acb5ba054358d0",
+              "bytes": 306
+            },
+            {
+              "path": "packages/procedural-terrains/assets.js",
+              "blob": "4b3624a36ef842d5a211bae17d62e296ab73b98d",
+              "bytes": 460
+            },
+            {
+              "path": "packages/procedural-terrains/clouds.js",
+              "blob": "84c034a926270532613af80d8f96b572f873f710",
+              "bytes": 168
+            },
+            {
+              "path": "packages/procedural-terrains/documents.js",
+              "blob": "cd6d0b99e88522e676ebd9201d13c887d16342d7",
+              "bytes": 76
+            },
+            {
+              "path": "packages/procedural-terrains/export.js",
+              "blob": "d6c0faf16563843643c3ca02dfb115d91918e633",
+              "bytes": 93
+            },
+            {
+              "path": "packages/procedural-terrains/generation.js",
+              "blob": "a4261c9f9d197bac605fe18d2c5c54e2dc0405c7",
+              "bytes": 407
+            },
+            {
+              "path": "packages/procedural-terrains/infinite.js",
+              "blob": "1e6338d29ecba00bcf1f232de652c4e151c80050",
+              "bytes": 85
+            },
+            {
+              "path": "packages/procedural-terrains/mini.js",
+              "blob": "56e11929081a94a2e8e340fdc7d9e36f86119d0a",
+              "bytes": 248
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "../../src/runtime/FiniteTerrain.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "packages/procedural-terrains/water.js",
+              "blob": "1d452a06c724f7131431018e1f6f48017b58b449",
+              "bytes": 180
+            },
+            {
+              "path": "packages/procedural-terrains/types/water.d.ts",
+              "blob": "bfb766416c05f07638eb95dcb2e56d4868ef4bca",
+              "bytes": 3826
+            },
+            {
+              "path": "src/engine/mini/MiniWaterCut.js",
+              "blob": "073a91c46046814caa8591c737823bcf20652224",
+              "bytes": 4682
+            },
+            {
+              "path": "src/engine/mini/MiniWaterMaterial.js",
+              "blob": "4570d9aad6ae0e3a2aa5a66c57ebbdbf2211d0d8",
+              "bytes": 41688
+            },
+            {
+              "path": "src/engine/mini/MiniWaterSettings.js",
+              "blob": "a1acc513ced52a2ad7aedf55fe1bb21c70fcc788",
+              "bytes": 1094
+            },
+            {
+              "path": "src/engine/render/UnderwaterController.js",
+              "blob": "2536b55c59656df7b676d3e1f2af4aa83b7a0d63",
+              "bytes": 8000
+            },
+            {
+              "path": "src/engine/render/UnderwaterEffect.js",
+              "blob": "f197e97174d3bf6f8e93b44fb77e9ff374b9df45",
+              "bytes": 15898
+            },
+            {
+              "path": "src/engine/terrain/WaterMaterial.js",
+              "blob": "0a157ffd4943d78e199a5a3e3b4d3b71cd6125fc",
+              "bytes": 8906
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "../../src/runtime/effects/TerrainWater.js",
+              "../../src/engine/water/WaterSettings.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "src/engine/terrain/MergeQuadtree.js",
+              "blob": "15a110be79c30a2752654c7b7c083312bd623588",
+              "bytes": 9504
+            }
+          ],
+          "api": {
+            "exports": [
+              "MergeQuadtree"
+            ],
+            "imports": [
+              "three",
+              "./ChunkGeometry.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/engine/mini/MiniLighting.js",
+              "blob": "6b37e915c7c7c768fb9e4ff53675be97589d2d6c",
+              "bytes": 920
+            },
+            {
+              "path": "src/engine/sky/CloudLightingState.js",
+              "blob": "abfadfbedf5beb3c9d457af5179296e0bf055f28",
+              "bytes": 4072
+            },
+            {
+              "path": "src/engine/sky/CloudShadowPass.js",
+              "blob": "60890ff226853681c647e5796a2b351559e00910",
+              "bytes": 8815
+            },
+            {
+              "path": "src/engine/water/waterLightingGLSL.js",
+              "blob": "cc132c643f01e50ddb0dad8f4feef2fac8567f3f",
+              "bytes": 3465
+            },
+            {
+              "path": "src/engine/water/WaterPlanarReflectionPass.js",
+              "blob": "601b5715399554d9d001ea1ee4b288bcfbd8bbb5",
+              "bytes": 10837
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "tools/perf-harness/experiments/mini-ui-smoke.mjs",
+              "blob": "7c0b2f8d040b2ba6cba4414d6bf269af023c595e",
+              "bytes": 2743
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "src/engine/terrain/RealWorldBuildingLayer.js",
+              "blob": "6c1f40f004a2c0894dabcad83a83da2baed0a003",
+              "bytes": 4914
+            },
+            {
+              "path": "src/engine/terrain/RealWorldBuildings.js",
+              "blob": "0743eac4aa39d46e235d061758e9b6bfc12d42bf",
+              "bytes": 12877
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/engine/mini/miniCompositionGLSL.js",
+              "blob": "ad8e604812540077a2026216e1b67fe5f3f8ea75",
+              "bytes": 11116
+            },
+            {
+              "path": "src/engine/mini/miniCutGLSL.js",
+              "blob": "dd6f31da3aa73ba27dabd10a8044393c3655f24f",
+              "bytes": 4984
+            },
+            {
+              "path": "src/engine/mini/MiniWaterMaterial.js",
+              "blob": "4570d9aad6ae0e3a2aa5a66c57ebbdbf2211d0d8",
+              "bytes": 41688
+            },
+            {
+              "path": "src/engine/props/windGLSL.js",
+              "blob": "e2358a01e8a2b744bc9481a4dfff10d0e50eefdc",
+              "bytes": 2358
+            },
+            {
+              "path": "src/engine/render/FirstFrameShaderPreparation.js",
+              "blob": "12516705cd9f7c3deb2dac5bed9488792cfd5e94",
+              "bytes": 1964
+            },
+            {
+              "path": "src/engine/render/ShaderBenchmark.js",
+              "blob": "4544e5348ef3e6cc09722764937a4bcd81dd08d8",
+              "bytes": 7643
+            },
+            {
+              "path": "src/engine/shaders/terrainColor.glsl.js",
+              "blob": "799e70d9dd570e3ff4d697e776c5154d09e4ffd7",
+              "bytes": 6992
+            },
+            {
+              "path": "src/engine/sky/cloudFootprintGLSL.js",
+              "blob": "603ca1590c27319d3befdfe1a456053cf5938f7f",
+              "bytes": 1754
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "takram-design-engineering/three-geospatial",
+      "revision": "b012ad06d858fc035d88aacfd73f092f93c994e4",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 1808,
+      "updated": "2026-05-27T06:40:25Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "packages/atmosphere/src/index.ts",
+              "blob": "faf36456d9161a529aab97a1f0d3f0d23dbf4321",
+              "bytes": 588
+            },
+            {
+              "path": "packages/atmosphere/src/r3f/index.ts",
+              "blob": "56a113d57f79c79b65615610e7fb4d974b4db2f5",
+              "bytes": 228
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/index.ts",
+              "blob": "336ce12bb9106afdf843063ee67c0c1970f70d37",
+              "bytes": 10
+            },
+            {
+              "path": "packages/atmosphere/src/webgpu/index.ts",
+              "blob": "5a5bda3ee5ca2fb9eda3a343c6aafa65894ef24d",
+              "bytes": 526
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/bruneton/index.ts",
+              "blob": "568133164322c92cc96aa10709a2af15617e9989",
+              "bytes": 353
+            },
+            {
+              "path": "packages/atmosphere/eslint.config.mjs",
+              "blob": "acfb5509a69606b8e2509737f56542f4487f1b68",
+              "bytes": 511
+            },
+            {
+              "path": "packages/atmosphere/vite.config.ts",
+              "blob": "de573ec7562dba7eca83aa180f7d14b50b081238",
+              "bytes": 3231
+            },
+            {
+              "path": "packages/atmosphere/src/AerialPerspectiveEffect.ts",
+              "blob": "f7012979391314132771e6ba7b3319ecf3acfdd8",
+              "bytes": 20567
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./AerialPerspectiveEffect",
+              "./AtmosphereMaterialBase",
+              "./AtmosphereParameters",
+              "./celestialDirections",
+              "./constants",
+              "./getAltitudeCorrectionOffset",
+              "./getSunLightColor",
+              "./LightingMaskPass",
+              "./PrecomputedTexturesGenerator",
+              "./PrecomputedTexturesLoader",
+              "./SkyLightProbe",
+              "./SkyMaterial",
+              "./StarsGeometry",
+              "./StarsMaterial",
+              "./SunDirectionalLight",
+              "./types"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "packages/clouds/src/index.ts",
+              "blob": "54deb372d073a21e7f96e72bdce7d7faeb32f80d",
+              "bytes": 490
+            },
+            {
+              "path": "packages/clouds/src/r3f/index.ts",
+              "blob": "e88cbe9ee25254370b45deb880f00b0b3b1c7584",
+              "bytes": 54
+            },
+            {
+              "path": "packages/clouds/eslint.config.mjs",
+              "blob": "acfb5509a69606b8e2509737f56542f4487f1b68",
+              "bytes": 511
+            },
+            {
+              "path": "packages/clouds/vite.config.ts",
+              "blob": "9f4f7107daf0cb3bf8dc8cc77fc2eb13f47ca589",
+              "bytes": 3044
+            },
+            {
+              "path": "packages/clouds/src/bayer.ts",
+              "blob": "247e4ce995d63ebacaf0b27eb346e2360a8a0f5b",
+              "bytes": 530
+            },
+            {
+              "path": "packages/clouds/src/CascadedShadowMaps.ts",
+              "blob": "78be8ad8b4cfd899987194370c610d6b26605893",
+              "bytes": 8464
+            },
+            {
+              "path": "packages/clouds/src/CloudLayer.ts",
+              "blob": "ecfcf66396a157a692992cf5aeb61401c5713d85",
+              "bytes": 2023
+            },
+            {
+              "path": "packages/clouds/src/CloudLayers.test.ts",
+              "blob": "dbb7ded6237d2dc1fae406481e1212b30de0549a",
+              "bytes": 1940
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./qualityPresets",
+              "./helpers/splitFrustum",
+              "./CloudLayer",
+              "./CloudLayers",
+              "./CloudsEffect",
+              "./CloudShape",
+              "./CloudShapeDetail",
+              "./constants",
+              "./DensityProfile",
+              "./LocalWeather",
+              "./Procedural3DTexture",
+              "./ProceduralTexture",
+              "./Turbulence"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "storybook-webgpu/src/plugins/CesiumIonTerrainPlugin.ts",
+              "blob": "ef195a15c8f3b5a6c4a74379d6a0f3100f216c0c",
+              "bytes": 1103
+            },
+            {
+              "path": "storybook/src/plugins/CesiumIonTerrainPlugin.ts",
+              "blob": "946ad76df141e9851b4ffc51fc872cf292045e3a",
+              "bytes": 1053
+            }
+          ],
+          "api": {
+            "exports": [
+              "CesiumIonTerrainPluginOptions",
+              "CesiumIonTerrainPlugin"
+            ],
+            "imports": [
+              "3d-tiles-renderer/core/plugins",
+              "3d-tiles-renderer/three/plugins"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "storybook-webgpu/src/plugins/waterArea/WaterAreaImageOverlay.ts",
+              "blob": "7ef1da008a3b5d55c3b6a15702284d284197575c",
+              "bytes": 360
+            },
+            {
+              "path": "storybook-webgpu/src/plugins/waterArea/WaterAreaImageSource.ts",
+              "blob": "5029c596d9ecc768bce231bb52b2a5cd276312be",
+              "bytes": 2330
+            },
+            {
+              "path": "storybook-webgpu/src/plugins/waterArea/WaterAreaNodeMaterial.ts",
+              "blob": "c0e9c598a18ee57f15e3a1f55d94e71b36f884e2",
+              "bytes": 2316
+            },
+            {
+              "path": "storybook-webgpu/src/plugins/waterArea/WaterAreaOverlayPlugin.ts",
+              "blob": "4dcb6e5884dc35e18b47b8692c17ae70cd5d5463",
+              "bytes": 934
+            },
+            {
+              "path": "storybook-webgpu/src/plugins/waterArea/wrapWaterAreaNodeMaterial.ts",
+              "blob": "c0f54112f0ac4ca0ec727dbc00e5ae435aef4e03",
+              "bytes": 2267
+            },
+            {
+              "path": "storybook-webgpu/src/worker/tasks/computeWaterAreaTileImage.ts",
+              "blob": "565014920677bcd23667afeeda281c91ea3e4be2",
+              "bytes": 9922
+            }
+          ],
+          "api": {
+            "exports": [
+              "WaterAreaTilesOverlay"
+            ],
+            "imports": [
+              "3d-tiles-renderer/three/plugins",
+              "./WaterAreaImageSource"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "packages/atmosphere/src/webgpu/multiscattering.ts",
+              "blob": "03689f2f5ffa6506780cd65a41dfb7ea6404dd1e",
+              "bytes": 18968
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/precompute/multipleScattering.frag",
+              "blob": "2701bab07557b371a8075c0ca869963d6005289e",
+              "bytes": 822
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/precompute/scatteringDensity.frag",
+              "blob": "6cb72a524e6438b8fb500eac6a9de15ca8535bc8",
+              "bytes": 843
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/precompute/singleScattering.frag",
+              "blob": "3d85e4c08a24a30039a1ec0f7cd6a8094faa38fa",
+              "bytes": 878
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-HigherOrderScattering.tsx",
+              "blob": "9d36029107c61bd97e758141875399cff70b6a2d",
+              "bytes": 1648
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-Scattering.tsx",
+              "blob": "9c2cc2db3c6e3a387608f13791ab122f7fcdb4c7",
+              "bytes": 1447
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-SingleMieScattering.tsx",
+              "blob": "f112477c75efadf9031a2c167f7464b5ed84781e",
+              "bytes": 1636
+            }
+          ],
+          "api": {
+            "exports": [
+              "getSubUVFromTextureUnit",
+              "getTextureUnitFromSubUV",
+              "atmosphereMediumStruct",
+              "sampleAtmosphereMedium",
+              "multipleScatteringStruct",
+              "computeMultipleScatteringTexture",
+              "computeScatteringTexture",
+              "computeIndirectRadianceToPoint"
+            ],
+            "imports": [
+              "three/tsl",
+              "three/webgpu",
+              "@takram/three-geospatial/webgpu",
+              "./AtmosphereContext",
+              "./AtmosphereContextBase",
+              "./common",
+              "./dimensional"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "packages/atmosphere/src/LightingMaskPass.ts",
+              "blob": "334b37597e92fd5a32fb8642dafc08251b933e28",
+              "bytes": 5106
+            },
+            {
+              "path": "packages/clouds/src/CascadedShadowMaps.ts",
+              "blob": "78be8ad8b4cfd899987194370c610d6b26605893",
+              "bytes": 8464
+            },
+            {
+              "path": "packages/clouds/src/ShadowMaterial.ts",
+              "blob": "e078da1ab7e0d2b61a58c816fd06c2b503986ce3",
+              "bytes": 3930
+            },
+            {
+              "path": "packages/clouds/src/ShadowPass.ts",
+              "blob": "7d9fa52465e10b9c45c07493e1cf852c5a102143",
+              "bytes": 5738
+            },
+            {
+              "path": "packages/clouds/src/ShadowResolveMaterial.ts",
+              "blob": "9fae6d7f4a08d4dde5d693388a29298eaf4af0d5",
+              "bytes": 2098
+            },
+            {
+              "path": "packages/atmosphere/src/r3f/LightingMask.tsx",
+              "blob": "1550d20ea16c05a9c7990adb314ef5b71f668e39",
+              "bytes": 1436
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/lightingMask.frag",
+              "blob": "04936eef4b560db33d844e2f9dd546084d7229a9",
+              "bytes": 2146
+            },
+            {
+              "path": "packages/atmosphere/src/webgpu/ShadowLengthNode.ts",
+              "blob": "93e7e78567a5824eeea5eaa5a7bb6d8f2bfbe4cc",
+              "bytes": 13308
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "packages/core/src/webgpu/HighpVelocityNode.ts",
+              "blob": "a06a41a2e06990895ca64609a2c41d8bcac15081",
+              "bytes": 3428
+            },
+            {
+              "path": "storybook-webgpu/src/atmosphere/Cityscape.stories.tsx",
+              "blob": "dee5a72ec476a3aa4174203718023f35ac9084fd",
+              "bytes": 796
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-HigherOrderScattering.tsx",
+              "blob": "9d36029107c61bd97e758141875399cff70b6a2d",
+              "bytes": 1648
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-Irradiance.tsx",
+              "blob": "ff30c8f4e037f8f8af45c5ebed256d9d5e57de7a",
+              "bytes": 1456
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-Scattering.tsx",
+              "blob": "9c2cc2db3c6e3a387608f13791ab122f7fcdb4c7",
+              "bytes": 1447
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-SingleMieScattering.tsx",
+              "blob": "f112477c75efadf9031a2c167f7464b5ed84781e",
+              "bytes": 1636
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks-Transmittance.tsx",
+              "blob": "61ea0e626bd87529658c38e91c6a9f0364025c7e",
+              "bytes": 1442
+            },
+            {
+              "path": "storybook/src/atmosphere/BuildingBlocks.stories.tsx",
+              "blob": "1ed3e43410f2141cc2cd488fbeab94158ff0afd1",
+              "bytes": 723
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "packages/atmosphere/src/shaders/index.ts",
+              "blob": "336ce12bb9106afdf843063ee67c0c1970f70d37",
+              "bytes": 10
+            },
+            {
+              "path": "packages/core/src/shaders/index.ts",
+              "blob": "10ffb9989a41e01b24967e51e921560c1ed8d774",
+              "bytes": 973
+            },
+            {
+              "path": "packages/atmosphere/src/shaders/bruneton/index.ts",
+              "blob": "568133164322c92cc96aa10709a2af15617e9989",
+              "bytes": 353
+            },
+            {
+              "path": "packages/atmosphere/src/AtmosphereMaterialBase.ts",
+              "blob": "640a34a1a1c674ef5e5d3ffcf7b568be919c382f",
+              "bytes": 9075
+            },
+            {
+              "path": "packages/atmosphere/src/SkyMaterial.ts",
+              "blob": "a0357cf39ddf936cf6e67499e143459dd928d02e",
+              "bytes": 5588
+            },
+            {
+              "path": "packages/atmosphere/src/StarsMaterial.ts",
+              "blob": "c73d154f75f15eccd16af8e9aca39667bfc8b0ec",
+              "bytes": 4072
+            },
+            {
+              "path": "packages/clouds/src/CloudsMaterial.ts",
+              "blob": "f9e96fbef9adf3b31dac4e14fb572daa2b862260",
+              "bytes": 15454
+            },
+            {
+              "path": "packages/clouds/src/CloudsResolveMaterial.ts",
+              "blob": "1958bb3bb1eb27f27a01167a49aef5b52322634e",
+              "bytes": 3191
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "reed-soul/SeedOcean",
+      "revision": "115e0ba0d79c46fcb1a0fe27df2046651aa2c103",
+      "defaultBranch": "master",
+      "license": "MIT",
+      "stars": 12,
+      "updated": "2026-07-11T14:19:54Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "src/core/atmosphere.js",
+              "blob": "26bae0f350601d6b2582f6ee185ce29460079f56",
+              "bytes": 6502
+            }
+          ],
+          "api": {
+            "exports": [
+              "buildAtmosphere"
+            ],
+            "imports": [
+              "three/webgpu"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "src/core/clipmap.js",
+              "blob": "cbf459f81cdf92c007e820c42d496329ae4e4645",
+              "bytes": 7898
+            },
+            {
+              "path": "src/core/terrain.js",
+              "blob": "07b165ce70e1e977b252448455c6b4088ffeac42",
+              "bytes": 13991
+            }
+          ],
+          "api": {
+            "exports": [
+              "buildClipmapGeometry",
+              "updateClipmapOrigin",
+              "buildClipmapMesh"
+            ],
+            "imports": [
+              "three/webgpu"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "src/seedocean.d.ts",
+              "blob": "076c8aec4a58e92e5c75e78c08e48d5fdbbed747",
+              "bytes": 23685
+            },
+            {
+              "path": "src/seedocean.js",
+              "blob": "daef2fffccca4f55dd5f7ac155c4bbe9720caa9c",
+              "bytes": 22547
+            },
+            {
+              "path": "src/api/seedocean.js",
+              "blob": "d9d499ca00eb1ede9d53c6a499fc41ad8c91eb9c",
+              "bytes": 17755
+            },
+            {
+              "path": "src/core/buoyancy-body.js",
+              "blob": "3b941ed60615c19112cdfacd9700eb595b313c5f",
+              "bytes": 4638
+            },
+            {
+              "path": "src/core/buoyancy.js",
+              "blob": "52a14fb192f8489050a695f235ea8c29806ebac2",
+              "bytes": 1509
+            },
+            {
+              "path": "src/core/fft-ocean.js",
+              "blob": "1db8fa1227cacac5f8e382a75c3c39f3f5bf3f31",
+              "bytes": 6327
+            },
+            {
+              "path": "src/core/underwater-post.js",
+              "blob": "97cbef9a804791f6902fa8da41d3a77520c51290",
+              "bytes": 1711
+            },
+            {
+              "path": "src/core/wake-field.js",
+              "blob": "f536833e698121c84112fb71faad7fa80f8501dc",
+              "bytes": 2474
+            }
+          ],
+          "api": {
+            "exports": [
+              "Quality",
+              "PresetRef",
+              "SkyParams",
+              "SpectrumBand",
+              "SpectrumParams",
+              "PresetFormat",
+              "PRESET_FORMAT",
+              "Preset",
+              "OceanState",
+              "DemoObjectsConfig",
+              "DemoObjectsHandle",
+              "DemoObjectsContext",
+              "DemoObjectsOption",
+              "SeedOceanOptions",
+              "FFTTestResult",
+              "FrameInfo",
+              "FFTOceanHandle",
+              "OceanCascade",
+              "EnvironmentHandle",
+              "SeafloorHandle",
+              "TerrainHandle",
+              "UnderwaterHandle",
+              "WakeField",
+              "FlowMapFormat"
+            ],
+            "imports": [
+              "three"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/core/caustics.js",
+              "blob": "ad7391fbaf9b6fe40b198f6770c21c12886efb49",
+              "bytes": 704
+            }
+          ],
+          "api": {
+            "exports": [
+              "causticsPattern",
+              "causticsSunLit"
+            ],
+            "imports": [
+              "three/tsl"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/core/submerged-material.js",
+              "blob": "64990b8e30489a72396ef5ca85aa3ea98621cecf",
+              "bytes": 1164
+            },
+            {
+              "path": "src/core/fft/surface-material.js",
+              "blob": "ef434b54e1683951960dc89ccef5feae24780506",
+              "bytes": 14005
+            }
+          ],
+          "api": {
+            "exports": [
+              "createSubmergedMaterial"
+            ],
+            "imports": [
+              "three/webgpu",
+              "three/tsl",
+              "./caustics.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "Noniv/web-ocean",
+      "revision": "a07c7fd522ef0a897601c114f927a49d93d95520",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 1255,
+      "updated": "2026-10-17T00:39:56Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "js/wgsl/sky.js",
+              "blob": "b158204a4f2b43f3f547c4d2c4c37de2dc1f648b",
+              "bytes": 19157
+            }
+          ],
+          "api": {
+            "exports": [
+              "TRANS_LUT",
+              "MS_LUT",
+              "SKYVIEW_LUT",
+              "SKY_RENDER_FUNCS",
+              "SKY_CLOUD_FUNCS",
+              "ENV_CUBE",
+              "CUBE_MIPS",
+              "SUN_VIS"
+            ],
+            "imports": [
+              "./common.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "js/wgsl/ocean.js",
+              "blob": "864ae330a28932e3646f41a48df20612db4c6a68",
+              "bytes": 13789
+            }
+          ],
+          "api": {
+            "exports": [
+              "SKY_BG",
+              "OCEAN",
+              "HEIGHT_PROBE"
+            ],
+            "imports": [
+              "./common.js",
+              "./sky.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "js/wgsl/common.js",
+              "blob": "3b3c478a89b433e3ed4182362cc55481ce808418",
+              "bytes": 6014
+            },
+            {
+              "path": "js/wgsl/ocean.js",
+              "blob": "864ae330a28932e3646f41a48df20612db4c6a68",
+              "bytes": 13789
+            },
+            {
+              "path": "js/wgsl/post.js",
+              "blob": "fc666d49647b5a3bba219713a431a2e075b0232c",
+              "bytes": 5453
+            },
+            {
+              "path": "js/wgsl/sim.js",
+              "blob": "924e83bafa47161ebcbd1fffacc1372375efd696",
+              "bytes": 16300
+            },
+            {
+              "path": "js/wgsl/sky.js",
+              "blob": "b158204a4f2b43f3f547c4d2c4c37de2dc1f648b",
+              "bytes": 19157
+            }
+          ],
+          "api": {
+            "exports": [
+              "N",
+              "LOGN",
+              "CASCADES",
+              "SKY_W",
+              "SKY_H",
+              "ENV_SIZE",
+              "ENV_MIPS",
+              "FRAME_WGSL",
+              "ATMO_CORE_WGSL",
+              "NOISE_WGSL",
+              "PERIODIC_WGSL"
+            ],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "nickyvanurk/cdlod",
+      "revision": "1b92e75c920c5f28218420645792562139115fef",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 2,
+      "updated": "2026-07-14T22:52:08Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "src/terrain_bounds.ts",
+              "blob": "6e6c26c53e3c230a398a0467f3c82684eee10b97",
+              "bytes": 5034
+            },
+            {
+              "path": "src/terrain_common.glsl",
+              "blob": "d6c20790fe620acddf54d204c7e5cce557d038c6",
+              "bytes": 6090
+            }
+          ],
+          "api": {
+            "exports": [
+              "TerrainBounds"
+            ],
+            "imports": [
+              "three",
+              "./bounds.fs",
+              "./bounds.vs"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "src/quad_tree.ts",
+              "blob": "bb4a798acc9047aff3943b77d8297c4da7c62e8e",
+              "bytes": 3300
+            }
+          ],
+          "api": {
+            "exports": [
+              "Node"
+            ],
+            "imports": [
+              "three"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/terrain_common.glsl",
+              "blob": "d6c20790fe620acddf54d204c7e5cce557d038c6",
+              "bytes": 6090
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "pmndrs/drei-vanilla",
+      "revision": "28978f680f9071e4f4794611781c19f46de48e35",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 624,
+      "updated": "2026-02-20T06:00:22Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "src/core/Cloud.ts",
+              "blob": "4b607c62d569cc7abc11361fc948f051e43cfe38",
+              "bytes": 12248
+            },
+            {
+              "path": ".storybook/stories/Clouds.stories.ts",
+              "blob": "ea06165b566607096251332890587ae40d06746b",
+              "bytes": 4782
+            },
+            {
+              "path": ".storybook/stories/volumetricSpotlight.stories.ts",
+              "blob": "38f60a2898c401516e9665affad3d1e77f1f6d99",
+              "bytes": 7651
+            }
+          ],
+          "api": {
+            "exports": [
+              "CLOUD_URL",
+              "Clouds",
+              "Cloud"
+            ],
+            "imports": [
+              "three",
+              "../../src/helpers/deprecated"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/core/AccumulativeShadows.ts",
+              "blob": "1cf81a8df85bc41b26cf8e6ca161a5191ff2bea9",
+              "bytes": 6152
+            },
+            {
+              "path": "src/core/Caustics.ts",
+              "blob": "f72066708f1de519fde22f61d9d614e4fc131641",
+              "bytes": 20448
+            },
+            {
+              "path": ".storybook/stories/AccumulativeShadows.stories.ts",
+              "blob": "4e99d5311073da9cf44cad077d8f0c6e58790164",
+              "bytes": 11200
+            },
+            {
+              "path": ".storybook/stories/Caustics.stories.ts",
+              "blob": "0489048ee563d5a39de101b2bc46dc27d6679a8c",
+              "bytes": 4825
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "three",
+              "./shaderMaterial",
+              "../materials/MeshDiscardMaterial"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/materials/index.ts",
+              "blob": "d9c55ac565269bb65d0fb59fc637c70ebe30bb42",
+              "bytes": 297
+            },
+            {
+              "path": "src/core/MeshPortalMaterial.ts",
+              "blob": "ed692b54e839e61d5349fd4ef2f869d8a25a9fbb",
+              "bytes": 10703
+            },
+            {
+              "path": "src/core/shaderMaterial.ts",
+              "blob": "aafbd40ba2bb084b43eed04fc693bf92cab33d7e",
+              "bytes": 1781
+            },
+            {
+              "path": "src/materials/BlurPass.ts",
+              "blob": "c37a1b98eaa24fc9f92a1725ec72a535e17f0a69",
+              "bytes": 3384
+            },
+            {
+              "path": "src/materials/ConvolutionMaterial.ts",
+              "blob": "474aceb97ffa936c195ec86eab178ed948f0d670",
+              "bytes": 3430
+            },
+            {
+              "path": "src/materials/MeshDiscardMaterial.ts",
+              "blob": "d8ca67baf254cf78e58da8d0bfe77425ea6647bd",
+              "bytes": 208
+            },
+            {
+              "path": "src/materials/MeshDistortMaterial.ts",
+              "blob": "2ef97e4344e269193c3204aac2dafb5e9065d8d9",
+              "bytes": 1839
+            },
+            {
+              "path": "src/materials/MeshReflectorMaterial.ts",
+              "blob": "82edbed0970c6abf72a36b6363e66d67eb487a0b",
+              "bytes": 8620
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./MeshDiscardMaterial",
+              "./MeshTransmissionMaterial",
+              "./SpotLightMaterial",
+              "./BlurPass",
+              "./ConvolutionMaterial",
+              "./MeshReflectorMaterial",
+              "./MeshDistortMaterial",
+              "./MeshWobbleMaterial"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "AskAlice/threejs-worldgen",
+      "revision": "1615fc183b2751eac28ee4a5597ca7060b9daf18",
+      "defaultBranch": "main",
+      "license": "Apache-2.0",
+      "stars": 6,
+      "updated": "2026-12-06T21:35:46Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "packages/sky/src/index.ts",
+              "blob": "89acd652211c7cf6e7e95f6c47b891ef01551946",
+              "bytes": 1258
+            },
+            {
+              "path": "packages/sky/src/atmosphere.ts",
+              "blob": "05e7abd6c17debc931a420815828287184e3731a",
+              "bytes": 15913
+            },
+            {
+              "path": "packages/sky/src/bodies.ts",
+              "blob": "ea479d36dc283d475883eabbdd85a07ee4918c5d",
+              "bytes": 15876
+            },
+            {
+              "path": "packages/sky/src/clouds.ts",
+              "blob": "76cf5f6387c84d1ab75869741ba4d1f83d235bc9",
+              "bytes": 25779
+            },
+            {
+              "path": "packages/sky/src/day-night.ts",
+              "blob": "e319e045882e7e208aa9d34e06495f260830b3ae",
+              "bytes": 16472
+            },
+            {
+              "path": "packages/sky/src/kepler.ts",
+              "blob": "311138e7d324bd9ebb2295b3893c45dc6b8b928a",
+              "bytes": 7609
+            },
+            {
+              "path": "packages/sky/src/layers.ts",
+              "blob": "14cc765ac10ff2b093c66532216a19f47c7a0d42",
+              "bytes": 4837
+            },
+            {
+              "path": "packages/sky/src/milky-way.ts",
+              "blob": "eaedc790df0497f17bf74ad9e3e3259b259eb63b",
+              "bytes": 5007
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./time.ts",
+              "./kepler.ts",
+              "./bodies.ts",
+              "./observer.ts",
+              "./scattering.ts",
+              "./layers.ts",
+              "./atmosphere.ts",
+              "./moon.ts",
+              "./milky-way.ts",
+              "./stars.ts",
+              "./shooting-stars.ts",
+              "./clouds.ts",
+              "./shells.ts",
+              "./night-lights.ts",
+              "./day-night.ts",
+              "./sky.ts",
+              "./solar-system.ts",
+              "./util.ts"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "packages/sky/src/clouds.ts",
+              "blob": "76cf5f6387c84d1ab75869741ba4d1f83d235bc9",
+              "bytes": 25779
+            }
+          ],
+          "api": {
+            "exports": [
+              "CloudGenus",
+              "CloudOptions",
+              "DEFAULT_CLOUDS",
+              "CloudInput",
+              "cloudCover",
+              "cloudShape",
+              "coverageThreshold",
+              "cloudDensity",
+              "cloudPhase",
+              "sunTransmittance",
+              "createCloudUniforms",
+              "CloudUniforms",
+              "Clouds"
+            ],
+            "imports": [
+              "three/webgpu",
+              "three/tsl",
+              "./atmosphere.ts",
+              "./observer.ts",
+              "./util.ts"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "packages/heightfield/src/index.ts",
+              "blob": "bb96e700f1aec4cef26e3bf23583562bb34eb3cd",
+              "bytes": 6022
+            },
+            {
+              "path": "packages/biomes/src/terrain-material.ts",
+              "blob": "44c8426bf15c1f8260e7715259c2a31376c1ec33",
+              "bytes": 13626
+            },
+            {
+              "path": "packages/biomes/src/terrain.ts",
+              "blob": "6d3febde78634a7c81306d24e7e02df33c0bb10c",
+              "bytes": 18559
+            },
+            {
+              "path": "packages/city/src/terrain.ts",
+              "blob": "76e84ad30a4b87f77754332db41f516aa7a94a90",
+              "bytes": 8088
+            },
+            {
+              "path": "packages/heightfield/src/lifecycle.ts",
+              "blob": "c7dad5aae72ca93adfc48c42ac30e8697b423a83",
+              "bytes": 4547
+            },
+            {
+              "path": "packages/heightfield/src/merge.ts",
+              "blob": "fa864de67da2953804c03f2aca9ecb9fc083b16e",
+              "bytes": 1647
+            },
+            {
+              "path": "packages/heightfield/src/react.tsx",
+              "blob": "2a22afe009719453177d1efdf3abe7df3b25433e",
+              "bytes": 1076
+            },
+            {
+              "path": "landing/packages/heightfield.mjs",
+              "blob": "4be56ba85fe2371925cd44e744874e5c45bbc43c",
+              "bytes": 7977
+            }
+          ],
+          "api": {
+            "exports": [
+              "HeightFn",
+              "Terrain",
+              "createHeightSampler",
+              "bakeHeightfield",
+              "slopeAt",
+              "raycastHeight"
+            ],
+            "imports": [
+              "three/webgpu",
+              "./merge.ts"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "packages/water/src/index.ts",
+              "blob": "82090f7e117d719a2e521b08083f65874e714b02",
+              "bytes": 1201
+            },
+            {
+              "path": "packages/particles/src/mpm-water.ts",
+              "blob": "2b0dcb3c1ac3493f6a38f68860aafe5e0157d0ca",
+              "bytes": 26290
+            },
+            {
+              "path": "packages/water/src/common.ts",
+              "blob": "5a25e3bc972dd1a4ba0fc7155b00c0bd682bd181",
+              "bytes": 3595
+            },
+            {
+              "path": "packages/water/src/hydrology.ts",
+              "blob": "a7477402ec00b9189f2adf25e0a28617faf6926c",
+              "bytes": 23332
+            },
+            {
+              "path": "packages/water/src/lakes.ts",
+              "blob": "23ed2b38d56d256422c92e5e035ea5edeb8fd869",
+              "bytes": 16316
+            },
+            {
+              "path": "packages/water/src/material.ts",
+              "blob": "8f35027262840c2d7c26262b860839635e4e3e11",
+              "bytes": 43986
+            },
+            {
+              "path": "packages/water/src/ocean.ts",
+              "blob": "482c6968e84f8669af45fc9a9311dc75886c7f87",
+              "bytes": 18937
+            },
+            {
+              "path": "packages/water/src/prepass.ts",
+              "blob": "577e616f4fc25209ecbdd142cdc25934c5303ce9",
+              "bytes": 7040
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./waves.ts",
+              "./material.ts",
+              "./ocean.ts",
+              "./rivers.ts",
+              "./hydrology.ts",
+              "./lakes.ts",
+              "./prepass.ts",
+              "./common.ts"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "packages/grass/src/index.ts",
+              "blob": "a024f4b46a21f72eb4836e0ede66b485ec09b1c7",
+              "bytes": 1469
+            },
+            {
+              "path": "packages/scatter/src/index.ts",
+              "blob": "26c792b09b87fd0a509860506ba6d58b2140510b",
+              "bytes": 1182
+            },
+            {
+              "path": "packages/trees/src/index.ts",
+              "blob": "f7e79e3d47a976d85bb2a4e1ca707d3b4f7fdc59",
+              "bytes": 1527
+            },
+            {
+              "path": "packages/grass/src/corn-layout.ts",
+              "blob": "63813c8038522c8aae7a57d36534bbca1b1ce3eb",
+              "bytes": 9289
+            },
+            {
+              "path": "packages/grass/src/corn-material.ts",
+              "blob": "c84f6b3bcf1f9201f8d8dea66e41ca9a9b62780c",
+              "bytes": 25327
+            },
+            {
+              "path": "packages/grass/src/corn.ts",
+              "blob": "4ae6307c14887a3ee651358d045d69be26cdb032",
+              "bytes": 42680
+            },
+            {
+              "path": "packages/grass/src/grass-geometry.ts",
+              "blob": "64848ab48e857f8a977a1ac39ee3c440eeb69923",
+              "bytes": 9459
+            },
+            {
+              "path": "packages/grass/src/grass-map.ts",
+              "blob": "46d4e4c8801984c2e823a9f82b7ab1e767d50f8e",
+              "bytes": 10220
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./grass.ts",
+              "./grass-geometry.ts",
+              "./grass-settings.ts",
+              "./material.ts",
+              "./grass-map.ts",
+              "./corn.ts",
+              "./corn-layout.ts",
+              "./corn-material.ts",
+              "./presets.ts",
+              "threejs-heightfield"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "packages/particles/src/index.ts",
+              "blob": "912eb5e55772af48222419be022ca0978504aa4f",
+              "bytes": 1018
+            },
+            {
+              "path": "packages/particles/src/blackbody.ts",
+              "blob": "0a57e4d4a884f1b8232566836868a4b19b6b39e8",
+              "bytes": 2339
+            },
+            {
+              "path": "packages/particles/src/curves.ts",
+              "blob": "28c0320e5c5ea2ac79ecb901811dc2625e629f46",
+              "bytes": 2739
+            },
+            {
+              "path": "packages/particles/src/emitter.ts",
+              "blob": "10ec481b7bd06cfe861252737ec6f8e44f632af5",
+              "bytes": 6745
+            },
+            {
+              "path": "packages/particles/src/fluid-surface.ts",
+              "blob": "a86dce21816d96f6960afc1c3d8e15e601426982",
+              "bytes": 34267
+            },
+            {
+              "path": "packages/particles/src/grid.ts",
+              "blob": "0bd0d02d917e9e7b98b19a35829b109e609de2ba",
+              "bytes": 10452
+            },
+            {
+              "path": "packages/particles/src/mpm-lava.ts",
+              "blob": "5f4b74a96019cc8552a9013033bce471a427a6e9",
+              "bytes": 64520
+            },
+            {
+              "path": "packages/particles/src/mpm-materials.ts",
+              "blob": "dbc25ad9bbfc5722840fbece5dcd0470b2f065bd",
+              "bytes": 8233
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "packages/city/src/index.ts",
+              "blob": "13d2b8c19c2db7eecfce950168fa4ac9ef86a650",
+              "bytes": 1719
+            },
+            {
+              "path": "packages/city/src/architecture.ts",
+              "blob": "a05b3bb4d927b55180342b0b355b257242843409",
+              "bytes": 5964
+            },
+            {
+              "path": "packages/city/src/blocks.ts",
+              "blob": "e59853f07de30447464b8fff0dc3d369e495f0dc",
+              "bytes": 3677
+            },
+            {
+              "path": "packages/city/src/building-mesh.ts",
+              "blob": "9beef7992ba9b1da21533979d79166ad223a4ea8",
+              "bytes": 17541
+            },
+            {
+              "path": "packages/city/src/buildings.ts",
+              "blob": "e232c5e7b25176f73d78accefb2534a80a7e8833",
+              "bytes": 22300
+            },
+            {
+              "path": "packages/city/src/city.ts",
+              "blob": "2a8ecb5fc3e0276cf5b9a85bc7918f1d3fd70b71",
+              "bytes": 22259
+            },
+            {
+              "path": "packages/city/src/data.ts",
+              "blob": "0484b4570459dddb989068aa5e2185a7c3420c5a",
+              "bytes": 10944
+            },
+            {
+              "path": "packages/city/src/districts.ts",
+              "blob": "ebfef087a36733cadbde184334e53981963ecc33",
+              "bytes": 6176
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "packages/biomes/src/terrain-material.ts",
+              "blob": "44c8426bf15c1f8260e7715259c2a31376c1ec33",
+              "bytes": 13626
+            },
+            {
+              "path": "packages/city/src/facade-material.ts",
+              "blob": "c9ef80e7bb25340f55a594ed001a5da86edb0941",
+              "bytes": 15985
+            },
+            {
+              "path": "packages/city/src/field-material.ts",
+              "blob": "67544f147e40a1097784eeb72e60e755521ec0c7",
+              "bytes": 3974
+            },
+            {
+              "path": "packages/city/src/road-material.ts",
+              "blob": "77fe62cb3e9d1d08bd74ed920ffc65c5febbae08",
+              "bytes": 3213
+            },
+            {
+              "path": "packages/city/src/shader-utils.ts",
+              "blob": "92660403eec84dbfa28236600920540d23c88484",
+              "bytes": 1357
+            },
+            {
+              "path": "packages/fauna/src/fish-material.ts",
+              "blob": "ee9422ea0c848ce1e898c20d2c3fc626dc61b1bf",
+              "bytes": 7573
+            },
+            {
+              "path": "packages/grass/src/corn-material.ts",
+              "blob": "c84f6b3bcf1f9201f8d8dea66e41ca9a9b62780c",
+              "bytes": 25327
+            },
+            {
+              "path": "packages/grass/src/material.ts",
+              "blob": "e9a9f0e235f9484c2f95ab26f4f2dcf6032173fa",
+              "bytes": 16422
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "ThreeNativeHQ/threenative-engine",
+      "revision": "094903684a2aff64f95148b279b098ab2129d3ca",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 32,
+      "updated": "2026-12-06T21:00:02Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "packages/core/src/atmosphere/index.ts",
+              "blob": "75fc76c956b193b20a90d1a478fbe504a07d33a5",
+              "bytes": 12934
+            },
+            {
+              "path": "packages/core/__tests__/atmosphere.spec.ts",
+              "blob": "088bf19dafeb78d75145d6c488807ad1b54ce8b8",
+              "bytes": 16860
+            },
+            {
+              "path": "packages/core/__tests__/sky-capture.spec.ts",
+              "blob": "b9c1f92c25c2e8b7cf209bf6cc2026b704a90bb5",
+              "bytes": 6923
+            },
+            {
+              "path": "packages/create-threenative/__tests__/atmosphere-sky.spec.ts",
+              "blob": "4f2b5df2239a6f321ec6c23400d9783c76cc9f83",
+              "bytes": 8069
+            },
+            {
+              "path": "packages/core/src/atmosphere/luts.ts",
+              "blob": "06de46267c42d486c7cd9176610d5307dee27212",
+              "bytes": 10330
+            },
+            {
+              "path": "packages/core/src/atmosphere/params.ts",
+              "blob": "4930bfc12b81995a5fd0c0310627aee15f1ef8f1",
+              "bytes": 14107
+            },
+            {
+              "path": "packages/core/src/render/sky-capture.ts",
+              "blob": "4675b9c7706248b5d360f164c6a497a3bdbefc52",
+              "bytes": 7052
+            },
+            {
+              "path": "packages/terrain/src/ground/sky-visibility.ts",
+              "blob": "982629ddcd8b03ba43b88b31c562d19d9e0011b5",
+              "bytes": 5552
+            }
+          ],
+          "api": {
+            "exports": [
+              "IAtmosphereOptions",
+              "IAtmosphereScenePass",
+              "AtmosphereDirection",
+              "Atmosphere",
+              "solarPositionAt"
+            ],
+            "imports": [
+              "three",
+              "three/tsl",
+              "three/webgpu",
+              "../renderer.js",
+              "./luts.js",
+              "./params.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "packages/backend/__tests__/cloudflare.spec.ts",
+              "blob": "a63fd6434d4ed5aa6374482e8fc29c4b5fbb310d",
+              "bytes": 13189
+            },
+            {
+              "path": "packages/backend/src/cloudflare.ts",
+              "blob": "6589d3c5b81b7d73845720d23530235630434ac8",
+              "bytes": 19812
+            },
+            {
+              "path": "packages/create-threenative/__tests__/asset-library-cloudflare.spec.ts",
+              "blob": "22812de499ddb982aa261c323a70965506aedd32",
+              "bytes": 12472
+            },
+            {
+              "path": "packages/create-threenative/__tests__/vq-volumetric-fog.spec.ts",
+              "blob": "9e8f832f479c09e84d1148863708d1c15443b8a0",
+              "bytes": 21350
+            },
+            {
+              "path": "packages/create-threenative/src/asset-library/cloudflare-source.ts",
+              "blob": "7bbfd046d66484445aa36d9af9230f8c54633dfb",
+              "bytes": 15753
+            },
+            {
+              "path": "packages/create-threenative/templates/rain/tools/tempest-clouds.frag",
+              "blob": "be7af8362da47e480473ba64f9ae6bb604040088",
+              "bytes": 4442
+            },
+            {
+              "path": "packages/create-threenative/templates/action-rpg/src/render/clouds.ts",
+              "blob": "1693ce841a69db13ae0f664e728fbfea867104e4",
+              "bytes": 24531
+            },
+            {
+              "path": "packages/create-threenative/templates/arena-fighter/src/render/clouds.ts",
+              "blob": "1693ce841a69db13ae0f664e728fbfea867104e4",
+              "bytes": 24531
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "node:fs/promises",
+              "miniflare",
+              "vitest",
+              "../src/client.js",
+              "../src/cloudflare.js",
+              "../src/protocol.js",
+              "./support.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "packages/terrain/src/index.ts",
+              "blob": "12d014f29b9ef38af05e8234e97cc65a2d7fd932",
+              "bytes": 3139
+            },
+            {
+              "path": "packages/terrain/src/editor/index.ts",
+              "blob": "6b8425d7abeb788a98df3c0c7817d614a31f0223",
+              "bytes": 13179
+            },
+            {
+              "path": "packages/terrain/tsup.config.ts",
+              "blob": "7cf524138307ef15cb30b47b993d1e1131556c4f",
+              "bytes": 862
+            },
+            {
+              "path": "packages/assets/__tests__/terrain-editor-cook.spec.ts",
+              "blob": "b6caefac4bb83b02b889ac0103c4b4041b8ab109",
+              "bytes": 3519
+            },
+            {
+              "path": "packages/assets/__tests__/terrain-world-cache-key.spec.ts",
+              "blob": "c40f8a57f65dd469b943e067ae0a8fc6c8a54d34",
+              "bytes": 2407
+            },
+            {
+              "path": "packages/assets/__tests__/terrain-world-far-levels.spec.ts",
+              "blob": "374e55f9b3112c39569a3133c675778ea3e92153",
+              "bytes": 2363
+            },
+            {
+              "path": "packages/assets/__tests__/terrain-world.spec.ts",
+              "blob": "c7ec3ae2791790282753e5bd812dd7adbbaa9a45",
+              "bytes": 69796
+            },
+            {
+              "path": "packages/core/__tests__/world-cells-terrain.spec.ts",
+              "blob": "20dd18301f2f2c519be0b349e43e4a63ff0fedf5",
+              "bytes": 6087
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "./biome/biome.js",
+              "./biome/bake-biome.js",
+              "./biome/bands.js",
+              "./population/cover-field.js",
+              "./package/far-field.js",
+              "./population/scatter-ordered.js",
+              "./core/terrain.js",
+              "./core/masks.js",
+              "./ground/presets.js",
+              "./ground/massif.js",
+              "./ground/canopy.js",
+              "./ground/sky-visibility.js",
+              "./core/stats.js",
+              "./population/grass-field.js",
+              "./core/math.js",
+              "./core/validation.js",
+              "./package/bake.js",
+              "./population/placements.js",
+              "./core/io.js",
+              "./package/export.js",
+              "./package/world-package.js",
+              "./package/prop-package.js",
+              "./water/water.js",
+              "./core/types.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "packages/core/__tests__/ocean-fft.spec.ts",
+              "blob": "850ca7dc3f5a054913ef8febbedb7e71c990ed4d",
+              "bytes": 6167
+            },
+            {
+              "path": "packages/core/__tests__/ocean-spectral.spec.ts",
+              "blob": "725a26bae08d54cca874763d7e13b3c952d8827b",
+              "bytes": 24853
+            },
+            {
+              "path": "packages/core/__tests__/shallow-water-field.spec.ts",
+              "blob": "eda9aeefc7416ef77c5305c79a2fee4b091807e8",
+              "bytes": 7462
+            },
+            {
+              "path": "packages/core/__tests__/water-surface-bundle-nesting.spec.ts",
+              "blob": "0a79f48552b95d6076fb62ec5a48df6679f04e42",
+              "bytes": 2486
+            },
+            {
+              "path": "packages/core/__tests__/water-surface-engine-reflector.spec.ts",
+              "blob": "b5b84f009eb55d6b70ece47a4904d8f2d6687513",
+              "bytes": 1787
+            },
+            {
+              "path": "packages/core/__tests__/water-surface.spec.ts",
+              "blob": "09ff4661828001eb87c9ef6d66caeb937f202736",
+              "bytes": 13858
+            },
+            {
+              "path": "packages/core/__tests__/world-water-bodies.spec.ts",
+              "blob": "d5e846c66154a0f5906bea2318fbd64da9f1deec",
+              "bytes": 4824
+            },
+            {
+              "path": "packages/core/src/shallow-water-field.ts",
+              "blob": "465e3dbc8a04cbc5137db462a67c60eb7fcb3e97",
+              "bytes": 25286
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "vitest",
+              "../src/ocean/fft.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "packages/assets/__tests__/foliage-lod.spec.ts",
+              "blob": "a509855498e93b402a3dd3e6cfd2abe0730443e6",
+              "bytes": 33781
+            },
+            {
+              "path": "packages/assets/src/foliage.ts",
+              "blob": "5094bbe308b4a95fdd1af043dbf9059bf5a2e984",
+              "bytes": 8719
+            },
+            {
+              "path": "packages/core/__tests__/foliage-alpha.spec.ts",
+              "blob": "0befc48124ee771ee60fc4f5c4865a9aac0c759c",
+              "bytes": 5589
+            },
+            {
+              "path": "packages/core/__tests__/grass-field.spec.ts",
+              "blob": "7a5e860641ee592e76b62958fe359e368497f062",
+              "bytes": 7188
+            },
+            {
+              "path": "packages/core/__tests__/scatter-field.spec.ts",
+              "blob": "d9822d81b1981ab2a3e916b2d52c5f64a572030a",
+              "bytes": 11406
+            },
+            {
+              "path": "packages/core/__tests__/two-sided-foliage.spec.ts",
+              "blob": "5e54467761c927f69c5dcb050fce0c13503820ca",
+              "bytes": 4998
+            },
+            {
+              "path": "packages/core/__tests__/unlit-foliage-warning.spec.ts",
+              "blob": "0b1119cabcc2dba5c31f5115c35bf9d3dd2035e5",
+              "bytes": 5666
+            },
+            {
+              "path": "packages/core/__tests__/vfx-tree-shake.spec.ts",
+              "blob": "25edae51216140fd1b12cba7ee529128a4ebb9f8",
+              "bytes": 1694
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "node:fs/promises",
+              "node:path",
+              "node:url",
+              "@gltf-transform/core",
+              "@gltf-transform/extensions",
+              "meshoptimizer",
+              "vitest",
+              "../src/foliage.js",
+              "../src/lod/cards.js",
+              "../src/lod/extension.js",
+              "../src/lod/generate.js",
+              "../src/passes/model.js",
+              "../src/virtual/extension.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "packages/core/__tests__/default-tone-mapping.spec.ts",
+              "blob": "c22f83de432bd88f2d1f90b6281456e357d13f18",
+              "bytes": 4621
+            },
+            {
+              "path": "packages/core/__tests__/shadow-filter-budget.spec.ts",
+              "blob": "f2d77edf91e50ad0b5e0c20c0c14dcb1e5f23c8a",
+              "bytes": 5756
+            },
+            {
+              "path": "packages/core/__tests__/soft-shadow.spec.ts",
+              "blob": "f021b765b9159c5831af2499a4d20d191a5e7573",
+              "bytes": 13170
+            },
+            {
+              "path": "packages/core/__tests__/three-shadow-override-cache.spec.ts",
+              "blob": "66e6b0426d79b6cc619ffea03555525935df83fa",
+              "bytes": 18795
+            },
+            {
+              "path": "packages/core/__tests__/traced-reflections.spec.ts",
+              "blob": "1c07f275b9a463137f8fecc15e6874586814a994",
+              "bytes": 8043
+            },
+            {
+              "path": "packages/core/__tests__/virtual-shadow-bundle-nesting.spec.ts",
+              "blob": "38c4d8c273529a6183bd69c13f43861f0a5bc7a1",
+              "bytes": 2789
+            },
+            {
+              "path": "packages/core/__tests__/virtual-shadow-caster-draws.spec.ts",
+              "blob": "c95b7dd3bd7c5e034c50378db85023a22bbf9599",
+              "bytes": 20223
+            },
+            {
+              "path": "packages/core/__tests__/virtual-shadow-caster-faces.spec.ts",
+              "blob": "bff208d48919e6c85bfd5820378553f68265c71a",
+              "bytes": 2803
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "animation",
+          "paths": [
+            {
+              "path": "packages/animation-mcp/src/index.ts",
+              "blob": "5d74c489f95287229aa8a4fe35d0f4de0f78c826",
+              "bytes": 15771
+            },
+            {
+              "path": "packages/animation-mcp/tsup.config.ts",
+              "blob": "b742c94d027d8351be5e0e98225a8a353cdd468b",
+              "bytes": 1588
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/attach.spec.ts",
+              "blob": "4243bdc2ff6bbd40910244f03bc87cea312ebcd8",
+              "bytes": 5906
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/detached-motion.spec.ts",
+              "blob": "e4a774935ab0a6ce6707804ab414bfc86aeb1fad",
+              "bytes": 834
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/inspect.spec.ts",
+              "blob": "6af6fe2d7f298c7ecb4d0b729c038e1d947aef0d",
+              "bytes": 2768
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/log.spec.ts",
+              "blob": "ca7c2af07b63a54d0a9a910c4f405cc121b897ad",
+              "bytes": 5106
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/mcp.spec.ts",
+              "blob": "ea13194b71bf890bf25c027e569a40df93d69a52",
+              "bytes": 9797
+            },
+            {
+              "path": "packages/animation-mcp/__tests__/modify.spec.ts",
+              "blob": "fae7440043bdf0685592482a3a3082e4ee84da7a",
+              "bytes": 6334
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "physics",
+          "paths": [
+            {
+              "path": "packages/physics/src/index.ts",
+              "blob": "4d00ed6e79145540ec8b1d6fbf0e7ccf11d03abe",
+              "bytes": 13515
+            },
+            {
+              "path": "packages/physics/src/native/index.ts",
+              "blob": "a0bd4c82203f8c5293f14e3919100b97cf0e999f",
+              "bytes": 3180
+            },
+            {
+              "path": "packages/physics/src/navigation/index.ts",
+              "blob": "2ee98d4d1cb989e6b59e88fce119b6694b58c956",
+              "bytes": 6567
+            },
+            {
+              "path": "packages/physics/tsup.config.ts",
+              "blob": "f8ea176a997ed57bad0f21dec0dccb09003a6cdd",
+              "bytes": 275
+            },
+            {
+              "path": "packages/core/__tests__/after-physics.spec.ts",
+              "blob": "142d8d94436f57ea86c715d2d9c0e360fef5f72b",
+              "bytes": 1306
+            },
+            {
+              "path": "packages/core/__tests__/constraints.spec.ts",
+              "blob": "00626c2efaedc4320851204d555476769e121926",
+              "bytes": 52910
+            },
+            {
+              "path": "packages/physics/__tests__/actuation.spec.ts",
+              "blob": "c05d6e90dac359dc3abc05c37c6874ebcd3af037",
+              "bytes": 8518
+            },
+            {
+              "path": "packages/physics/__tests__/area.spec.ts",
+              "blob": "3e3c1026cab900dfd43ee43a2d9e1d178fd736c3",
+              "bytes": 10191
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "packages/core/__tests__/fluid-field-3d.spec.ts",
+              "blob": "641a2bb54aa035070e487f635cead55ae864d65d",
+              "bytes": 4298
+            },
+            {
+              "path": "packages/core/__tests__/fluid-field.spec.ts",
+              "blob": "5663c88bea544896fc64fb247a99d7917a8b529e",
+              "bytes": 8279
+            },
+            {
+              "path": "packages/core/__tests__/fluid-particles.spec.ts",
+              "blob": "3fa3a83cc417d4fa7e03653150790a52a8088ce3",
+              "bytes": 13283
+            },
+            {
+              "path": "packages/core/__tests__/particle-kinds.spec.ts",
+              "blob": "2a655778cb96f5192657a05dd9820eef8fc18b5c",
+              "bytes": 4949
+            },
+            {
+              "path": "packages/core/__tests__/particle-significance.spec.ts",
+              "blob": "b540c536daa2ceeedf9fc6d21d45d7f8da0b6ae7",
+              "bytes": 5903
+            },
+            {
+              "path": "packages/core/__tests__/particles.spec.ts",
+              "blob": "f2625239d747c075a5e16a165aa3e7e65e372484",
+              "bytes": 24966
+            },
+            {
+              "path": "packages/core/src/fluid-field-3d.ts",
+              "blob": "3415b42475c02ff127a5dfe0f2c9392c1d4fc2a1",
+              "bytes": 16545
+            },
+            {
+              "path": "packages/core/src/fluid-field.ts",
+              "blob": "71b4983dc061dab461e6b56a805314986d0a6330",
+              "bytes": 26056
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "packages/core/__tests__/batched-velocity.spec.ts",
+              "blob": "d5764bf8e5dbb531aa57b440a2a8d5e3aaa1121e",
+              "bytes": 8092
+            },
+            {
+              "path": "packages/core/__tests__/instance-velocity-upload.spec.ts",
+              "blob": "3e6b5d1ec6f3cdcec01181d8c3bed5a50021b6d1",
+              "bytes": 9746
+            },
+            {
+              "path": "packages/core/__tests__/render-velocity.spec.ts",
+              "blob": "5ab739d136e7eeb4d243754c10042b92d14a06d4",
+              "bytes": 35332
+            },
+            {
+              "path": "packages/core/__tests__/velocity-coverage-proof.spec.ts",
+              "blob": "cdc20c2ad923e7c62395d6c9e4e61db83ab764eb",
+              "bytes": 3746
+            },
+            {
+              "path": "packages/core/__tests__/velocity-render-fixture.ts",
+              "blob": "396a808265d45bb484985ccf593bcb1c03c3fc52",
+              "bytes": 24879
+            },
+            {
+              "path": "packages/procedural-environment/__tests__/city.spec.ts",
+              "blob": "3069334f2e318e5ff72b62b8d1272f558e82d0cc",
+              "bytes": 12056
+            },
+            {
+              "path": "packages/procedural-environment/__tests__/dungeon.spec.ts",
+              "blob": "8887b39ff87653801cb30e8ff16bcedbee0cb053",
+              "bytes": 4608
+            },
+            {
+              "path": "packages/procedural-environment/__tests__/narva-building-materials.spec.ts",
+              "blob": "7f7d3710bcb09e6f322b257369fd60c7c37fd6d9",
+              "bytes": 2259
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "packages/assets/__tests__/audio-dsp.spec.ts",
+              "blob": "76b6d7d7cd88ea46951a9f3e31e2ff6d49ef9d75",
+              "bytes": 7804
+            },
+            {
+              "path": "packages/assets/__tests__/audio-fixtures.ts",
+              "blob": "299d5342c7f0931c924c53c6bab18cf994f11de3",
+              "bytes": 7268
+            },
+            {
+              "path": "packages/assets/__tests__/audio-native-contract.spec.ts",
+              "blob": "79d3514f57e495e2bb8b3929e72ddcc370bb4600",
+              "bytes": 11943
+            },
+            {
+              "path": "packages/assets/__tests__/audio-pass.spec.ts",
+              "blob": "1c4995e28dfb56ddb03fb03fc05400204c6079ad",
+              "bytes": 32016
+            },
+            {
+              "path": "packages/assets/__tests__/audio-seam-parity.spec.ts",
+              "blob": "90c37abe1dbfc857dad05d5aa0d4b562082d342d",
+              "bytes": 5916
+            },
+            {
+              "path": "packages/core/__tests__/audio.spec.ts",
+              "blob": "ada938f85019b63098102e2c63256517ec63cc0b",
+              "bytes": 31578
+            },
+            {
+              "path": "packages/core/__tests__/worker-audio.spec.ts",
+              "blob": "27e28cbfc3721bd371e99cbbc38147ce6ba2a082",
+              "bytes": 14068
+            },
+            {
+              "path": "packages/core/src/audio.ts",
+              "blob": "56feb0e6d8061927c7ca8f44f6285f778dc6e375",
+              "bytes": 40260
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "navigation",
+          "paths": [
+            {
+              "path": "packages/create-threenative/templates/car-combat/src/vehicle/steering.ts",
+              "blob": "d4bf0da686806b3aaa1e3a1c5f4a39af6df2d9e2",
+              "bytes": 1899
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "packages/core/__tests__/material-key.spec.ts",
+              "blob": "2d48a54bd8221863a68a857a101c18157c4b87ab",
+              "bytes": 3001
+            },
+            {
+              "path": "packages/core/__tests__/three-wgsl-multisampled-load.spec.ts",
+              "blob": "44a563e763561a3c3b17dfa267212f25744e0c04",
+              "bytes": 4418
+            },
+            {
+              "path": "packages/create-threenative/__tests__/backlight-material-lifecycle.spec.ts",
+              "blob": "5b8f594fee4e6dca6d51e71dbb3a341f66bb7e23",
+              "bytes": 21374
+            },
+            {
+              "path": "packages/create-threenative/__tests__/dynamic-material-lifecycle.spec.ts",
+              "blob": "a010570359a4d8942aefe332be8887942ed187c8",
+              "bytes": 4118
+            },
+            {
+              "path": "packages/create-threenative/__tests__/hair-card-material.spec.ts",
+              "blob": "46a133ed805fc034f464886cd1e977390f8bd1d6",
+              "bytes": 7860
+            },
+            {
+              "path": "packages/create-threenative/__tests__/minimal-material-lighting.spec.ts",
+              "blob": "b0518c30f4cc0dde7f3e90c21830a0908d74fee6",
+              "bytes": 2791
+            },
+            {
+              "path": "packages/create-threenative/__tests__/sailing-snow-material-lighting.spec.ts",
+              "blob": "a1a0e3eafb67aeb93e0e05a72a7cb8bd0817983f",
+              "bytes": 2148
+            },
+            {
+              "path": "packages/create-threenative/__tests__/temporal-current-shader.spec.ts",
+              "blob": "2536a36665f3da49cae5e273780fea7c8b116dc5",
+              "bytes": 6975
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "baditaflorin/threejs-water-free",
+      "revision": "4a2dd82ed4391395553ca1e1c0a39ead0020ae88",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 10,
+      "updated": "2026-06-04T18:18:38Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "src/material/sky.js",
+              "blob": "e5e2aef6d8c09910fa252c5eb70b7ba0f8e14c91",
+              "bytes": 4752
+            }
+          ],
+          "api": {
+            "exports": [
+              "createSkyUniforms",
+              "skyColor",
+              "createSky"
+            ],
+            "imports": [
+              "three/webgpu",
+              "three/tsl",
+              "./noise.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "src/core/fft.js",
+              "blob": "678a26a0ad37f572d3cc764e09e66ce44f888f60",
+              "bytes": 4034
+            },
+            {
+              "path": "src/core/ocean.js",
+              "blob": "7fc8dd777925bcd793498aa28ef935ad3d25d119",
+              "bytes": 4953
+            },
+            {
+              "path": "src/geometry/oceanPlane.js",
+              "blob": "b9529d86d81bbd2e79cc4be8053dd0c9f7090503",
+              "bytes": 2453
+            },
+            {
+              "path": "src/material/oceanFloor.js",
+              "blob": "a8972573f9a984cd45e58512800f000025a408ca",
+              "bytes": 4319
+            },
+            {
+              "path": "src/material/waterMaterial.js",
+              "blob": "b7d15a59caa870507ef6a7e37609913a67e17a55",
+              "bytes": 11905
+            },
+            {
+              "path": "src/physics/buoyancy.js",
+              "blob": "68d7b8c00083511b32ae559692331ec6013a987c",
+              "bytes": 3177
+            }
+          ],
+          "api": {
+            "exports": [
+              "FFT",
+              "fft2d"
+            ],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "physics",
+          "paths": [
+            {
+              "path": "src/physics/buoyancy.js",
+              "blob": "68d7b8c00083511b32ae559692331ec6013a987c",
+              "bytes": 3177
+            }
+          ],
+          "api": {
+            "exports": [
+              "Buoyancy"
+            ],
+            "imports": [
+              "three/webgpu"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/material/noise.js",
+              "blob": "d4d1fc5ccae7301c7cb28e5d6156033d101aadc9",
+              "bytes": 1024
+            },
+            {
+              "path": "src/material/oceanFloor.js",
+              "blob": "a8972573f9a984cd45e58512800f000025a408ca",
+              "bytes": 4319
+            },
+            {
+              "path": "src/material/sky.js",
+              "blob": "e5e2aef6d8c09910fa252c5eb70b7ba0f8e14c91",
+              "bytes": 4752
+            },
+            {
+              "path": "src/material/waterMaterial.js",
+              "blob": "b7d15a59caa870507ef6a7e37609913a67e17a55",
+              "bytes": 11905
+            }
+          ],
+          "api": {
+            "exports": [
+              "hash21",
+              "valueNoise",
+              "fbm"
+            ],
+            "imports": [
+              "three/tsl"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "oneilltomhq/lib3",
+      "revision": "3bf1d10784e78aa0ef8cb69810fc1bdc6e2a7161",
+      "defaultBranch": "main",
+      "license": "unknown",
+      "stars": 1,
+      "updated": "2026-07-15T09:40:31Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "src/nimbus/cloudMaterial.js",
+              "blob": "cbc8717d87895dc3d117da246f00b58bd4bcf806",
+              "bytes": 10315
+            },
+            {
+              "path": "src/nimbus/cloudTexture.js",
+              "blob": "5730b05e2436d1b3007fc7fa260bc8afe4208945",
+              "bytes": 11531
+            },
+            {
+              "path": "examples/thunder-lightning-clouds/main.js",
+              "blob": "05d4d8930acce8c3077e3e5769bbae3ed5a7766a",
+              "bytes": 5916
+            },
+            {
+              "path": "examples/volumetric-dust-configurator/main.js",
+              "blob": "d3871495f9b88a7b38357c41d97a6d3a6d1fc63f",
+              "bytes": 19128
+            }
+          ],
+          "api": {
+            "exports": [
+              "NimbusCloudMaterial"
+            ],
+            "imports": [
+              "three/webgpu",
+              "three/tsl"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "src/fluidSim.js",
+              "blob": "cf3c472ca6052d7a16cdad2d81adab13b5c35c2c",
+              "bytes": 32784
+            },
+            {
+              "path": "src/smokeMaterial.js",
+              "blob": "31fcede7d70848e0770978ba2f37d5ca205378ee",
+              "bytes": 19810
+            }
+          ],
+          "api": {
+            "exports": [
+              "SmokeVolume"
+            ],
+            "imports": [
+              "three/tsl",
+              "three/webgpu"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "examples/laser-kick/audio.js",
+              "blob": "adab01548bee5bb6b46af3b7826dcc7736782861",
+              "bytes": 5720
+            },
+            {
+              "path": "examples/lissajous-lightning/audio.js",
+              "blob": "c2b6b69497552143b6b70eca7212d0c860431358",
+              "bytes": 6420
+            }
+          ],
+          "api": {
+            "exports": [
+              "KickEngine"
+            ],
+            "imports": [
+              "../../src/conductor.js",
+              "../../src/dsp.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/smokeMaterial.js",
+              "blob": "31fcede7d70848e0770978ba2f37d5ca205378ee",
+              "bytes": 19810
+            },
+            {
+              "path": "src/nimbus/cloudMaterial.js",
+              "blob": "cbc8717d87895dc3d117da246f00b58bd4bcf806",
+              "bytes": 10315
+            }
+          ],
+          "api": {
+            "exports": [
+              "VolumeSmokeNodeMaterial"
+            ],
+            "imports": [
+              "three/webgpu",
+              "three/tsl"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "stfurkan/bitgpu",
+      "revision": "7f14d3ce87cf54ae97a48ec7adf4a4f40eb43371",
+      "defaultBranch": "main",
+      "license": "MIT",
+      "stars": 30,
+      "updated": "2026-12-07T01:03:51Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "scripts/gen-shaders.ts",
+              "blob": "0b6f97ace767e871db05cf0975ed230c90f244fd",
+              "bytes": 5206
+            },
+            {
+              "path": "shaders/argmax_chunks.wgsl",
+              "blob": "0c763c4615286cfb10d2531089ec5ef26f3b2875",
+              "bytes": 961
+            },
+            {
+              "path": "shaders/argmax_masked.wgsl",
+              "blob": "d1b07bb54e40a475c04c692ca6b93441c2e87471",
+              "bytes": 2227
+            },
+            {
+              "path": "shaders/argmax_pick.wgsl",
+              "blob": "6be4cfc6b20e8801f03b1a73819bf8890abce69f",
+              "bytes": 2209
+            },
+            {
+              "path": "shaders/attention_online_cache_kv8.wgsl",
+              "blob": "e5597f5198667a41211a603e665406fecda2a9de",
+              "bytes": 2713
+            },
+            {
+              "path": "shaders/attention_online_cache.wgsl",
+              "blob": "a3b88454c0e2044c18504e0529bd2284bfc868c7",
+              "bytes": 2090
+            },
+            {
+              "path": "shaders/attention_online.wgsl",
+              "blob": "b730a202a8c73cb524f0a15f4b74c1a638d487c8",
+              "bytes": 2019
+            },
+            {
+              "path": "shaders/attention_sg_kv8_roll.wgsl",
+              "blob": "f0bc1c5e68775aa1ff5daa1596ff0cd2559324ef",
+              "bytes": 3570
+            }
+          ],
+          "api": {
+            "exports": [
+              "SHADERS"
+            ],
+            "imports": [
+              "node:fs",
+              "node:path",
+              "node:url"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "brotochola/Web-Engine-for-Enhanced-Dynamics",
+      "revision": "f64ee6be38c06c9884b501b7ee0fe6e66ab98943",
+      "defaultBranch": "main",
+      "license": "ISC",
+      "stars": 9,
+      "updated": "2026-12-07T00:53:12Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "demos/predatorScene/gameObjects/cloud.js",
+              "blob": "3d1edb6d4daef4f1071a5a8d22feb45e87081575",
+              "bytes": 1031
+            }
+          ],
+          "api": {
+            "exports": [
+              "Cloud"
+            ],
+            "imports": [
+              "/src/index.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "demos/destructibleTerrainScene/destructibleTerrainScene.js",
+              "blob": "59f94cfc4ea2bcea600c7184dc6b90da2f5cf319",
+              "bytes": 4900
+            },
+            {
+              "path": "demos/destructibleTerrainScene/terrainSceneParts.js",
+              "blob": "5198d873b32443535692465ec6a30d9adfbd9e2c",
+              "bytes": 6577
+            },
+            {
+              "path": "demos/destructibleTerrainScene/worldGrid.js",
+              "blob": "2db6718a106a8cbc4c830f505448a1b03b24b9ae",
+              "bytes": 71455
+            },
+            {
+              "path": "demos/landingScene/terrain.js",
+              "blob": "a6b087cc62010551ff30deec376b2ac0733704a6",
+              "bytes": 4643
+            },
+            {
+              "path": "demos/destructibleTerrainScene/gameObjects/ship.js",
+              "blob": "e2da62ff7d1708b59153b23eb99b7158a06f4c4f",
+              "bytes": 6819
+            },
+            {
+              "path": "demos/destructibleTerrainScene/gameObjects/terrainIsland.js",
+              "blob": "55091d64a8202877e88f2dac15c167d621b4f511",
+              "bytes": 9303
+            },
+            {
+              "path": "demos/destructibleTerrainScene/gameObjects/worldGridManager.js",
+              "blob": "ca132eb0c3dcbdd092916827a322549fe7ea14e9",
+              "bytes": 21785
+            }
+          ],
+          "api": {
+            "exports": [
+              "DestructibleTerrainScene"
+            ],
+            "imports": [
+              "/demos/ballsScene/gameObjects/floor.js",
+              "./gameObjects/terrainIsland.js",
+              "./gameObjects/worldGridManager.js",
+              "./gameObjects/ship.js",
+              "./worldGrid.js",
+              "./terrainSceneParts.js",
+              "/src/index.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "demos/landingScene/water.js",
+              "blob": "46fd4b80f2080d2ddd81d470fddb52b41ae6c3be",
+              "bytes": 9347
+            },
+            {
+              "path": "demos/shaders/planetWater.frag",
+              "blob": "f373640989509a695be3c4954bada2ddf29fe05d",
+              "bytes": 926
+            },
+            {
+              "path": "demos/waterAndBoxesScene/waterAndBoxesScene.js",
+              "blob": "f0c4c0e817cad345f7f248dc5ce3210f8a42a885",
+              "bytes": 5954
+            },
+            {
+              "path": "demos/landingScene/shaders/water.wgsl",
+              "blob": "8c681af0b334c5560cc75a4ca3bd6cfb6a3ee659",
+              "bytes": 4403
+            },
+            {
+              "path": "demos/planetScene/gameObjects/waterDrop.js",
+              "blob": "f2fc11eed88aa1d54f12fec01480d2275c76f81f",
+              "bytes": 5161
+            },
+            {
+              "path": "demos/waterAndBoxesScene/gameObjects/waterBall.js",
+              "blob": "2d962c09a428412cbb8c4fd18da6b2db695bbcdf",
+              "bytes": 5067
+            }
+          ],
+          "api": {
+            "exports": [
+              "WATER_LAYER",
+              "GRAVITY",
+              "WATER_RADIUS",
+              "fall",
+              "waterLayer",
+              "waterAssets",
+              "Paddle",
+              "Floater",
+              "Waterworks"
+            ],
+            "imports": [
+              "./fx.js",
+              "./terrain.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "src/render/webgl/staticsScatterGl.js",
+              "blob": "287d4a0566f6912011593aac4f7f580ffe25d438",
+              "bytes": 17183
+            },
+            {
+              "path": "src/render/webgpu/staticsScatterGpu.js",
+              "blob": "e0bfb948f2f433c4ef3d96267ad1688130d90fda",
+              "bytes": 11300
+            },
+            {
+              "path": "demos/headlightsScene/nightStreet.js",
+              "blob": "b6cc6ede248f3e87e79236f734ea50762d699315",
+              "bytes": 7428
+            },
+            {
+              "path": "demos/proceduralTreeScene/proceduralTreeScene.js",
+              "blob": "91dd9bdfbecbfed0182d972104b065da7e214d37",
+              "bytes": 10561
+            },
+            {
+              "path": "demos/sunStreetScene/streetCars.js",
+              "blob": "f9702ff450719461b42b5f0d0f4a0fb02501a0d4",
+              "bytes": 3329
+            },
+            {
+              "path": "demos/sunStreetScene/streetLayout.js",
+              "blob": "b18fc60e823e590c70502424e6490c6d6db6eee7",
+              "bytes": 1376
+            },
+            {
+              "path": "demos/sunStreetScene/sunPanel.js",
+              "blob": "f4d2ff9791d65f4241d040a305713868fd3e1c95",
+              "bytes": 2019
+            },
+            {
+              "path": "demos/sunStreetScene/sunStreetScene.js",
+              "blob": "432147a5b90613aba78eb084ed1ecd739236d492",
+              "bytes": 17640
+            }
+          ],
+          "api": {
+            "exports": [
+              "createStaticsScatterGl",
+              "scatterPosesGl",
+              "scatterStaticsGl"
+            ],
+            "imports": [
+              "../gpuPackClient.js",
+              "../spriteIndexed.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/components/shadowCaster.js",
+              "blob": "36bb8da0cfe9e8f2dc42f9fd1af2370979e55cde",
+              "bytes": 31137
+            },
+            {
+              "path": "src/components/volumeShadowCaster.js",
+              "blob": "36883b1c1c7438896698b82b8e2cbda76b071432",
+              "bytes": 17927
+            },
+            {
+              "path": "src/render/gpuShadowCasters.js",
+              "blob": "629cff675bb4ddef762694e7665cb05e318fe8e9",
+              "bytes": 1366
+            },
+            {
+              "path": "src/render/lampShadowMap.js",
+              "blob": "adf60cdbd6feaaa9cc2de2da51d85900ee3e28d7",
+              "bytes": 50121
+            },
+            {
+              "path": "src/render/shadowStampClient.js",
+              "blob": "aafd1bdc3408326673a4b465a5cdcb34b327f644",
+              "bytes": 9651
+            },
+            {
+              "path": "src/render/sunShadowMap.js",
+              "blob": "baa4b5e28fdb791f37fd8fa2a9b53b2c67c2bd2a",
+              "bytes": 37076
+            },
+            {
+              "path": "src/render/volumeShadowMap.js",
+              "blob": "ea9c80f32b7b25cb7aab139b19bdf2689eea3ee9",
+              "bytes": 26361
+            },
+            {
+              "path": "src/shaders/instancedSpriteShadow.vert.glsl",
+              "blob": "63c9c7bc2733da02a9dfd8ba40e5cc0a7d38ddad",
+              "bytes": 12713
+            }
+          ],
+          "api": {
+            "exports": [
+              "CAST_KIND",
+              "SELF_SHADOW",
+              "resetShadowCasterWarns",
+              "restoreCasterWall",
+              "resetCasterWall",
+              "ShadowCaster",
+              "CASTER_METHODS"
+            ],
+            "imports": [
+              "../core/component.js",
+              "../core/entityTypes.js",
+              "../core/spriteSheetRegistry.js",
+              "./lightOccluder.js",
+              "./spriteRenderer.js",
+              "./transform.js",
+              "./volumeShadowCaster.js"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "animation",
+          "paths": [
+            {
+              "path": "src/core/animationClips.js",
+              "blob": "839c845cfdde665199318317d9814df8e99eaadc",
+              "bytes": 20529
+            },
+            {
+              "path": "src/util/animationClock.js",
+              "blob": "fc97a19541daa557a403091701ab6a9bf427d28c",
+              "bytes": 8786
+            },
+            {
+              "path": "demos/predatorScene/fsm/personAnimationFsm.js",
+              "blob": "982a42a3204f97497f1074115ea320d2bc09bb37",
+              "bytes": 10443
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "physics",
+          "paths": [
+            {
+              "path": "src/box2d/physicsApi.js",
+              "blob": "18cbae87d784b6aa4fbf23da3865314a794802a8",
+              "bytes": 49181
+            },
+            {
+              "path": "src/box2d/physicsConfig.js",
+              "blob": "99f213e2ee110b333a1bf75101437b501fdb5e67",
+              "bytes": 560
+            },
+            {
+              "path": "src/box2d/physicsConfigImpl.js",
+              "blob": "9450fced5735820e0ec0c8aba574bd28e41e1720",
+              "bytes": 10729
+            },
+            {
+              "path": "src/box2d/physicsHostImpl.js",
+              "blob": "047bda1eede1235bf9581a9d3d88323aca68432d",
+              "bytes": 61602
+            },
+            {
+              "path": "src/components/collisionListener.js",
+              "blob": "168a47f4c901b734b69db1bda91f10308039b38f",
+              "bytes": 609
+            },
+            {
+              "path": "src/components/rigidBody.js",
+              "blob": "27811b5406d780909328c4481f187fd42b935d7c",
+              "bytes": 31702
+            },
+            {
+              "path": "src/core/debug/rendering/physicsDebugRenderer.js",
+              "blob": "872f8d01177cc0a128bf1c4e07543381a46427c6",
+              "bytes": 52580
+            },
+            {
+              "path": "demos/constraintBoxScene/constraintBoxScene.js",
+              "blob": "dd75c716f506dfcb50df925ac2134e5c6eb7d5fb",
+              "bytes": 6543
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "src/components/particleComponent.js",
+              "blob": "9b65b72fb0448edff4fd2a2efd1170df039d232c",
+              "bytes": 6094
+            },
+            {
+              "path": "src/core/gpuParticles.js",
+              "blob": "bd336e846e82124069fe4100520efbb250a85f98",
+              "bytes": 38804
+            },
+            {
+              "path": "src/core/particleEmitter.js",
+              "blob": "c792faa6796c8f91efe3706c4f7047fdc4ddd3f4",
+              "bytes": 60783
+            },
+            {
+              "path": "src/render/gpuParticleBatch.js",
+              "blob": "720420bacbe2c536964517a5a867ab8b7ee5a9ef",
+              "bytes": 33943
+            },
+            {
+              "path": "src/render/gpuParticleChunks.js",
+              "blob": "4f28bc6fecabd73d2fb45f74d820014f580ac9d5",
+              "bytes": 20898
+            },
+            {
+              "path": "src/render/gpuParticleProxies.js",
+              "blob": "fa4bcb4b36c940001aa4e90cd0161191b745ef4f",
+              "bytes": 14600
+            },
+            {
+              "path": "src/render/liquidFunParticlePack.js",
+              "blob": "c14716ef0ea10ccd41edbf7c3dbd0caa1f89ee30",
+              "bytes": 3688
+            },
+            {
+              "path": "src/render/particleLightSplat.js",
+              "blob": "40d555960b3ad03427db7cece0886cc8c063d28d",
+              "bytes": 12419
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "scripts/nightlyCapacity.mjs",
+              "blob": "3066f2582d8e167dc1f59c6c5453e527c040a6c7",
+              "bytes": 11903
+            },
+            {
+              "path": "demos/littleCity/avoidSteer.js",
+              "blob": "d90734fd360f1a767faa7aec4e18a840e5f23428",
+              "bytes": 632
+            },
+            {
+              "path": "demos/littleCity/littleCityScene.js",
+              "blob": "efd62ab7758eeedba78acad6bd49fe8547ace1bc",
+              "bytes": 8814
+            },
+            {
+              "path": "demos/littleCity/components/cityPersonComponent.js",
+              "blob": "a5ddb2f2450135883a185e0e9374fb43d42c0f36",
+              "bytes": 313
+            },
+            {
+              "path": "demos/littleCity/gameObjects/cityHouse.js",
+              "blob": "8890fc05bc2296be9d1e3dbfee1062b4595a212b",
+              "bytes": 1132
+            },
+            {
+              "path": "demos/littleCity/gameObjects/cityPerson.js",
+              "blob": "3ec31e7687dc6eaddc5401a73acdf3abf7ddbefc",
+              "bytes": 6734
+            },
+            {
+              "path": "demos/littleCity/gameObjects/cityTree.js",
+              "blob": "b7c79c43018f300c0362bbce86b213a2262ee679",
+              "bytes": 881
+            },
+            {
+              "path": "demos/littleCity/gameObjects/trafficCar.js",
+              "blob": "17a25951fa56757add880252571c606de9626bea",
+              "bytes": 6003
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "src/core/soundManager.js",
+              "blob": "485d286ac2cc6b4ef8270b469df677255201fb77",
+              "bytes": 55605
+            },
+            {
+              "path": "src/workers/audioMixerProcessor.js",
+              "blob": "fbf430d3f59781b7fe9128c748e0011f9ce0ddad",
+              "bytes": 13598
+            },
+            {
+              "path": "src/core/debug/panels/audioPanel.js",
+              "blob": "2d83240cb80a4aa19457b63163d08460c3867ebf",
+              "bytes": 27897
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/render/shaderChunks.js",
+              "blob": "04df4ca23f1190f13f466cf5c47668f09339a62e",
+              "bytes": 3346
+            },
+            {
+              "path": "src/render/shaderEdit.js",
+              "blob": "ad28c832f300d0b9268dcaf8d7c4c7f7fd3d2381",
+              "bytes": 1426
+            },
+            {
+              "path": "src/render/shaderVariants.js",
+              "blob": "3b9174643f26e9b3f3c4759985f66527c34f5026",
+              "bytes": 1276
+            },
+            {
+              "path": "src/shaders/colliderFill.frag.glsl",
+              "blob": "4db98a54155d2d8f17a91eb64e03c519aea835e7",
+              "bytes": 537
+            },
+            {
+              "path": "src/shaders/colliderFill.vert.glsl",
+              "blob": "d80a16913fcd43400fbcbfa88a9e082de783363e",
+              "bytes": 3357
+            },
+            {
+              "path": "src/shaders/colliderFill.wgsl",
+              "blob": "7f03c81cde4d301a51eb40b390ac6b67c8d6e05b",
+              "bytes": 4199
+            },
+            {
+              "path": "src/shaders/decalTile.frag.glsl",
+              "blob": "ee9963644eb446ecf9f86b36d962fda5a51ad124",
+              "bytes": 431
+            },
+            {
+              "path": "src/shaders/decalTile.vert.glsl",
+              "blob": "c6a12565d0f743a27fbcacb921c64bdee31ec88f",
+              "bytes": 681
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "ford442/image_video_effects",
+      "revision": "2c8ea0072ed589b7bea327610b468b0272f291cf",
+      "defaultBranch": "main",
+      "license": "unknown",
+      "stars": 9,
+      "updated": "2026-12-07T00:52:57Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "public/shaders/gen-art-deco-sky-prismatic.wgsl",
+              "blob": "51026f29bdfd93b33ea59808984d52a2f11a5349",
+              "bytes": 14840
+            },
+            {
+              "path": "public/shaders/gen-art-deco-sky.wgsl",
+              "blob": "9e0ba38b8a9c5981604ad257f7833bb79944bd6b",
+              "bytes": 19113
+            },
+            {
+              "path": "public/shaders/pixel-scattering.wgsl",
+              "blob": "6e972efff856dc90c0a2f0195a4c979a1ccf620e",
+              "bytes": 9690
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "clouds",
+          "paths": [
+            {
+              "path": "public/shaders/alpha-depth-fog-volumetric.wgsl",
+              "blob": "37b5b26be0628f2013d8ccf5f6686ef95ead59f5",
+              "bytes": 6907
+            },
+            {
+              "path": "public/shaders/atmos_volumetric_fog.wgsl",
+              "blob": "c9c7020520ea6573f2828829cb14dfda4609ce7e",
+              "bytes": 9844
+            },
+            {
+              "path": "public/shaders/atmos-fog-volumetric.wgsl",
+              "blob": "b1e51f1d09a64764379b3da44d1a7d21601663dc",
+              "bytes": 5752
+            },
+            {
+              "path": "public/shaders/fire_smoke_volumetric.wgsl",
+              "blob": "af97dd27519e92a8ac5501e09e71187449911ace",
+              "bytes": 11352
+            },
+            {
+              "path": "public/shaders/fire-smoke-volumetric-fog.wgsl",
+              "blob": "42239cc782e9e57c4b05e650fa5bb0a39dba83d6",
+              "bytes": 8598
+            },
+            {
+              "path": "public/shaders/gen_fluffy_raincloud.wgsl",
+              "blob": "fe46ebc56bf4bf7fff13e00499938c482a0cb91d",
+              "bytes": 15149
+            },
+            {
+              "path": "public/shaders/heat-haze-volumetric.wgsl",
+              "blob": "c4f30cde67627a3b4d324d9a698353f3550db500",
+              "bytes": 6375
+            },
+            {
+              "path": "public/shaders/liquid-volumetric-zoom.wgsl",
+              "blob": "61ab851311e1b19d6b0b1c0d3a98fe9d08333661",
+              "bytes": 9639
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "public/shaders/alpha-erosion-terrain.wgsl",
+              "blob": "8b79feace793e4e070f26409c755ee213bf798c6",
+              "bytes": 10538
+            },
+            {
+              "path": "public/shaders/gen-recursive-ancestral-terrains.wgsl",
+              "blob": "82ac2796a4dc22dbbb0666b5b8bb53cf6adaf641",
+              "bytes": 12351
+            },
+            {
+              "path": "public/shaders/recursive-ancestral-terrains.wgsl",
+              "blob": "d3507ecefb4e488de9529dbfd75d5b7cc2ad17ca",
+              "bytes": 9303
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "public/shaders/alpha-watercolor-wetness.wgsl",
+              "blob": "cb6efdf65d6be73943489df4b52dabfdd714e394",
+              "bytes": 9470
+            },
+            {
+              "path": "public/shaders/gen_quantum_foam.wgsl",
+              "blob": "00b5f8342a17d2a45e80ffee2516914e63956e08",
+              "bytes": 11532
+            },
+            {
+              "path": "public/shaders/gen-quantum-foam-alpha.wgsl",
+              "blob": "e02b71c59e6ce5a8e04b3a227a48af711228e90b",
+              "bytes": 15768
+            },
+            {
+              "path": "public/shaders/gen-quantum-foam.wgsl",
+              "blob": "f9bd7c977632e7b904bb8accd3704fccf62e86a4",
+              "bytes": 12782
+            },
+            {
+              "path": "public/shaders/gen-superfluid-quantum-foam.wgsl",
+              "blob": "55993a325b1f5a4bdac76fc3a4bf10c8c0e2e1f5",
+              "bytes": 13459
+            },
+            {
+              "path": "public/shaders/quantum-foam-bilateral.wgsl",
+              "blob": "192155921d898ae0a6a963791a2c2832fd71bfa4",
+              "bytes": 10082
+            },
+            {
+              "path": "public/shaders/quantum-foam-lattice.wgsl",
+              "blob": "49d6f2bb72169550e84315eb15287e1f4220cc83",
+              "bytes": 11620
+            },
+            {
+              "path": "public/shaders/quantum-foam-pass1.wgsl",
+              "blob": "4f4392b2fb7ffdede15250b94733f03b37a49e86",
+              "bytes": 15733
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": []
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "scripts/verify-clean-tree.mjs",
+              "blob": "a33dd4a0967a1e03c19c7aa6caacb7bf130015f4",
+              "bytes": 942
+            },
+            {
+              "path": "public/shaders/gen-fractal-tree-growth.wgsl",
+              "blob": "0197b131697fbd21baa3224c85aba3fe7ddc5beb",
+              "bytes": 7764
+            },
+            {
+              "path": "public/shaders/gen-hyperbolic-tree.wgsl",
+              "blob": "b2905965e14175ca5405b13fe2af25921c7b02c4",
+              "bytes": 9703
+            },
+            {
+              "path": "public/shaders/pixel-scattering.wgsl",
+              "blob": "6e972efff856dc90c0a2f0195a4c979a1ccf620e",
+              "bytes": 9690
+            },
+            {
+              "path": "public/shaders/velvet-scatter-bloom.wgsl",
+              "blob": "4fc941e269db0687816d3b684ef48cc60b535154",
+              "bytes": 7541
+            }
+          ],
+          "api": {
+            "exports": [],
+            "imports": [
+              "node:child_process"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "src/hooks/useHdrToneMap.ts",
+              "blob": "1addc024816b49302970e38de0ca551226fa4783",
+              "bytes": 1256
+            },
+            {
+              "path": "public/shaders/alpha-hdr-bloom-chain.wgsl",
+              "blob": "832a7683a595188d9fb26c6db89da77a6f7f28f3",
+              "bytes": 6396
+            },
+            {
+              "path": "public/shaders/anamorphic-caustic-flare.wgsl",
+              "blob": "06cbc144aa8897194911d7b7d3fcab976473e801",
+              "bytes": 11776
+            },
+            {
+              "path": "public/shaders/bioluminescent-bloom.wgsl",
+              "blob": "06c4cd49e02c466f4ff28c6c65ea9f1f91999627",
+              "bytes": 13983
+            },
+            {
+              "path": "public/shaders/cross-spec-alpha-spectral-bloom.wgsl",
+              "blob": "8fb9b49224ad93a74b7dcda14252feba81a29414",
+              "bytes": 6573
+            },
+            {
+              "path": "public/shaders/encaustic-wax-blackbody.wgsl",
+              "blob": "83645a787a6d09428284f4103d5194e7bb7ae8d9",
+              "bytes": 9213
+            },
+            {
+              "path": "public/shaders/encaustic-wax.wgsl",
+              "blob": "e19eb41c2f5f6b40f63217c112a97a85a8a8f1ed",
+              "bytes": 7033
+            },
+            {
+              "path": "public/shaders/gen-bioreactor-bloom.wgsl",
+              "blob": "4e8958e16da34fcac4aeb006fac494752b8c6ffd",
+              "bytes": 11280
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "animation",
+          "paths": [
+            {
+              "path": "public/shaders/gen-abyssal-quantum-leviathan-skeleton.wgsl",
+              "blob": "78da24c7796130f2fcc2ae0084d31e405da13f2c",
+              "bytes": 20991
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "physics",
+          "paths": [
+            {
+              "path": "src/renderer/webgpu/physicsLabSet2.test.ts",
+              "blob": "70fbbfcb3b96a4309eb6522b9c232598e3e74fac",
+              "bytes": 23453
+            },
+            {
+              "path": "public/shaders/fabric-constraint.wgsl",
+              "blob": "0d2b53e11b01a8c08121b1e4ff33927d920a5012",
+              "bytes": 6899
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "public/shaders/aerogel-smoke-hdr.wgsl",
+              "blob": "5a5d0f76598ebfecb679e0bb6a2a55ba236d194d",
+              "bytes": 6588
+            },
+            {
+              "path": "public/shaders/aerogel-smoke.wgsl",
+              "blob": "a4ce214b89e097989f1deeb7868de428034c37b7",
+              "bytes": 9048
+            },
+            {
+              "path": "public/shaders/alpha-fire-temperature.wgsl",
+              "blob": "6fe88000e70dd07e372df01990bdee259d204668",
+              "bytes": 8270
+            },
+            {
+              "path": "public/shaders/alpha-fluid-simulation-paint.wgsl",
+              "blob": "5e4936a6d9759d006b881ae041de496fb3957492",
+              "bytes": 8467
+            },
+            {
+              "path": "public/shaders/ferrofluid-em.wgsl",
+              "blob": "d1d1856eb1a3f94ca832b448f245f5f969736083",
+              "bytes": 9590
+            },
+            {
+              "path": "public/shaders/ferrofluid-spikes.wgsl",
+              "blob": "e2f75b960c5bbeef3f57c019ca848522efccf7f3",
+              "bytes": 18537
+            },
+            {
+              "path": "public/shaders/ferrofluid.wgsl",
+              "blob": "accadbdf457c185560d27bd38e3a318df3697117",
+              "bytes": 9868
+            },
+            {
+              "path": "public/shaders/fire_smoke_volumetric.wgsl",
+              "blob": "af97dd27519e92a8ac5501e09e71187449911ace",
+              "bytes": 11352
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "src/services/shadertoyToPixelocity.test.ts",
+              "blob": "f84d5ce963a2860c298f5b2375154e1758f913cc",
+              "bytes": 5167
+            },
+            {
+              "path": "src/services/shadertoyToPixelocity.ts",
+              "blob": "b7a70a4ac43d8d64c1f8c8c9ba1e2040d0406e66",
+              "bytes": 12647
+            },
+            {
+              "path": "public/shaders/gen-isometric-city.wgsl",
+              "blob": "2b6ad62bd5aeade60ce2b9a7b3b380c1e4dc196b",
+              "bytes": 13803
+            },
+            {
+              "path": "public/shaders/gen-velocity-bloom.wgsl",
+              "blob": "d56206af48fe249fe2a24b352c832137fbbd36bb",
+              "bytes": 15086
+            },
+            {
+              "path": "public/shaders/luma-velocity-melt.wgsl",
+              "blob": "d87a0feb1930ef8604cf68a337f981aa48089d7b",
+              "bytes": 10472
+            },
+            {
+              "path": "public/shaders/velocity-field-paint.wgsl",
+              "blob": "cbc6aa2f2a7fa2f70ca184a1a54b108552a5c333",
+              "bytes": 9707
+            },
+            {
+              "path": "public/wasm/pixelocity_wasm_jspi.js",
+              "blob": "bb5e885fb2418713472ea7c174476a28faa94ee2",
+              "bytes": 74398
+            },
+            {
+              "path": "public/wasm/pixelocity_wasm.js",
+              "blob": "810748d2c6c41b725a30b7d43411b81e030e1c5f",
+              "bytes": 77618
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "src/hooks/useAudioAnalyzer.test.ts",
+              "blob": "4f528f7c4660eceb1e8a384e79ea95ce497c4140",
+              "bytes": 2029
+            },
+            {
+              "path": "src/hooks/useAudioAnalyzer.ts",
+              "blob": "5b529305e78f31d3040ac944207c3f73b5c8acc5",
+              "bytes": 4899
+            },
+            {
+              "path": "src/hooks/useAudioReactiveParams.ts",
+              "blob": "fb5a08460ec551d7225dd4be413da9b9a1037ecb",
+              "bytes": 6517
+            },
+            {
+              "path": "src/services/audioGraph.test.ts",
+              "blob": "53dde9c440357ec8f1774b03987ba43a565550d4",
+              "bytes": 2199
+            },
+            {
+              "path": "src/services/audioGraph.ts",
+              "blob": "448cb45924e72d41b8e84cc18d80c55005ecbb85",
+              "bytes": 3090
+            },
+            {
+              "path": "src/services/audioParamHold.test.ts",
+              "blob": "1f5daa83ad56f2faf81f2406f0439849f8c448db",
+              "bytes": 1423
+            },
+            {
+              "path": "src/services/audioParamHold.ts",
+              "blob": "6a5526ad6f298dd96046f0bc1bcfc824a2a95e02",
+              "bytes": 3156
+            },
+            {
+              "path": "src/services/offlineAudio.test.ts",
+              "blob": "1a1fd5b59daaeb4ee4360e5438463aba0555daec",
+              "bytes": 2890
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "src/__tests__/generativeShaderProposals.test.ts",
+              "blob": "165101d33283fcb454ff5ca71f16f1e9b98fd15d",
+              "bytes": 1360
+            },
+            {
+              "path": "src/__tests__/shaderDefinitionSchema.test.ts",
+              "blob": "f6e2975d561b0a45eee27b3081eceb3a31e1ff36",
+              "bytes": 4158
+            },
+            {
+              "path": "src/components/ShaderBrowser.tsx",
+              "blob": "c79fcd3cbb6f0d45c0ba3fd419ea57e0f01ade78",
+              "bytes": 14178
+            },
+            {
+              "path": "src/components/ShaderBrowserWithRatings.tsx",
+              "blob": "a3fc626b77b8f06e36332e3b6f8cf7ae011adf10",
+              "bytes": 9717
+            },
+            {
+              "path": "src/components/ShaderCoordinateMenu.tsx",
+              "blob": "7231b4d148956edbaa1da65e92b95d2819c5ea09",
+              "bytes": 22024
+            },
+            {
+              "path": "src/components/ShaderGallery.test.tsx",
+              "blob": "b52d539df799d37cce11f82c94df99195d2eea5d",
+              "bytes": 2592
+            },
+            {
+              "path": "src/components/ShaderGallery.tsx",
+              "blob": "aa900d5f3ffa5e8f3d193af18272c5929d1e9447",
+              "bytes": 9217
+            },
+            {
+              "path": "src/components/ShaderMegaMenu.split.test.ts",
+              "blob": "7b92c125eeb6c77320479f05022af5c5d89b1d55",
+              "bytes": 876
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    },
+    {
+      "repo": "opensro-dev/opensro",
+      "revision": "2451904d61a4c0ad73f513fec21cc871f7defa9e",
+      "defaultBranch": "main",
+      "license": "AGPL-3.0",
+      "stars": 125,
+      "updated": "2026-12-07T00:49:44Z",
+      "treeTruncated": false,
+      "modules": [
+        {
+          "capability": "sky",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/sky-geometry.ts",
+              "blob": "8d65d57d5e7c11665bbf36efc099fed443540658",
+              "bytes": 3596
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/world/world-atmosphere.ts",
+              "blob": "542166c709da4664ff1761de051e975a7cba81e6",
+              "bytes": 8737
+            }
+          ],
+          "api": {
+            "exports": [
+              "skyGroups"
+            ],
+            "imports": [
+              "@/engine/contracts/scene",
+              "@/engine/foundation/rendering/world-math"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "terrain",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/audio/terrain-sounds.ts",
+              "blob": "4ac3ce05fc2c12cbf1043c03d9ba09dbcda8e5aa",
+              "bytes": 10218
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/navigation/terrain-object-cells.ts",
+              "blob": "9279702d2e6721415760856e16d7242a480a2cda",
+              "bytes": 2686
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/terrain-associations.ts",
+              "blob": "0338816dabec97f00166da9b83d2c8424760b0c6",
+              "bytes": 3357
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/terrain-interaction.ts",
+              "blob": "5747cad293e371affffcfec92c3ae24f35f9a7e7",
+              "bytes": 8441
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/world/terrain-parts.ts",
+              "blob": "3caeb13d2e933997a46b4eaa977226748012d166",
+              "bytes": 6897
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/world/terrain-layers.ts",
+              "blob": "c3f5935421f421433a4f0ce1a4516d04f2303665",
+              "bytes": 15166
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/world/world-terrain.ts",
+              "blob": "f238925014603a1fcc4c5a91f2c1b1a0f58713c2",
+              "bytes": 17124
+            }
+          ],
+          "api": {
+            "exports": [
+              "SoundTerrain",
+              "terrainSoundName",
+              "decodeSoundTerrain",
+              "sampleSoundTerrain",
+              "sampleFootstepSurface"
+            ],
+            "imports": [
+              "@/engine/contracts/gameplay",
+              "@/engine/foundation/assets/base64",
+              "@/engine/foundation/world/plane"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "water",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/dungeon-water.ts",
+              "blob": "44ecd035fb93f8a8645f81941986c7afa7e3fffb",
+              "bytes": 2862
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/water-reflection.ts",
+              "blob": "74736103d405e598017cd1bc60914d1d00b02979",
+              "bytes": 1406
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/platform/keep-awake.ts",
+              "blob": "00361ab0a36e742a86fa5595b3c57f264744de10",
+              "bytes": 2390
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/water-reflection.ts",
+              "blob": "f6466b0f74b462211dde3ecd6e4085ae901a85cc",
+              "bytes": 6607
+            }
+          ],
+          "api": {
+            "exports": [
+              "DungeonWaterSurface",
+              "dungeonWaterGroup"
+            ],
+            "imports": [
+              "./world-math",
+              "@/engine/contracts/scene"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "vegetation",
+          "paths": [
+            {
+              "path": "scripts/lib/gameTree.mjs",
+              "blob": "b9750253502e5cb9330ac367e0474ba4eb395436",
+              "bytes": 14721
+            },
+            {
+              "path": "scripts/archive/probes/treeIdentityScale.mjs",
+              "blob": "88a3940b02e63828b7c0d164b85677b2eb736999",
+              "bytes": 10875
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/ui/hud/map-guide-tree.ts",
+              "blob": "5fc76f1146bc211150864518fb9024d977d3c1a6",
+              "bytes": 13099
+            }
+          ],
+          "api": {
+            "exports": [
+              "GAME_ARCHIVES",
+              "TEXTDATA_FOLDER",
+              "RESINFO_FOLDER",
+              "ARCHIVE_SUFFIX",
+              "EXTRACTED_LAYOUT",
+              "splitGamePath",
+              "extractedGamePath",
+              "canonicalGamePath",
+              "createGameTree",
+              "buildGameTree",
+              "useBuildGameTree",
+              "buildGameTreeSwapped",
+              "gameReadDigest"
+            ],
+            "imports": [
+              "node:crypto",
+              "node:fs",
+              "node:path",
+              "../build/graph/reads.mjs",
+              "../build/world/paths.mjs",
+              "./pk2.mjs"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "lighting",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/character-shadow.ts",
+              "blob": "726646ddc834eefe46af2ecd1de7a132d45ec1c6",
+              "bytes": 11359
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/sun-shadow-math.ts",
+              "blob": "867f70c252d8da78279881763bccd754caf5331d",
+              "bytes": 3711
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/water-reflection.ts",
+              "blob": "74736103d405e598017cd1bc60914d1d00b02979",
+              "bytes": 1406
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/characters/shadow-candidates.ts",
+              "blob": "025fd1a07df8a6775ac52bff63b39f2aae4fc0d0",
+              "bytes": 5812
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/bloom.ts",
+              "blob": "89fccbfd1ed6bbd777b593ec33c41f74003d5611",
+              "bytes": 12867
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/character-shadows.ts",
+              "blob": "02ca877122400a51ad9e54e24b1193b858742853",
+              "bytes": 15460
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/geometry-shadows.ts",
+              "blob": "6183d683a90d0c779e409d5791037196ca1058a6",
+              "bytes": 5094
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/sun-shadow.ts",
+              "blob": "3c9812b34c5f054b8d0c11a67911833eba9010bd",
+              "bytes": 12045
+            }
+          ],
+          "api": {
+            "exports": [
+              "SHADOW_LIMIT",
+              "SHADOW_DISTANCE",
+              "BLOB_SHADOW_TEXTURE",
+              "ShadowProjection",
+              "shadowProjection",
+              "ShadowTerrainSurface",
+              "ShadowReceiverBounds",
+              "shadowReceiverBounds",
+              "characterShadowReceiver",
+              "ShadowReceiverTopology",
+              "characterShadowTopology",
+              "projectShadowReceiver"
+            ],
+            "imports": [
+              "@/engine/contracts/geometry",
+              "./world-math",
+              "./terrain-interaction",
+              "@/engine/foundation/math/hypot",
+              "@/engine/foundation/assets/native-image-path"
+            ]
+          },
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "animation",
+          "paths": [
+            {
+              "path": "scripts/archive/lib/npcAnimationContactMarkers.mjs",
+              "blob": "54166292ed9b84107aecbc48f4430da543a6c024",
+              "bytes": 1224
+            },
+            {
+              "path": "apps/client-next/tools/audit/checks/animation-dispatch.mjs",
+              "blob": "649f9b5f24e05af34aa00c57b9cee95a8529f463",
+              "bytes": 7363
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/action-refresh.ts",
+              "blob": "14e198dd8fc7bd315e885f5a28979f210bb48000",
+              "bytes": 5425
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/action-schedule.ts",
+              "blob": "67f033c15129bd99672c843d034fd447bcdc3084",
+              "bytes": 12600
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/action-time.ts",
+              "blob": "35ca7035e3cf04dd0836ae89f994e405b7d6d88d",
+              "bytes": 2251
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/actor-clock.ts",
+              "blob": "ae59bede5c6a2bbca82f5d64bca8ee028041bd38",
+              "bytes": 4642
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/actor-query-rows.ts",
+              "blob": "255bf14fa481f46509b19b36e467e26c799ad334",
+              "bytes": 2025
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/animated-material.ts",
+              "blob": "534cf33b6b8acba70a323ad3ce0d11f5acc617d0",
+              "bytes": 6416
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "particles",
+          "paths": [
+            {
+              "path": "scripts/local/smoke.mjs",
+              "blob": "9a57409190afcfd6faa2a8d278e7f30e4daf12f6",
+              "bytes": 6428
+            },
+            {
+              "path": "apps/client-next/tools/beta/release-smoke.mjs",
+              "blob": "a3ece3ec13b088ed8287dd2968f3249863804b20",
+              "bytes": 13257
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/bsr-particle-transform.ts",
+              "blob": "6353eb5b04613010238bb4777a908a5b41af9dc0",
+              "bytes": 9810
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/deferred-particles.ts",
+              "blob": "c02e092aaf67ed4244bb75d872df5c327381df01",
+              "bytes": 7500
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/equipment-particles.ts",
+              "blob": "5f1561a36686bd86b5c2aa18ed740410ac4785cc",
+              "bytes": 2369
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/model-particles.ts",
+              "blob": "75b83e20fc95122570d983a8f20d170883be2282",
+              "bytes": 5256
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/particle-command-frames.ts",
+              "blob": "d247907c043f8ebe24563f66dabd1503fdd34ae8",
+              "bytes": 2731
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/particle-emission.ts",
+              "blob": "ee3dc930e776ff7d4ed7ee1b662f0079f1b23bdd",
+              "bytes": 2365
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "buildings",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/navigation/dungeon-navigation.ts",
+              "blob": "37f3484665110f148a94a6cba1626e25ecaba607",
+              "bytes": 5368
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/navigation/dungeon-ownership.ts",
+              "blob": "d986b8083857a383b48a0834c3498eb1893ecb2b",
+              "bytes": 10432
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/dungeon-camera.ts",
+              "blob": "88e605c2c3d2caa9ddebf54e29a881209ab14ad4",
+              "bytes": 1116
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/dungeon-fog.ts",
+              "blob": "43a9b597aae012ed51e37caa4c76d8305d794ac7",
+              "bytes": 1685
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/dungeon-lights.ts",
+              "blob": "1d8eeb2e5db6f2c0348ed18efe435c7dd210a014",
+              "bytes": 2893
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/dungeon-water.ts",
+              "blob": "44ecd035fb93f8a8645f81941986c7afa7e3fffb",
+              "bytes": 2862
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/ui/hud/fortress-dungeon-hud.ts",
+              "blob": "131bb4ebb9488c1f902804dccce051e0e816f5ad",
+              "bytes": 3543
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/ui/hud/fortress-dungeon-view.ts",
+              "blob": "05ce66c3618e67dbcf2f18296db4961d92e6050f",
+              "bytes": 7316
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "audio",
+          "paths": [
+            {
+              "path": "apps/client-next/tools/audit/audio.mjs",
+              "blob": "3498cc4871c8cdc5542f07bf2ad8c26209e00ad8",
+              "bytes": 16208
+            },
+            {
+              "path": "apps/client-next/tools/generate/item-sounds.mjs",
+              "blob": "89ea471d8c51c4745264af071f25421d0e3e77d7",
+              "bytes": 4469
+            },
+            {
+              "path": "apps/client-next/src/engine/contracts/audio.ts",
+              "blob": "6a0b117939b866e0071d5049770c53bea4bc19ee",
+              "bytes": 1471
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/runtime-sound-cues.ts",
+              "blob": "6976ef8d1a6b38e02e36237506a522af887ff88a",
+              "bytes": 2439
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/sound-selectors.ts",
+              "blob": "b1937a4580227770699bfd67c8ee0a030af7026a",
+              "bytes": 6572
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/audio/environment.ts",
+              "blob": "627980a70f8a5a6f8dc412e4999deded53983290",
+              "bytes": 4063
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/audio/item-sound-catalog.ts",
+              "blob": "5a099ae884e277b15307317c314e6eed56054fd5",
+              "bytes": 4598
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/audio/item-sounds.ts",
+              "blob": "64caceda9e95ceb6b09f2a313ca70b62782961d3",
+              "bytes": 1537
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        },
+        {
+          "capability": "material",
+          "paths": [
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/animated-material.ts",
+              "blob": "534cf33b6b8acba70a323ad3ce0d11f5acc617d0",
+              "bytes": 6416
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/effect-material.ts",
+              "blob": "a16ad0d0015abb89eb83476db93b93d984bf1f62",
+              "bytes": 1751
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/animation/model-material-clock.ts",
+              "blob": "12ed18e7bd9cb7a2102fd6a7088e25e54a5e22cc",
+              "bytes": 6050
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/material-timeline.ts",
+              "blob": "005e05d6ff0d0bc06f68146a87442e98d676a91b",
+              "bytes": 1733
+            },
+            {
+              "path": "apps/client-next/src/engine/foundation/rendering/world-material.ts",
+              "blob": "77dcfd67434ed8155f4dacecd03c5a28bac73108",
+              "bytes": 2542
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/animation-shader.ts",
+              "blob": "35c4d59574866ce471470c7705932743475262ba",
+              "bytes": 10703
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/geometry-material.ts",
+              "blob": "ffc97e960a5e804a1dd9fed46e56da5bc98e84fa",
+              "bytes": 14801
+            },
+            {
+              "path": "apps/client-next/src/engine/runtime/renderer/device/particle-graph-shader.ts",
+              "blob": "5f9bc0579ca1425710f767d3667bdb3349e7ec15",
+              "bytes": 41041
+            }
+          ],
+          "api": null,
+          "state": "candidate—not built or verified"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

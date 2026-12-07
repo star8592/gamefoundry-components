@@ -1,0 +1,62 @@
+{
+  "terrain-sky": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "fps": 59.99999999999997,
+    "spec": {
+      "terrain": "finite",
+      "water": "off",
+      "clouds": "off",
+      "sky": "clear",
+      "seed": 1337
+    }
+  },
+  "water-optics": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "fps": 60.00393468424153,
+    "spec": {
+      "terrain": "finite",
+      "water": "volumetric",
+      "clouds": "off",
+      "sky": "haze",
+      "seed": 1337
+    }
+  },
+  "clouds-legacy": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "fps": 60.003934684241564,
+    "spec": {
+      "terrain": "finite",
+      "water": "off",
+      "clouds": "legacy",
+      "sky": "clear",
+      "seed": 1337
+    }
+  },
+  "clouds-realistic": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "fps": 60.00393468424153,
+    "spec": {
+      "terrain": "off",
+      "water": "off",
+      "clouds": "realistic",
+      "sky": "clear",
+      "seed": 1337
+    }
+  },
+  "composition": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "fps": 60.003934684241685,
+    "spec": {
+      "terrain": "finite",
+      "water": "volumetric",
+      "clouds": "legacy",
+      "sky": "clear",
+      "seed": 1337
+    }
+  }
+}
