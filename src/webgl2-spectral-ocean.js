@@ -155,6 +155,17 @@ export function samplePeriodicSpectralField(field,n,x,z,length) {
  * Readback is opt-in for CPU boat-sampling QA, not required for rendering.
  */
 
+function makeFullscreenMRT(renderer, fragmentShader, uniforms) {
+  const material=new THREE.ShaderMaterial({
+    glslVersion:'300 es',
+    vertexShader:'void main(){gl_Position=vec4(position,1.0);}',
+    fragmentShader,uniforms,depthTest:false,depthWrite:false,blending:0,toneMapped:false,
+  });
+  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const geometry=new THREE.PlaneGeometry(2,2);const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;scene.add(mesh);
+  return {scene,camera,material,geometry,mesh};
+}
+
 function makeMrtTarget(n) {
   const target=new THREE.WebGLRenderTarget(n,n,{
     count:2,format:THREE.RGBAFormat,type:THREE.FloatType,
@@ -245,10 +256,10 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
   if(linearFiltering)for(const texture of spatial.textures){
     texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
   }
-  const evolve=makeFullscreen(renderer,EVOLVE_MRT_FRAGMENT_SHADER,{
+  const evolve=makeFullscreenMRT(renderer,EVOLVE_MRT_FRAGMENT_SHADER,{
     uH0:{value:h0},uN:{value:n},uLength:{value:o.length},uTime:{value:0},uGravity:{value:o.gravity},uChoppiness:{value:o.choppiness},
   });
-  const fft=makeFullscreen(renderer,FFT_MRT_FRAGMENT_SHADER,{
+  const fft=makeFullscreenMRT(renderer,FFT_MRT_FRAGMENT_SHADER,{
     uInput0:{value:null},uInput1:{value:null},uN:{value:n},uAxis:{value:0},uStage:{value:0},uMode:{value:0},
   });
   let disposed=false,updates=0,lastTime=null,cpuFields=null;
