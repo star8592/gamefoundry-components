@@ -539,6 +539,1108 @@
       "researchBlockedByLicense": false,
       "releaseRoute": "undecided",
       "implementationEvidence": null
+    },
+    {
+      "id": "sky.analytic-daylight",
+      "category": "sky",
+      "title": "解析日光天空",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Sky.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Sky.js",
+          "line": 274,
+          "marker": "rayleigh",
+          "sha256": "f55a1d774f21c621fa1173f23337f61f109b7c6966a66b7c730b76f5eddfffdc"
+        },
+        {
+          "path": "examples/jsm/objects/Sky.js",
+          "line": 97,
+          "marker": "mieCoefficient",
+          "sha256": "f55a1d774f21c621fa1173f23337f61f109b7c6966a66b7c730b76f5eddfffdc"
+        }
+      ],
+      "technicalPrinciple": "大气散射控制天空颜色",
+      "parameterCandidates": "太阳方向、散射系数",
+      "applicableScenarios": "开放世界",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "water.planar-reflection",
+      "category": "water",
+      "title": "平面反射水面",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Water.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Water.js",
+          "line": 86,
+          "marker": "mirrorCamera",
+          "sha256": "2399cae3f8c446c745c17e60392e7d26d77e1e0b758ed9e40a0906025278c0c6"
+        },
+        {
+          "path": "examples/jsm/objects/Water.js",
+          "line": 61,
+          "marker": "normalSampler",
+          "sha256": "2399cae3f8c446c745c17e60392e7d26d77e1e0b758ed9e40a0906025278c0c6"
+        }
+      ],
+      "technicalPrinciple": "镜像相机与法线扰动",
+      "parameterCandidates": "法线、反射纹理",
+      "applicableScenarios": "港口、湖泊",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "water.flow-map",
+      "category": "water",
+      "title": "流向贴图水体",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Water2.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Water2.js",
+          "line": 62,
+          "marker": "flowDirection",
+          "sha256": "aacbab777b63182a4a570635ac5add2933850c1736a77383bbf3cd2a65e6ef94"
+        },
+        {
+          "path": "examples/jsm/objects/Water2.js",
+          "line": 70,
+          "marker": "flowMap",
+          "sha256": "aacbab777b63182a4a570635ac5add2933850c1736a77383bbf3cd2a65e6ef94"
+        }
+      ],
+      "technicalPrinciple": "流向贴图与反射折射",
+      "parameterCandidates": "流速、流向",
+      "applicableScenarios": "河流",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "material.planar-mirror",
+      "category": "materials",
+      "title": "平面镜像反射",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Reflector.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Reflector.js",
+          "line": 93,
+          "marker": "clipPlane",
+          "sha256": "b5240b9cc39185ea5a9dfabad87631e4ff0e4555838c630e1bd56518ec8c3162"
+        },
+        {
+          "path": "examples/jsm/objects/Reflector.js",
+          "line": 23,
+          "marker": "reflector",
+          "sha256": "b5240b9cc39185ea5a9dfabad87631e4ff0e4555838c630e1bd56518ec8c3162"
+        }
+      ],
+      "technicalPrinciple": "裁剪后的镜像视角",
+      "parameterCandidates": "反射面、纹理大小",
+      "applicableScenarios": "室内、湿地面",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "material.planar-refraction",
+      "category": "materials",
+      "title": "平面玻璃折射",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Refractor.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Refractor.js",
+          "line": 79,
+          "marker": "virtualCamera",
+          "sha256": "340ff7f81bcf6e5ad820015c9876362229042685b9b21d5efd3e918d4968fdab"
+        },
+        {
+          "path": "examples/jsm/objects/Refractor.js",
+          "line": 159,
+          "marker": "clipPlane",
+          "sha256": "340ff7f81bcf6e5ad820015c9876362229042685b9b21d5efd3e918d4968fdab"
+        }
+      ],
+      "technicalPrinciple": "裁剪的虚拟相机渲染透射内容",
+      "parameterCandidates": "折射面、材质",
+      "applicableScenarios": "玻璃、水下观察窗",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "lighting.ssao",
+      "category": "lighting",
+      "title": "屏幕空间环境遮蔽",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/postprocessing/SSAOPass.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/postprocessing/SSAOPass.js",
+          "line": 112,
+          "marker": "kernelRadius",
+          "sha256": "96d07ce12faaea4228127acc25fd2ec5a89de53f833a2c7213075c572bd35031"
+        },
+        {
+          "path": "examples/jsm/postprocessing/SSAOPass.js",
+          "line": 131,
+          "marker": "minDistance",
+          "sha256": "96d07ce12faaea4228127acc25fd2ec5a89de53f833a2c7213075c572bd35031"
+        }
+      ],
+      "technicalPrinciple": "邻域采样强化接触阴影",
+      "parameterCandidates": "半径、距离阈值",
+      "applicableScenarios": "建筑、角色",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "lighting.multiscale-bloom",
+      "category": "lighting",
+      "title": "多尺度辉光",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/postprocessing/UnrealBloomPass.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/postprocessing/UnrealBloomPass.js",
+          "line": 101,
+          "marker": "nMips",
+          "sha256": "4fabc6540bcda90c47d2b0b8d97f50c080fb945ffa15c31b0d0c594c283cf4f8"
+        },
+        {
+          "path": "examples/jsm/postprocessing/UnrealBloomPass.js",
+          "line": 42,
+          "marker": "strength",
+          "sha256": "4fabc6540bcda90c47d2b0b8d97f50c080fb945ffa15c31b0d0c594c283cf4f8"
+        }
+      ],
+      "technicalPrinciple": "多级模糊加权合成高亮",
+      "parameterCandidates": "强度、半径、阈值",
+      "applicableScenarios": "魔法、夜景",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "camera.depth-of-field",
+      "category": "camera",
+      "title": "电影景深",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/postprocessing/BokehPass.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/postprocessing/BokehPass.js",
+          "line": 20,
+          "marker": "focus",
+          "sha256": "3e1b0b0077a190fcea7f728c3929d1b33fb182bbac15549635e113193d868f45"
+        },
+        {
+          "path": "examples/jsm/postprocessing/BokehPass.js",
+          "line": 21,
+          "marker": "aperture",
+          "sha256": "3e1b0b0077a190fcea7f728c3929d1b33fb182bbac15549635e113193d868f45"
+        }
+      ],
+      "technicalPrinciple": "按深度模拟离焦",
+      "parameterCandidates": "焦距、光圈",
+      "applicableScenarios": "剧情、角色展示",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "vfx.selection-outline",
+      "category": "vfx",
+      "title": "选中对象轮廓",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/postprocessing/OutlinePass.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/postprocessing/OutlinePass.js",
+          "line": 39,
+          "marker": "selectedObjects",
+          "sha256": "8eb486b1436432cf6f080c4a55b027f6d56b3ea66a9735c140a8be986107667b"
+        },
+        {
+          "path": "examples/jsm/postprocessing/OutlinePass.js",
+          "line": 123,
+          "marker": "edgeStrength",
+          "sha256": "8eb486b1436432cf6f080c4a55b027f6d56b3ea66a9735c140a8be986107667b"
+        }
+      ],
+      "technicalPrinciple": "对象遮罩与边缘检测",
+      "parameterCandidates": "对象集合、边缘强度",
+      "applicableScenarios": "RTS选兵",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "vfx.temporal-afterimage",
+      "category": "vfx",
+      "title": "时间累积残影",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/postprocessing/AfterimagePass.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/postprocessing/AfterimagePass.js",
+          "line": 29,
+          "marker": "damp",
+          "sha256": "8cc0c8724a674a649d438c932e0b5f287e7d02f9fc35f627b669180bf4d2cc01"
+        },
+        {
+          "path": "examples/jsm/postprocessing/AfterimagePass.js",
+          "line": 77,
+          "marker": "_textureComp",
+          "sha256": "8cc0c8724a674a649d438c932e0b5f287e7d02f9fc35f627b669180bf4d2cc01"
+        }
+      ],
+      "technicalPrinciple": "历史与当前帧混合",
+      "parameterCandidates": "衰减、历史纹理",
+      "applicableScenarios": "高速动作",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "animation.ccd-ik",
+      "category": "animation",
+      "title": "CCD 骨骼逆运动学",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/animation/CCDIKSolver.js"
+      ],
+      "backend": "three.js skeleton",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/animation/CCDIKSolver.js",
+          "line": 91,
+          "marker": "updateOne",
+          "sha256": "9fd886d2c51b235e91bf7170d86fa0d676a17fc7b6ad19f1d8ee6bb52cc25466"
+        },
+        {
+          "path": "examples/jsm/animation/CCDIKSolver.js",
+          "line": 149,
+          "marker": "rotationMin",
+          "sha256": "9fd886d2c51b235e91bf7170d86fa0d676a17fc7b6ad19f1d8ee6bb52cc25466"
+        }
+      ],
+      "technicalPrinciple": "迭代骨骼旋转接近目标",
+      "parameterCandidates": "骨骼链、关节限制",
+      "applicableScenarios": "角色交互",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "camera.orbit-damping",
+      "category": "camera",
+      "title": "带阻尼的环绕镜头",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/controls/OrbitControls.js"
+      ],
+      "backend": "three.js camera",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/controls/OrbitControls.js",
+          "line": 77,
+          "marker": "enableDamping",
+          "sha256": "8801a6fbfe0775849c8f2abb0708c102517168520a777ee91c7770d8fa03de01"
+        },
+        {
+          "path": "examples/jsm/controls/OrbitControls.js",
+          "line": 173,
+          "marker": "minPolarAngle",
+          "sha256": "8801a6fbfe0775849c8f2abb0708c102517168520a777ee91c7770d8fa03de01"
+        }
+      ],
+      "technicalPrinciple": "约束环绕角度和平滑输入",
+      "parameterCandidates": "阻尼、距离、角度",
+      "applicableScenarios": "模型预览",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "camera.pointer-lock",
+      "category": "camera",
+      "title": "第一人称鼠标视角",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/controls/PointerLockControls.js"
+      ],
+      "backend": "browser/three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/controls/PointerLockControls.js",
+          "line": 229,
+          "marker": "movementX",
+          "sha256": "40d58db8018b85038939d4d8bff7112d4b8a0ad0367b37ae6f969eeee4310c25"
+        },
+        {
+          "path": "examples/jsm/controls/PointerLockControls.js",
+          "line": 104,
+          "marker": "pointerSpeed",
+          "sha256": "40d58db8018b85038939d4d8bff7112d4b8a0ad0367b37ae6f969eeee4310c25"
+        }
+      ],
+      "technicalPrinciple": "指针锁定控制视角",
+      "parameterCandidates": "灵敏度、俯仰限制",
+      "applicableScenarios": "探索",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "interaction.raycast-drag",
+      "category": "interaction",
+      "title": "三维射线拖拽",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/controls/DragControls.js"
+      ],
+      "backend": "three.js raycast",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/controls/DragControls.js",
+          "line": 104,
+          "marker": "raycaster",
+          "sha256": "aa0af1effa5c4e628c461bbb3f51a535ee99289c7350e0fab6fc6812b7fb6d8f"
+        },
+        {
+          "path": "examples/jsm/controls/DragControls.js",
+          "line": 41,
+          "marker": "dragstart",
+          "sha256": "aa0af1effa5c4e628c461bbb3f51a535ee99289c7350e0fab6fc6812b7fb6d8f"
+        }
+      ],
+      "technicalPrinciple": "射线选取与拖拽",
+      "parameterCandidates": "对象集合、事件",
+      "applicableScenarios": "关卡编辑",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "vfx.depth-soft-particles",
+      "category": "vfx",
+      "title": "深度柔化粒子",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/tsl/utils/SoftParticles.js"
+      ],
+      "backend": "TSL/WebGPU",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/tsl/utils/SoftParticles.js",
+          "line": 1,
+          "marker": "viewportDepthTexture",
+          "sha256": "a860e5b81b10c8d39a5fb83911151016d1cb934b12360899e39920083a435760"
+        },
+        {
+          "path": "examples/jsm/tsl/utils/SoftParticles.js",
+          "line": 1,
+          "marker": "depthToViewZ",
+          "sha256": "a860e5b81b10c8d39a5fb83911151016d1cb934b12360899e39920083a435760"
+        }
+      ],
+      "technicalPrinciple": "深度融合降低粒子硬边",
+      "parameterCandidates": "场景深度、柔化范围",
+      "applicableScenarios": "烟雾",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "physics.octree-capsule",
+      "category": "physics",
+      "title": "八叉树胶囊碰撞",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/math/Octree.js"
+      ],
+      "backend": "JavaScript/three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/math/Octree.js",
+          "line": 99,
+          "marker": "capsuleIntersect",
+          "sha256": "751f8fff630d2fbc1fa868d7b7f6a1a6ab14dc338011a0a61f6297ae8f5f41ad"
+        },
+        {
+          "path": "examples/jsm/math/Octree.js",
+          "line": 182,
+          "marker": "build",
+          "sha256": "751f8fff630d2fbc1fa868d7b7f6a1a6ab14dc338011a0a61f6297ae8f5f41ad"
+        }
+      ],
+      "technicalPrinciple": "空间分割与胶囊查询",
+      "parameterCandidates": "三角形、胶囊",
+      "applicableScenarios": "角色控制",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "physics.rapier-rigid-body",
+      "category": "physics",
+      "title": "Rapier 刚体接入",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/physics/RapierPhysics.js"
+      ],
+      "backend": "Rapier WASM",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/physics/RapierPhysics.js",
+          "line": 207,
+          "marker": "RigidBodyDesc",
+          "sha256": "0022bfbc6bbcb9b270c5adde57522abed0b34fa68fa500d84766bfd2c948ea0a"
+        },
+        {
+          "path": "examples/jsm/physics/RapierPhysics.js",
+          "line": 127,
+          "marker": "addMesh",
+          "sha256": "0022bfbc6bbcb9b270c5adde57522abed0b34fa68fa500d84766bfd2c948ea0a"
+        }
+      ],
+      "technicalPrinciple": "网格接入刚体系统",
+      "parameterCandidates": "质量、恢复系数",
+      "applicableScenarios": "物理谜题",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "animation.skeleton-retarget",
+      "category": "animation",
+      "title": "骨骼动作重定向",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/utils/SkeletonUtils.js"
+      ],
+      "backend": "three.js skeleton",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/utils/SkeletonUtils.js",
+          "line": 226,
+          "marker": "retargetClip",
+          "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+        },
+        {
+          "path": "examples/jsm/utils/SkeletonUtils.js",
+          "line": 39,
+          "marker": "retarget",
+          "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+        }
+      ],
+      "technicalPrinciple": "源骨骼动作转换到目标骨骼",
+      "parameterCandidates": "骨骼映射、动作",
+      "applicableScenarios": "角色替换",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "materials.approx-subsurface",
+      "category": "materials",
+      "title": "近似次表面透光",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/shaders/SubsurfaceScatteringShader.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/shaders/SubsurfaceScatteringShader.js",
+          "line": 37,
+          "marker": "thicknessMap",
+          "sha256": "60d14b64cb46dfd51c0818949bd44f7d2c48e3fc12e3b5c6a769f1816a4cd9cd"
+        },
+        {
+          "path": "examples/jsm/shaders/SubsurfaceScatteringShader.js",
+          "line": 37,
+          "marker": "thickness",
+          "sha256": "60d14b64cb46dfd51c0818949bd44f7d2c48e3fc12e3b5c6a769f1816a4cd9cd"
+        }
+      ],
+      "technicalPrinciple": "厚度参数辅助透射表现",
+      "parameterCandidates": "厚度贴图、散射",
+      "applicableScenarios": "树叶、皮肤",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "geometry.marching-cubes",
+      "category": "geometry",
+      "title": "Marching Cubes 等值面",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/MarchingCubes.js"
+      ],
+      "backend": "three.js geometry",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/MarchingCubes.js",
+          "line": 48,
+          "marker": "polygonize",
+          "sha256": "2715b747321f6de68d2f7ce9b6f6826c3303db3d4f8397fc886e5aa5b3cccdb6"
+        },
+        {
+          "path": "examples/jsm/objects/MarchingCubes.js",
+          "line": 80,
+          "marker": "isolation",
+          "sha256": "2715b747321f6de68d2f7ce9b6f6826c3303db3d4f8397fc886e5aa5b3cccdb6"
+        }
+      ],
+      "technicalPrinciple": "标量场提取动态网格",
+      "parameterCandidates": "分辨率、等值阈值",
+      "applicableScenarios": "软体造型",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "lighting.occluded-lens-flare",
+      "category": "lighting",
+      "title": "带遮挡检测的镜头光晕",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/objects/Lensflare.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/objects/Lensflare.js",
+          "line": 82,
+          "marker": "occlusionMap",
+          "sha256": "d0b97a875a1ed8c7d04b0220c9a8cd68bfd9f3c00191731348ef5e69c0eca80f"
+        },
+        {
+          "path": "examples/jsm/objects/Lensflare.js",
+          "line": 28,
+          "marker": "LensflareElement",
+          "sha256": "d0b97a875a1ed8c7d04b0220c9a8cd68bfd9f3c00191731348ef5e69c0eca80f"
+        }
+      ],
+      "technicalPrinciple": "光源屏幕位置与遮挡计算",
+      "parameterCandidates": "纹理、光源",
+      "applicableScenarios": "日照",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "geometry.mesh-simplify",
+      "category": "geometry",
+      "title": "网格简化与 LOD",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/modifiers/SimplifyModifier.js"
+      ],
+      "backend": "meshoptimizer/three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/modifiers/SimplifyModifier.js",
+          "line": 5,
+          "marker": "MeshoptSimplifier",
+          "sha256": "d1e1482576667e0fe7a3e69779861b69ce52ed308eae68f2cdca78a52334ce64"
+        },
+        {
+          "path": "examples/jsm/modifiers/SimplifyModifier.js",
+          "line": 9,
+          "marker": "simplify",
+          "sha256": "d1e1482576667e0fe7a3e69779861b69ce52ed308eae68f2cdca78a52334ce64"
+        }
+      ],
+      "technicalPrinciple": "减少几何复杂度",
+      "parameterCandidates": "目标顶点、误差",
+      "applicableScenarios": "大型场景",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "geometry.hard-edge-normal",
+      "category": "geometry",
+      "title": "锐边拆分与法线保护",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/modifiers/EdgeSplitModifier.js"
+      ],
+      "backend": "three.js geometry",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/modifiers/EdgeSplitModifier.js",
+          "line": 30,
+          "marker": "cutOffAngle",
+          "sha256": "b446e4ca638abbbd5b33a58317e6647a88d9c394bb5f25d357b1ff2e388a1306"
+        },
+        {
+          "path": "examples/jsm/modifiers/EdgeSplitModifier.js",
+          "line": 13,
+          "marker": "split",
+          "sha256": "b446e4ca638abbbd5b33a58317e6647a88d9c394bb5f25d357b1ff2e388a1306"
+        }
+      ],
+      "technicalPrinciple": "按角度拆分硬边",
+      "parameterCandidates": "角度阈值",
+      "applicableScenarios": "建筑、机械",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "assets.ktx2-texture",
+      "category": "assets",
+      "title": "KTX2 压缩纹理解码",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/loaders/KTX2Loader.js"
+      ],
+      "backend": "Basis Universal/three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/loaders/KTX2Loader.js",
+          "line": 135,
+          "marker": "detectSupport",
+          "sha256": "984261d9911b456fdeb299c2a1a0e0afc056638b9bd0aefe97a43c0cc08f65e7"
+        },
+        {
+          "path": "examples/jsm/loaders/KTX2Loader.js",
+          "line": 162,
+          "marker": "transcoderPath",
+          "sha256": "984261d9911b456fdeb299c2a1a0e0afc056638b9bd0aefe97a43c0cc08f65e7"
+        }
+      ],
+      "technicalPrinciple": "探测 GPU 支持并转码",
+      "parameterCandidates": "转码器、纹理",
+      "applicableScenarios": "资产库",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "assets.draco-mesh",
+      "category": "assets",
+      "title": "Draco 压缩网格解码",
+      "repo": "mrdoob/three.js",
+      "revision": "303d01252f6816bb47224f1ed3fd31fdcdf77e6a",
+      "paths": [
+        "examples/jsm/loaders/DRACOLoader.js"
+      ],
+      "backend": "Draco/three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset-and-dependency",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null,
+      "sourceEvidence": [
+        {
+          "path": "examples/jsm/loaders/DRACOLoader.js",
+          "line": 206,
+          "marker": "decodeGeometry",
+          "sha256": "344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9"
+        },
+        {
+          "path": "examples/jsm/loaders/DRACOLoader.js",
+          "line": 67,
+          "marker": "decoderPaths",
+          "sha256": "344684542690b7381d86970bbc428a87c89293730f9e9ec8be592b9e5b3263a9"
+        }
+      ],
+      "technicalPrinciple": "解码压缩几何",
+      "parameterCandidates": "解码器、属性",
+      "applicableScenarios": "Web模型",
+      "reviewScope": "源码注释及关键标记定位；未运行或视觉验收"
+    },
+    {
+      "id": "vegetation.impostor-azimuth",
+      "category": "vegetation",
+      "title": "八方向远景森林代理",
+      "repo": "imSarah/threejs-world",
+      "revision": "398320e9bcf74bf4c15532fafff4c565f7729b37",
+      "paths": [
+        "src/vegetation/Impostors.ts",
+        "src/vegetation/Forests.ts"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "adapted",
+      "target": "tidebound",
+      "runtimeEvidence": "evidence/impostor-oak/report.json",
+      "adapter": "src/forest-impostor.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/forest-impostor.test.js",
+      "reviewScope": "基于多视角烘焙原理独立实现；仅固定光照颜色与透明度，无深度法线融合；通过千树独立场景测试"
     }
   ]
 }

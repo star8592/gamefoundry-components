@@ -27,3 +27,11 @@ RTX 5070 Ti 1280×720 独立实验：13 棵树，近景 71142 三角面 / 21 dra
 `import {createPainterly} from 'gamefoundry-components/painterly'`。调用 mesh(geometry,{color,brushwork,projectionScale}) 构造独立网格，setStyle('impasto'|'gouache'|'soft') 切换预设，setBrushwork() 控制附着表面的三维笔触，dispose() 释放内部资源。输入几何由调用方拥有，组件克隆后持有。上游源文件与许可保留在 vendor/painterly。
 
 独立构建页面 painterly.html，三种预设浏览器测试无错误。场景 18 网格、15656 笔触、28 draw calls、32684 triangles；已查看三张截图，笔触可见，但场景简陋且厚涂和水粉差异有限，不能作为美术定版。未测 GPU 帧时间、游戏大场景及低端显卡。两张技术卡标记 adapted，未标 readyToUse。
+
+### 八方向远景森林代理（独立实现）
+
+`bakeTreeViews(renderer,tree,{views:8,size:256})` 对归一化独立树模型进行八方向颜色和 alpha 烘焙。`createImpostorForest({atlas,placements})` 按水平观察角选择对应纹理并使用 GPU 实例化；每棵仅两个三角面。调用方拥有 atlas；组件负责自身网格与材质。借鉴多视角 impostor 思想，未移植 Three.js World 的 WebGPU/TSL 深度法线算法。
+
+RTX 5070 Ti、1280×720、1000棵：森林 2000 triangles / 8 draw calls，含地面 2002 / 9；两视角近期帧间隔样本 p95 16.7/16.8ms，浏览器无错误。截图已查看，可形成远景连续树冠，但地面单调、树种单一、固定光照，无视角混合、无近景切换、无山地或 Tidebound 集成验证。不可将此视为完整美术森林或八面体深度代理。证据 evidence/impostor-oak/。
+
+并行候选卡合并仅追加不存在的 ID，保留当前分支较成熟的适配状态；候选来源的独立运行验证仍待完成。
