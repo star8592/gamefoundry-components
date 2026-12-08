@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-08",
+  "cards": [
+    {
+      "id": "terrain.scanned-massif",
+      "category": "terrain",
+      "title": "扫描山体与高度场",
+      "repo": "billpwchan/halcyon",
+      "revision": "d06d15dec5c768d45397845dc627915f17f7150b",
+      "paths": [
+        "src/world/massif.js",
+        "src/world/heightfield.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "water.fft",
+      "category": "water",
+      "title": "FFT 海洋",
+      "repo": "billpwchan/halcyon",
+      "revision": "d06d15dec5c768d45397845dc627915f17f7150b",
+      "paths": [
+        "src/world/ocean.js",
+        "src/world/oceansim.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vegetation.scan-atlas",
+      "category": "vegetation",
+      "title": "扫描植被图集与实例化",
+      "repo": "billpwchan/halcyon",
+      "revision": "d06d15dec5c768d45397845dc627915f17f7150b",
+      "paths": [
+        "src/veg/vegetation.js",
+        "scripts/flora.mjs"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "asset.coastal",
+      "category": "assets",
+      "title": "海岸建筑与船舶资产管线",
+      "repo": "billpwchan/halcyon",
+      "revision": "d06d15dec5c768d45397845dc627915f17f7150b",
+      "paths": [
+        "scripts/models.mjs",
+        "CREDITS.md"
+      ],
+      "backend": "offline",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vegetation.canopy",
+      "category": "vegetation",
+      "title": "树冠与植被层次",
+      "repo": "StarKnightt/island",
+      "revision": "c3f1b27b45581b31ae2f5a88ab1874ff64c6d0a6",
+      "paths": [
+        "src/veg/Canopy.ts",
+        "src/veg/Vegetation.ts"
+      ],
+      "backend": "WebGPU",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "terrain.erosion",
+      "category": "terrain",
+      "title": "离线岛屿地形生成",
+      "repo": "StarKnightt/island",
+      "revision": "c3f1b27b45581b31ae2f5a88ab1874ff64c6d0a6",
+      "paths": [
+        "tools/gen-island.ts"
+      ],
+      "backend": "offline",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vegetation.impostor",
+      "category": "vegetation",
+      "title": "森林远景替身",
+      "repo": "imSarah/threejs-world",
+      "revision": "398320e9bcf74bf4c15532fafff4c565f7729b37",
+      "paths": [
+        "src/vegetation/Impostors.ts",
+        "src/vegetation/Forests.ts"
+      ],
+      "backend": "WebGPU",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vegetation.leaf-mesh",
+      "category": "vegetation",
+      "title": "叶片与枝干",
+      "repo": "imSarah/threejs-world",
+      "revision": "398320e9bcf74bf4c15532fafff4c565f7729b37",
+      "paths": [
+        "src/vegetation/LeafMesh.ts",
+        "src/vegetation/TreeBuilder.ts"
+      ],
+      "backend": "WebGPU",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vegetation.parametric-tree",
+      "category": "vegetation",
+      "title": "参数化树木",
+      "repo": "dgreenheck/ez-tree",
+      "revision": "dcf309bd86bd521083d9c70f01f2de45fdc7c457",
+      "paths": [
+        "src/lib/tree.js",
+        "src/lib/branch.js"
+      ],
+      "backend": "Three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "built",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "style.painterly",
+      "category": "art-style",
+      "title": "实时绘画材质",
+      "repo": "SeloSlav/threejs-stylized-paint-shader",
+      "revision": "8b7b006d65e73be9093dce393e792c53807094bb",
+      "paths": [
+        "src/PainterlyMaterial.ts",
+        "src/paintTexture.ts"
+      ],
+      "backend": "Three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "style.surface-brushwork",
+      "category": "art-style",
+      "title": "三维表面笔触",
+      "repo": "SeloSlav/threejs-stylized-paint-shader",
+      "revision": "8b7b006d65e73be9093dce393e792c53807094bb",
+      "paths": [
+        "src/SurfaceBrushwork.ts",
+        "src/brushSurface.ts"
+      ],
+      "backend": "Three.js",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "weather.collision-rain",
+      "category": "weather",
+      "title": "GPU 碰撞雨滴",
+      "repo": "ektogamat/threejs-conference",
+      "revision": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+      "paths": [
+        "src/world/weather/createCollisionRain.js",
+        "src/tsl/rainRipples.js"
+      ],
+      "backend": "WebGPU/TSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "lighting.cinematic-grade",
+      "category": "lighting",
+      "title": "电影化调色与后处理",
+      "repo": "ektogamat/threejs-conference",
+      "revision": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+      "paths": [
+        "src/post/postprocessing.js",
+        "src/post/look/cyberpunkLook.js"
+      ],
+      "backend": "WebGPU/TSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "sky.cloud-material",
+      "category": "sky",
+      "title": "程序化云层",
+      "repo": "ektogamat/threejs-conference",
+      "revision": "8cc20593b2270e2ce832e7b7b44356705daddec4",
+      "paths": [
+        "src/clouds/cloudsMaterial.js",
+        "src/clouds/createCloudSky.js"
+      ],
+      "backend": "WebGPU/TSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "terrain.glsl-studies",
+      "category": "terrain",
+      "title": "地貌 Shader 研究",
+      "repo": "gokayfem/glsl-studies",
+      "revision": "119144724910b6c8f0f565609c05d7647d769a4a",
+      "paths": [
+        "terrain"
+      ],
+      "backend": "WebGL2/GLSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "water.glsl-studies",
+      "category": "water",
+      "title": "液体 Shader 研究",
+      "repo": "gokayfem/glsl-studies",
+      "revision": "119144724910b6c8f0f565609c05d7647d769a4a",
+      "paths": [
+        "liquids"
+      ],
+      "backend": "WebGL2/GLSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "material.weathering",
+      "category": "materials",
+      "title": "表面老化与磨损",
+      "repo": "gokayfem/glsl-studies",
+      "revision": "119144724910b6c8f0f565609c05d7647d769a4a",
+      "paths": [
+        "wear"
+      ],
+      "backend": "WebGL2/GLSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vfx.volumes",
+      "category": "vfx",
+      "title": "体积介质研究",
+      "repo": "gokayfem/glsl-studies",
+      "revision": "119144724910b6c8f0f565609c05d7647d769a4a",
+      "paths": [
+        "volumes"
+      ],
+      "backend": "WebGL2/GLSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vfx.stylized",
+      "category": "vfx",
+      "title": "风格化特效研究",
+      "repo": "gokayfem/glsl-studies",
+      "revision": "119144724910b6c8f0f565609c05d7647d769a4a",
+      "paths": [
+        "vfx_stylized"
+      ],
+      "backend": "WebGL2/GLSL",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "vfx.particle-morph",
+      "category": "vfx",
+      "title": "粒子形态变换",
+      "repo": "PSCactux/webgl-shader-lab",
+      "revision": "12126e215a3f0d3fff0eb1a074bb67d4661de7f6",
+      "paths": [
+        "src/effects/ParticleMorph.tsx"
+      ],
+      "backend": "WebGL/R3F",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "all",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    },
+    {
+      "id": "terrain.shader-lab",
+      "category": "terrain",
+      "title": "地形着色实验",
+      "repo": "PSCactux/webgl-shader-lab",
+      "revision": "12126e215a3f0d3fff0eb1a074bb67d4661de7f6",
+      "paths": [
+        "src/effects/Terrain.tsx"
+      ],
+      "backend": "WebGL/R3F",
+      "codeLicense": "MIT",
+      "assetLicense": "review-per-asset",
+      "stage": "source-verified",
+      "target": "tidebound",
+      "runtimeEvidence": null,
+      "adapter": null,
+      "readyToUse": false
+    }
+  ]
+}
