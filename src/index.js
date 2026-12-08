@@ -33,3 +33,6 @@ export async function createEnvironment({renderer,scene,camera,options={},terrai
   return {spec,terrain,water,clouds,sky,update(dt){if(disposed)return;const step=Math.max(0,Math.min(.1,dt));terrain?.update(step,{camera});for(const e of standalone)e.update(step,{camera})},render(){if(disposed)return;if(pipeline)pipeline.render(scene,camera);else renderer.render(scene,camera)},diagnostics(){return {spec,terrain:terrain?.getDiagnostics(),water:water?.getDiagnostics(),clouds:clouds?.getDiagnostics()}},dispose};
  }catch(e){dispose();throw e}
 }
+
+export {createWorldWakeField,KELVIN_HALF_ANGLE,evaluateWakeKernel,snapFieldOrigin,wakeWorldToUv} from './wake-field.js';
+export {createGerstnerWaveField,GERSTNER_VERTEX_CHUNK} from './gerstner-wavefield.js';

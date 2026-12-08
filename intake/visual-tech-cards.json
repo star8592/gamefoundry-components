@@ -41,7 +41,7 @@
       "backend": "WebGL2",
       "codeLicense": "MIT",
       "assetLicense": "review-per-asset",
-      "stage": "built",
+      "stage": "source-verified",
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
@@ -52,7 +52,8 @@
       ],
       "researchBlockedByLicense": false,
       "releaseRoute": "undecided",
-      "implementationEvidence": null
+      "implementationEvidence": null,
+      "reviewScope": "已核验原始源码与许可证；尚无独立适配器、运行证据或 Tidebound 集成，不得标记 built 或 readyToUse"
     },
     {
       "id": "vegetation.scan-atlas",
@@ -1668,6 +1669,85 @@
       "releaseRoute": "independent-implementation",
       "implementationEvidence": "test/scanned-terrain.test.js",
       "reviewScope": "独立 WebGL2 三平面材质，颜色和法线贴图，按地形坡度混合；独立场景通过，游戏集成待验证"
+    },
+    {
+      "id": "water.gerstner-spectrum",
+      "category": "water",
+      "title": "多波段 Gerstner 海浪谱与 CPU/GPU 同步采样",
+      "repo": "reed-soul/SeedOcean",
+      "revision": "115e0ba0d79c46fcb1a0fe27df2046651aa2c103",
+      "paths": [
+        "src/core/fallback/gerstner-ocean.js",
+        "src/core/fft/ocean-simulator.js",
+        "src/core/buoyancy-body.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "none",
+      "stage": "adapted",
+      "target": "tidebound",
+      "runtimeEvidence": "evidence/wake-field/report.json",
+      "adapter": "src/gerstner-wavefield.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/gerstner-wavefield.test.js",
+      "reviewScope": "20 波确定性谱；CPU 精确高度/位移/法线/Jacobian 采样与 GLSL uniform 同步；支持海况切换。独立浏览器场景通过，非 FFT，未集成游戏或验证低端 GPU",
+      "researchSources": [
+        {
+          "repo": "skywalkerqqq/water-three-js",
+          "revision": "7d74d52e3b1923d2c3af4bb2d06f888a8ae2ccbf",
+          "paths": [
+            "src/Ocean.js",
+            "src/shaders/common.js"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water.world-wake-field",
+      "category": "water",
+      "title": "世界坐标持久船尾流、泡沫与岸边湿润场",
+      "repo": "skywalkerqqq/water-three-js",
+      "revision": "7d74d52e3b1923d2c3af4bb2d06f888a8ae2ccbf",
+      "paths": [
+        "src/FoamField.js",
+        "src/Ocean.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "none",
+      "stage": "adapted",
+      "target": "tidebound",
+      "runtimeEvidence": "evidence/wake-field/report.json",
+      "adapter": "src/wake-field.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/wake-field.test.js",
+      "reviewScope": "384² RGBA8 ping-pong 世界坐标场；Kelvin 19.47°发散臂、独立船尾湍流泡沫、岸线湿润、溅水环、历史滚动和海面位移纹理。RTX 5070 Ti 独立浏览器测试通过；尚未接入 Tidebound，未验证低端 GPU",
+      "researchSources": [
+        {
+          "repo": "2600th/web-ocean-3d",
+          "revision": "9a165f2f980700b00ad2863accb033c28c398ed4",
+          "paths": [
+            "src/physics/Wake.ts"
+          ]
+        },
+        {
+          "repo": "reed-soul/SeedOcean",
+          "revision": "115e0ba0d79c46fcb1a0fe27df2046651aa2c103",
+          "paths": [
+            "src/core/wake-field.js"
+          ]
+        }
+      ]
     }
   ]
 }

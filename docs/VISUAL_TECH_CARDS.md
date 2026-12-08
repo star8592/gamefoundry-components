@@ -41,3 +41,13 @@ RTX 5070 Ti、1280×720、1000棵：森林 2000 triangles / 8 draw calls，含�
 `src/scanned-terrain.js`：读取 Halcyon 已烘焙的 USGS 真实高程（1024×945），独立双线性采样、网格生成、坡度混合与三平面颜色/法线映射，使用 Poly Haven 纹理。提供独立地形采样与材质接口。材质适用于普通非实例化网格；并非 Halcyon 的完整 CDLOD 系统。原始高程及纹理出处记录于 src/assets/terrain/ORIGIN.md。
 
 RTX 5070 Ti、1280×720：裸地形 73730 triangles / 2 draws，岩壁材质及900棵坡度筛选的代理树 75530 / 10；浏览器无错误。两张截图均已检查：山脊自然，但山地树群稀疏，边缘地貌、海水及整体光照仍属实验，尚非成品海岛。无同条件 GPU 帧时间或低端测试。地形与岩壁两卡 adapted；不宣称生产可用。
+
+### 多波段海浪谱与世界坐标船尾流（独立适配）
+
+本轮检查了 SeedOcean（115e0ba）、water-three-js（7d74d52）和 web-ocean-3d（9a165f2）三个固定提交及 MIT 许可，拆解其 Gerstner/FFT 后端、CPU/GPU 共享波场、世界坐标泡沫历史、Kelvin 发散臂和船体浮力。未将上游源码直接复制进组件。
+
+- **gamefoundry-components/gerstner-wavefield**：4–24 波确定性海浪谱，CPU 返回高度、水平位移、解析法线、Jacobian 与破碎指标；GPU 通过 shaderChunk 使用同一组波参数。不是 FFT。
+- **gamefoundry-components/wake-field**：384² RGBA8 双缓冲世界坐标场，支持 Kelvin 船尾臂、中央湍流、溅水、岸边湿润、场景中心滚动和海面位移采样。每次更新一次全屏 draw；调用方每帧把新的 texture 绑定回水面材质。
+- 卡库 water.fft 由此前不准确的 built 降级为 source-verified：原始源码已核验，但 GFC 没有 FFT 适配器和运行证据，不能称为已构建。
+
+RTX 5070 Ti / Chrome / ANGLE Vulkan / 1280×720 独立组合测试：20 波；384² 场；240m 覆盖；0.625m/texel；158506 triangles、22 render calls、每帧 1 次 wake 更新 draw；浏览器帧间隔 p95 约 16.8–17.0ms，错误 0。中心滚动测试通过，海况切换及禁用路径通过。帧间隔不是 GPU 执行时间；未测低端 GPU、移动端、长时间内存压力或 Tidebound 集成。截图和 JSON 在 evidence/wake-field/。两张卡仅为 adapted，未标 readyToUse。

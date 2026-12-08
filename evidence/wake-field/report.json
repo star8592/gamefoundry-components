@@ -1,0 +1,185 @@
+{
+  "coastal": {
+    "ready": true,
+    "frames": 181,
+    "state": "coastal",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 181,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": true,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 17,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 1.25,
+      "estimatedHs": 1.2500000000000004,
+      "windDirection": {
+        "x": 0.8,
+        "z": 0.6
+      },
+      "choppiness": 0.78,
+      "backend": "WebGL2 analytic Gerstner"
+    },
+    "field": {
+      "mean": [
+        0.004,
+        0.4981,
+        0.002,
+        0.0043
+      ],
+      "coverage": [
+        0.013,
+        1,
+        0.0054,
+        0.0136
+      ],
+      "max": [
+        0.886,
+        0.608,
+        0.757,
+        0.737
+      ],
+      "samples": []
+    }
+  },
+  "scroll": {
+    "frames": 188,
+    "resolution": 384,
+    "worldSize": 240,
+    "texelSize": 0.625,
+    "emitters": 1,
+    "splashes": 0,
+    "drawCallsPerUpdate": 1,
+    "enabled": true,
+    "center": {
+      "x": 5,
+      "z": -2.5
+    },
+    "channels": {
+      "r": "sea/splash foam",
+      "g": "signed wake elevation encoded 0..1",
+      "b": "hull wake foam",
+      "a": "shore wetness"
+    },
+    "field": {
+      "mean": [
+        0.004,
+        0.4981,
+        0.002,
+        0.0043
+      ],
+      "coverage": [
+        0.0131,
+        1,
+        0.0053,
+        0.0136
+      ],
+      "max": [
+        0.886,
+        0.6,
+        0.784,
+        0.737
+      ],
+      "samples": []
+    }
+  },
+  "storm": {
+    "ready": true,
+    "frames": 481,
+    "state": "storm",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 481,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": true,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 16.9,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 2.8,
+      "estimatedHs": 2.8,
+      "windDirection": {
+        "x": 0.5477859413637759,
+        "z": 0.8366185286283121
+      },
+      "choppiness": 1.05,
+      "backend": "WebGL2 analytic Gerstner"
+    }
+  },
+  "disabled": {
+    "ready": true,
+    "frames": 550,
+    "state": "storm",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 550,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": false,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 16.9,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 2.8,
+      "estimatedHs": 2.8,
+      "windDirection": {
+        "x": 0.5477859413637759,
+        "z": 0.8366185286283121
+      },
+      "choppiness": 1.05,
+      "backend": "WebGL2 analytic Gerstner"
+    }
+  },
+  "errors": []
+}

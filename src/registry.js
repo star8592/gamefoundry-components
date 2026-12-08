@@ -3,8 +3,10 @@ export const components=Object.freeze([
  {id:'terrain.infinite',capability:'terrain',entry:'procedural-terrains/infinite',variants:['infinite']},
  {id:'water.optics',capability:'water',entry:'procedural-terrains/water',variants:['legacy','realistic','volumetric','cinematic','stylized']},
  {id:'clouds.volume',capability:'clouds',entry:'procedural-terrains/clouds',variants:['legacy','realistic']},
- {id:'sky.scattering',capability:'sky',entry:'three/addons/objects/Sky.js',variants:['clear','haze','sunset']}
-].map(c=>Object.freeze({...c,backend:'webgl2',implementation:c.capability==='sky'?'three@0.185.1':'procedural-terrains@2.1.0',source:c.capability==='sky'?'https://github.com/mrdoob/three.js':'https://github.com/ZyFou/ProceduralTerrains',variants:Object.freeze(c.variants)})));
+ {id:'sky.scattering',capability:'sky',entry:'three/addons/objects/Sky.js',variants:['clear','haze','sunset']},
+ {id:'water.gerstner-spectrum',capability:'water-field',entry:'./gerstner-wavefield',variants:['calm','coastal','storm'],backend:'webgl2',implementation:'gamefoundry-components',source:'https://github.com/reed-soul/SeedOcean; https://github.com/skywalkerqqq/water-three-js'},
+ {id:'water.world-wake-field',capability:'water-field',entry:'./wake-field',variants:['kelvin-wake','shoreline-foam','splash'],backend:'webgl2',implementation:'gamefoundry-components',source:'https://github.com/skywalkerqqq/water-three-js; https://github.com/2600th/web-ocean-3d; https://github.com/reed-soul/SeedOcean'}
+].map(c=>Object.freeze({...c,backend:c.backend??'webgl2',implementation:c.implementation??(c.capability==='sky'?'three@0.185.1':'procedural-terrains@2.1.0'),source:c.source??(c.capability==='sky'?'https://github.com/mrdoob/three.js':'https://github.com/ZyFou/ProceduralTerrains'),variants:Object.freeze(c.variants)})));
 export function findComponents(capability,{backend}={}){return components.filter(c=>c.capability===capability&&(!backend||c.backend===backend))}
 export function validateSelection(options={}){
  const spec={terrain:'finite',water:'volumetric',clouds:'legacy',sky:'clear',seed:1337,...options};

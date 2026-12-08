@@ -11,7 +11,9 @@
     "./forest": "./src/forest.js",
     "./painterly": "./src/painterly.js",
     "./forest-impostor": "./src/forest-impostor.js",
-    "./scanned-terrain": "./src/scanned-terrain.js"
+    "./scanned-terrain": "./src/scanned-terrain.js",
+    "./wake-field": "./src/wake-field.js",
+    "./gerstner-wavefield": "./src/gerstner-wavefield.js"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
