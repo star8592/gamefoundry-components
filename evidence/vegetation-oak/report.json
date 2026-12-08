@@ -1,0 +1,27 @@
+{
+  "near": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "lod": [
+      13806,
+      6694,
+      3782
+    ],
+    "frames": 21,
+    "calls": 21,
+    "triangles": 71142
+  },
+  "far": {
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "lod": [
+      13806,
+      6694,
+      3782
+    ],
+    "frames": 138,
+    "calls": 27,
+    "triangles": 49168
+  },
+  "errors": []
+}

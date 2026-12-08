@@ -1,0 +1,4 @@
+Source: https://github.com/dgreenheck/ez-tree
+Revision: dcf309bd86bd521083d9c70f01f2de45fdc7c457
+Build: npm ci; npm run build:lib
+Unmodified compiled ES module (external Three.js).

@@ -1,1 +1,28 @@
-{"name":"gamefoundry-components","version":"0.1.0","description":"Composable, evidence-driven game technology building blocks for Three.js","type":"module","license":"MIT","exports":{".":"./src/index.js","./registry":"./src/registry.js"},"scripts":{"dev":"vite --host 127.0.0.1","build":"vite build --base ./","test":"node --test test/*.test.js","intake":"node scripts/intake.mjs"},"dependencies":{"three":"0.185.1","procedural-terrains":"2.1.0"},"devDependencies":{"vite":"8.4.1"},"engines":{"node":">=22.12.0"}}
+{
+  "name": "gamefoundry-components",
+  "version": "0.1.0",
+  "description": "Composable, evidence-driven game technology building blocks for Three.js",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.js",
+    "./registry": "./src/registry.js",
+    "./vegetation": "./src/vegetation.js"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base ./",
+    "test": "node --test test/*.test.js",
+    "intake": "node scripts/intake.mjs"
+  },
+  "dependencies": {
+    "three": "0.185.1",
+    "procedural-terrains": "2.1.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

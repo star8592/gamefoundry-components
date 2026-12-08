@@ -222,18 +222,18 @@
       "backend": "Three.js",
       "codeLicense": "MIT",
       "assetLicense": "review-per-asset",
-      "stage": "built",
+      "stage": "adapted",
       "target": "tidebound",
-      "runtimeEvidence": null,
-      "adapter": null,
+      "runtimeEvidence": "evidence/vegetation-oak/report.json",
+      "adapter": "src/vegetation.js",
       "readyToUse": false,
       "absorptionRoutes": [
         "reuse-with-permission",
         "independent-implementation"
       ],
       "researchBlockedByLicense": false,
-      "releaseRoute": "undecided",
-      "implementationEvidence": null
+      "releaseRoute": "reuse-with-permission",
+      "implementationEvidence": "test/vegetation.test.js"
     },
     {
       "id": "style.painterly",

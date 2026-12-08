@@ -11,3 +11,9 @@
 研究不因缺少复用授权而跳过：公开技术展示、算法、数学、架构和可观察行为均进入候选研究。允许复用的代码及资产保留必要声明；不具备复用权限的，先提炼抽象需求、数学模型、输入输出契约和性能指标，再由独立实现路线产生原创代码与自制或获授权资产。不以机械改名、改写表达或删除署名代替独立实现。来源授权只影响交付路线，不影响技术发现和原理研究。研究记录、第三方原始实现与可发布自有组件分离。
 
 每张卡提供 absorptionRoutes、researchBlockedByLicense、releaseRoute 和 implementationEvidence 字段。尚未决定交付路线的卡不得标记 readyToUse。
+
+### Oak 植被组件（已完成独立实验适配）
+
+`import {createProceduralTree,loadOakTextures} from 'gamefoundry-components/vegetation'`。使用共享材质贴图、指定米制高度、seed、LOD 距离。调用方负责贴图生命周期，组件负责自身几何与材质释放。原始 EZ-Tree 代码的 MIT 声明及纹理来源保存在 vendor/ez-tree。Bark001 贴图缩小到 512px。
+
+RTX 5070 Ti 1280×720 独立实验：13 棵树，近景 71142 三角面 / 21 draw calls，远景 49168 / 27；浏览器无错误。已查看截图，树皮与枝叶可辨，远景树群稀疏；尚未取得森林实例化、帧时间、低端 GPU 或 Tidebound 实机集成验收，故仍为 adapted 而非 integrated。
