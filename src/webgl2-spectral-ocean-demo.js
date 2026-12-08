@@ -58,10 +58,11 @@ async function rebuild(){
  sim?.dispose();sim=createWebGL2SpectralOcean(renderer,n,{length:256,windSpeed:wind,windDirection:[1,.12],fetch:50000,choppiness:.85,seed:0x20261209});
  if(n!==grid)rebuildGeometry(n);
  material.uniforms.uHeightX.value=sim.heightTexture;material.uniforms.uHeightZ.value=sim.displacementZTexture;
- await sim.update(0);const fields=sim.readback(),reference=sim.reference(0);let max=0,rms=0,imag=0,referenceError=0;
+ await sim.update(0);const readbackStart=performance.now(),fields=sim.readback(),readbackMs=performance.now()-readbackStart,reference=sim.reference(0);let max=0,rms=0,imag=0,referenceError=0;
  for(let i=0;i<fields.height.length;i+=2){const h=fields.height[i];max=Math.max(max,Math.abs(h));rms+=h*h;imag=Math.max(imag,Math.abs(fields.height[i+1]),Math.abs(fields.displacementX[i+1]),Math.abs(fields.displacementZ[i+1]));referenceError=Math.max(referenceError,Math.abs(fields.height[i]-reference.height[i]),Math.abs(fields.height[i+1]-reference.height[i+1]),Math.abs(fields.displacementX[i]-reference.displacementX[i]),Math.abs(fields.displacementX[i+1]-reference.displacementX[i+1]),Math.abs(fields.displacementZ[i]-reference.displacementZ[i]),Math.abs(fields.displacementZ[i+1]-reference.displacementZ[i+1]));}
  rms=Math.sqrt(rms/(n*n));const diag=sim.diagnostics();
- Object.assign(qa,{ready:true,grid:n,diagnostics:diag,field:{heightMax:max,heightRms:rms,heightImaginaryMax:imag,referenceMaxAbsError:referenceError},extensions:{webgl2:renderer.capabilities.isWebGL2,floatColor:renderer.extensions.has('EXT_color_buffer_float')}});
+ const sample=sim.sample(0,0),wrappedSample=sim.sample(256,0),sampleBridgeError=Math.abs(sample.height-wrappedSample.height);
+ Object.assign(qa,{ready:true,grid:n,diagnostics:diag,field:{heightMax:max,heightRms:rms,heightImaginaryMax:imag,referenceMaxAbsError:referenceError,readbackMs,sampleBridgeError},extensions:{webgl2:renderer.capabilities.isWebGL2,floatColor:renderer.extensions.has('EXT_color_buffer_float')}});
  status.textContent='WebGL2 · RGBA32F · '+n+'² · ready';metrics.textContent='JONSWAP '+n+'²\nwind '+wind+' m/s\nheight RMS '+rms.toFixed(3)+' m\nheight max '+max.toFixed(3)+' m\npasses/update '+diag.drawCallsPerUpdate+'\nimaginary residue '+imag.toExponential(2);
  paused=false;render();
 }
@@ -90,9 +91,9 @@ async function start(){
   paused=true;const out=[];
   for(const n of [128,256,512]){
    const s=createWebGL2SpectralOcean(renderer,n,{length:256,windSpeed:Number(windInput.value),windDirection:[1,.12],fetch:50000,choppiness:.85,seed:0x20261209});
-   const t0=performance.now();s.update(1.25);renderer.getContext().finish();const updateMs=performance.now()-t0;
-   const f=s.readback();let rms=0,imag=0;for(let i=0;i<f.height.length;i+=2){rms+=f.height[i]*f.height[i];imag=Math.max(imag,Math.abs(f.height[i+1]));}
-   out.push({size:n,threeFieldUpdateMs:updateMs,heightRms:Math.sqrt(rms/(n*n)),heightImaginaryMax:imag,diagnostics:s.diagnostics()});s.dispose();
+   const t0=performance.now();s.update(1.25);renderer.getContext().finish();const updateMs=performance.now()-t0,readbackStart=performance.now();
+   const f=s.readback(),readbackMs=performance.now()-readbackStart;let rms=0,imag=0;for(let i=0;i<f.height.length;i+=2){rms+=f.height[i]*f.height[i];imag=Math.max(imag,Math.abs(f.height[i+1]));}
+   const sample=s.sample(0,0),wrapped=s.sample(256,0);out.push({size:n,threeFieldUpdateMs:updateMs,readbackMs,heightRms:Math.sqrt(rms/(n*n)),heightImaginaryMax:imag,sampleBridgeError:Math.abs(sample.height-wrapped.height),diagnostics:s.diagnostics()});s.dispose();
   }
   qa.spectralBenchmarks=out;return out;
  };
