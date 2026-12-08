@@ -77,3 +77,11 @@ RTX 5070 Ti 与 GTX 1650 4GB / Chrome / ANGLE Vulkan / 1280×720 双机独立组
 - 输出留在 WebGPU storage buffer，WebGPU 顶点着色器直接采样高度；CPU readback 仅用于验收。
 - Nyquist 奇位移分量归零，保持 Hermitian 对称，避免 IFFT 出现虚部残差。
 - 目前是独立高端实验室路径；Tidebound 正式版仍使用 WebGL2 Gerstner。下一步必须研发 WebGL2 texture FFT 适配器，不能直接混绑 WebGPU buffer。
+
+
+### WebGL2 JONSWAP MRT + worker physics bridge
+
+- 两个 RGBA32F MRT attachment 同步计算 height / displacement X / displacement Z，256² 更新从 40 次 draw 降到 20 次。
+- 游戏视觉海面保持 256² GPU texture，Three.js 顶点着色器直接采样。
+- CPU 船体/环境采样使用相同 H0(k) 的 64² 低通频谱，在 Web Worker 内执行 IFFT；游戏帧循环不做 GPU readback。
+- 64² 低通主要保留船体尺度主浪；高频细纹由 GPU 视觉场负责。QA 仍保留完整 GPU readback 和局部 patch readback。

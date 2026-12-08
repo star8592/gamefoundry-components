@@ -49,3 +49,6 @@ The existing Gerstner sampler remains the WebGL2 baseline. A future FFT ocean mu
 ### JONSWAP spectral ocean
 
 The independent lab now adds a directional JONSWAP spectrum, time-evolved H(k,t), horizontal displacement spectra and three GPU-resident inverse FFT outputs. A WebGPU vertex shader consumes the height buffer directly. This is a validated high-end research path only; Tidebound's current Three.js WebGL2 renderer cannot bind WebGPU storage buffers. The next compatibility task is a WebGL2 texture-backed FFT path and a shared CPU sampling bridge. Keep Gerstner as the production baseline until all vessel, coast, fauna and low-tier regression gates pass.
+
+
+The WebGL2 spectral adapter now uses MRT to halve the ocean FFT draw count. Tidebound's CPU followers consume a 64² low-pass FFT snapshot generated in a Web Worker from the same directional JONSWAP H0 coefficients; no GPU readback is performed in the gameplay loop. This keeps the visual field at 256² while limiting CPU sampling to the dominant boat-scale waves. The measured low-pass error and worker cost are recorded in the spectral-ocean research note; keep the worker resolution and update cadence as explicit performance controls.

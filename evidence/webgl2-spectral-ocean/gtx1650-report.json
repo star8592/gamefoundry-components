@@ -1,0 +1,167 @@
+{
+  "ready": true,
+  "frames": 52,
+  "errors": [],
+  "grid": 256,
+  "diagnostics": {
+    "size": 256,
+    "length": 256,
+    "windSpeed": 10,
+    "updates": 1,
+    "lastTime": 0,
+    "gpuTextures": true,
+    "linearFiltering": true,
+    "packedFields": [
+      "height(RG)",
+      "displacementX(BA)",
+      "displacementZ(RG)"
+    ],
+    "drawCallsPerUpdate": 20,
+    "fft": {
+      "size": 256,
+      "passesPerTransform": 19,
+      "packedComplexFields": 2,
+      "backend": "WebGL2 RGBA32F MRT radix-2 DIT ping-pong"
+    },
+    "cpuSamplingBridge": "CPU worker low-pass FFT (64²) for game physics; GPU readback retained for QA"
+  },
+  "field": {
+    "heightMax": 1.5826208591461182,
+    "heightRms": 0.4012947510567898,
+    "heightImaginaryMax": 6.488878057098191e-7,
+    "referenceMaxAbsError": 0.00003540515899658203,
+    "readbackMs": 52.5,
+    "sampleBridgeError": 0
+  },
+  "extensions": {
+    "webgl2": true,
+    "floatColor": true
+  },
+  "render": {
+    "calls": 1,
+    "triangles": 131072
+  },
+  "browserErrors": [],
+  "spectralBenchmarks": [
+    {
+      "size": 128,
+      "threeFieldUpdateMs": 0.800000011920929,
+      "readbackMs": 6.9000000059604645,
+      "heightRms": 0.41120483535309466,
+      "heightImaginaryMax": 5.882172331439506e-7,
+      "sampleBridgeError": 0,
+      "patchReadbackMs": 8.900000005960464,
+      "patchGrid": 64,
+      "cpuReferenceMs": 4.199999988079071,
+      "lowpassRmsError": 0.06295087839646031,
+      "lowpassMaxError": 0.19523578882217407,
+      "patchSampleHeight": -0.1417152127251029,
+      "patchSampleFinite": true,
+      "diagnostics": {
+        "size": 128,
+        "length": 256,
+        "windSpeed": 10,
+        "updates": 1,
+        "lastTime": 1.25,
+        "gpuTextures": true,
+        "linearFiltering": true,
+        "packedFields": [
+          "height(RG)",
+          "displacementX(BA)",
+          "displacementZ(RG)"
+        ],
+        "drawCallsPerUpdate": 18,
+        "fft": {
+          "size": 128,
+          "passesPerTransform": 17,
+          "packedComplexFields": 2,
+          "backend": "WebGL2 RGBA32F MRT radix-2 DIT ping-pong"
+        },
+        "cpuSamplingBridge": "CPU worker low-pass FFT (64²) for game physics; GPU readback retained for QA"
+      },
+      "windRebuildRms": 0.5047242457361254,
+      "windRebuildChanged": true,
+      "windReferenceError": 0.0000030994415283203125
+    },
+    {
+      "size": 256,
+      "threeFieldUpdateMs": 0.7000000178813934,
+      "readbackMs": 13.900000005960464,
+      "heightRms": 0.4010477940358607,
+      "heightImaginaryMax": 6.611782055188087e-7,
+      "sampleBridgeError": 0,
+      "patchReadbackMs": 6.800000011920929,
+      "patchGrid": 64,
+      "cpuReferenceMs": 4,
+      "lowpassRmsError": 0.06865166111888006,
+      "lowpassMaxError": 0.25196611881256104,
+      "patchSampleHeight": -0.16973518766462803,
+      "patchSampleFinite": true,
+      "diagnostics": {
+        "size": 256,
+        "length": 256,
+        "windSpeed": 10,
+        "updates": 1,
+        "lastTime": 1.25,
+        "gpuTextures": true,
+        "linearFiltering": true,
+        "packedFields": [
+          "height(RG)",
+          "displacementX(BA)",
+          "displacementZ(RG)"
+        ],
+        "drawCallsPerUpdate": 20,
+        "fft": {
+          "size": 256,
+          "passesPerTransform": 19,
+          "packedComplexFields": 2,
+          "backend": "WebGL2 RGBA32F MRT radix-2 DIT ping-pong"
+        },
+        "cpuSamplingBridge": "CPU worker low-pass FFT (64²) for game physics; GPU readback retained for QA"
+      },
+      "windRebuildRms": 0.5213527512469324,
+      "windRebuildChanged": true,
+      "windReferenceError": 0.000045180320739746094
+    },
+    {
+      "size": 512,
+      "threeFieldUpdateMs": 3,
+      "readbackMs": 37.400000005960464,
+      "heightRms": 0.41668601949120826,
+      "heightImaginaryMax": 0.000014979985280660912,
+      "sampleBridgeError": 0,
+      "patchReadbackMs": 8.5,
+      "patchGrid": 64,
+      "cpuReferenceMs": 2.9000000059604645,
+      "lowpassRmsError": 0.06949181706914595,
+      "lowpassMaxError": 0.2523196041584015,
+      "patchSampleHeight": -0.32598412968218327,
+      "patchSampleFinite": true,
+      "diagnostics": {
+        "size": 512,
+        "length": 256,
+        "windSpeed": 10,
+        "updates": 1,
+        "lastTime": 1.25,
+        "gpuTextures": true,
+        "linearFiltering": true,
+        "packedFields": [
+          "height(RG)",
+          "displacementX(BA)",
+          "displacementZ(RG)"
+        ],
+        "drawCallsPerUpdate": 22,
+        "fft": {
+          "size": 512,
+          "passesPerTransform": 21,
+          "packedComplexFields": 2,
+          "backend": "WebGL2 RGBA32F MRT radix-2 DIT ping-pong"
+        },
+        "cpuSamplingBridge": "CPU worker low-pass FFT (64²) for game physics; GPU readback retained for QA"
+      },
+      "windRebuildRms": 0.5439341972929651,
+      "windRebuildChanged": true,
+      "windReferenceError": 0.000049948692321777344
+    }
+  ]
+}

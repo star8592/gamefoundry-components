@@ -26,3 +26,12 @@ The renderer is intentionally a lab harness, not the Tidebound renderer. It vali
 ## Integration boundary
 
 Tidebound currently uses Three.js WebGL2 ShaderMaterial, Gerstner height sampling and a CPU/GPU wave synchronization contract. WebGPU buffers cannot be bound directly to that WebGL renderer. A production integration requires either a WebGL2 FFT/texture adapter or an explicit renderer migration with a verified CPU sampling bridge. Do not replace Gerstner until the new path passes boat floatation, shore, wake, fauna, storm and low-tier GPU regression tests.
+
+
+## WebGL2 compatibility and low-tier physics bridge
+
+The WebGL2 path now uses MRT (two RGBA32F color attachments) to evolve and inverse-transform the height/X-displacement and Z-displacement fields together. A 256² update is 20 draw calls instead of 40. The GPU fields remain resident as textures for the Three.js vertex shader.
+
+For CPU boat physics, a deterministic 64² low-pass spectrum is derived from the same H0(k) coefficients and evaluated in a Web Worker. The low-pass grid shares the 256 m periodic domain and the same time-evolution model; it avoids GPU readback entirely during gameplay. On the GTX 1650 reference run, the worker FFT took about 20.9 ms and returned a snapshot about 62 ms old, while the 256² visual field remained GPU-resident. A 64² low-pass comparison against the full GPU field at 10 m/s showed about 0.063 m RMS height error and 0.195 m maximum sampled error. Treat these as measured reference-run values, not universal hardware guarantees.
+
+The optional 64² local GPU patch readback remains available for QA, but is not used by the game physics loop. The CPU bridge is a low-pass approximation of the visible 256² surface; high-frequency ripples remain visual-only.
