@@ -231,6 +231,7 @@ export async function createWebGPUSpectralOcean(device, n = 256, options = {}) {
   return {
     size: n, length: o.length,
     heightBuffer: spatialBuffers[0], displacementXBuffer: spatialBuffers[1], displacementZBuffer: spatialBuffers[2],
+    update,
     async readback() {
       if (disposed) throw new Error('Spectral ocean is disposed');
       const [height, displacementX, displacementZ] = await Promise.all(spatialBuffers.map(readBuffer));

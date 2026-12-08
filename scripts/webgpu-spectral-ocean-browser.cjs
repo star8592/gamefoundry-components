@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=
  for(let i=0;i<80;i++){try{if((await fetch('http://127.0.0.1:43487/webgpu-spectral-ocean.html')).ok)break}catch{}await new Promise(r=>setTimeout(r,200))}
  browser=await chromium.launch({headless:false,executablePath:'/usr/bin/google-chrome',args:['--enable-webgpu','--enable-unsafe-webgpu','--enable-features=Vulkan,UseSkiaRenderer','--use-vulkan','--ignore-gpu-blocklist','--disable-gpu-sandbox']});
  const page=await browser.newPage({viewport:{width:1440,height:900}}),errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
- await page.goto('http://127.0.0.1:43487/webgpu-spectral-ocean.html');await page.waitForFunction(()=>window.__spectralOceanQA?.ready,{timeout:90000});await page.waitForTimeout(1200);
+ await page.goto('http://127.0.0.1:43487/webgpu-spectral-ocean.html');await page.waitForFunction(()=>window.__spectralOceanQA?.ready&&(window.__spectralOceanQA.field||window.__spectralOceanQA.errors?.length),{timeout:90000});await page.waitForTimeout(1200);
  const report=await page.evaluate(()=>({...window.__spectralOceanQA}));report.browserErrors=errors;
  fs.mkdirSync('evidence/spectral-ocean',{recursive:true});fs.writeFileSync('evidence/spectral-ocean/gtx1650-report.json',JSON.stringify(report,null,2));await page.screenshot({path:'evidence/spectral-ocean/gtx1650.png'});await page.evaluate(()=>window.__pauseSpectralAnimation?.());const benchmarks=await page.evaluate(()=>window.__runSpectralBenchmarks());report.spectralBenchmarks=benchmarks;fs.writeFileSync('evidence/spectral-ocean/gtx1650-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));
