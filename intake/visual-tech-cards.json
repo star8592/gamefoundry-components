@@ -1895,7 +1895,7 @@
       "category": "water",
       "title": "JONSWAP spectral ocean with WebGL2 MRT and CPU worker bridge",
       "repo": "star8592/gamefoundry-components",
-      "revision": "pending-current-branch",
+      "revision": "9efcc32",
       "paths": [
         "src/webgl2-spectral-ocean.js",
         "src/webgl2-spectral-ocean-demo.js",
