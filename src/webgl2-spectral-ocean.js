@@ -160,6 +160,10 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
   if(!isValidGrid(n))throw new RangeError('WebGL2 spectral grid must be a power of two from 8 to 512');
   const o={length:256,windSpeed:10,windDirection:[1,0],fetch:50000,gamma:3.3,alpha:.0081,gravity:9.81,directionalSpread:8,amplitude:1,choppiness:.85,seed:0x4f434541,...options};
   const {texture:h0,h0Data}=createH0Texture(n,o),frequencyHX=makeTarget(n),frequencyZ=makeTarget(n),spatialHX=makeTarget(n),spatialZ=makeTarget(n);
+  const linearFiltering=renderer.extensions.has('OES_texture_float_linear');
+  if(linearFiltering)for(const target of [spatialHX,spatialZ]){
+    target.texture.minFilter=THREE.LinearFilter;target.texture.magFilter=THREE.LinearFilter;target.texture.needsUpdate=true;
+  }
   const evolve=makeFullscreen(renderer,EVOLVE_FRAGMENT_SHADER,{
     uH0:{value:h0},uN:{value:n},uLength:{value:o.length},uTime:{value:0},uGravity:{value:o.gravity},uChoppiness:{value:o.choppiness},uMode:{value:0},
   });
@@ -218,7 +222,7 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
     evolve.material.uniforms.uChoppiness.value=choppiness;cpuFields=null;
   }
   return {
-    size:n,length:o.length,
+    size:n,length:o.length,linearFiltering,
     heightTexture:spatialHX.texture,displacementXTexture:spatialHX.texture,displacementZTexture:spatialZ.texture,
     update,readback,readbackAsync,setWind,
     reference(time){return computeSpectralSpatialFields(h0Data,n,time,o);},
@@ -231,7 +235,7 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
       };
     },
     diagnostics() {
-      return {size:n,length:o.length,windSpeed:o.windSpeed,updates,lastTime,gpuTextures:true,
+      return {size:n,length:o.length,windSpeed:o.windSpeed,updates,lastTime,gpuTextures:true,linearFiltering,
         packedFields:['height(RG)','displacementX(BA)','displacementZ(RG)'],
         drawCallsPerUpdate:2+2*fft.diagnostics().passesPerTransform,
         fft:fft.diagnostics(),cpuSamplingBridge:'async readRenderTargetPixelsAsync; sync readback retained for QA'};
