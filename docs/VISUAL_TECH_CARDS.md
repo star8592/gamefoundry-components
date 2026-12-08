@@ -21,3 +21,9 @@ RTX 5070 Ti 1280×720 独立实验：13 棵树，近景 71142 三角面 / 21 dra
 ### 批量森林实例化（实验适配）
 
 `createForest({placements,seeds,distances,textures})`：三种随机树形共享三档 LOD 几何与材质，按相机距离更新实例矩阵。上游风动着色器未支持实例矩阵，本实验使用标准 PBR 材质，暂不提供批量风动。100 树 RTX 5070 Ti、1280×720 独立实验：近 13 draw calls / 442266 triangles，远 7 / 378202；浏览器无报错，近期帧间隔样本 p95 16.7ms。两张截图已检查：可辨树冠，但远景稀疏、地表简单，尚非合格游戏森林。证据 evidence/forest-oak/。不推断低端性能。
+
+### 绘画材质与固定表面笔触（独立适配）
+
+`import {createPainterly} from 'gamefoundry-components/painterly'`。调用 mesh(geometry,{color,brushwork,projectionScale}) 构造独立网格，setStyle('impasto'|'gouache'|'soft') 切换预设，setBrushwork() 控制附着表面的三维笔触，dispose() 释放内部资源。输入几何由调用方拥有，组件克隆后持有。上游源文件与许可保留在 vendor/painterly。
+
+独立构建页面 painterly.html，三种预设浏览器测试无错误。场景 18 网格、15656 笔触、28 draw calls、32684 triangles；已查看三张截图，笔触可见，但场景简陋且厚涂和水粉差异有限，不能作为美术定版。未测 GPU 帧时间、游戏大场景及低端显卡。两张技术卡标记 adapted，未标 readyToUse。

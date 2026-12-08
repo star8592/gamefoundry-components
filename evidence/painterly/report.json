@@ -1,0 +1,32 @@
+{
+  "results": [
+    {
+      "name": "gouache",
+      "frames": 61,
+      "meshes": 18,
+      "strokes": 15656,
+      "size": 256,
+      "calls": 28,
+      "triangles": 32684
+    },
+    {
+      "name": "impasto",
+      "frames": 113,
+      "meshes": 18,
+      "strokes": 15656,
+      "size": 256,
+      "calls": 28,
+      "triangles": 32684
+    },
+    {
+      "name": "soft",
+      "frames": 166,
+      "meshes": 18,
+      "strokes": 15656,
+      "size": 256,
+      "calls": 28,
+      "triangles": 32684
+    }
+  ],
+  "errors": []
+}

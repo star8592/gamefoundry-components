@@ -248,18 +248,18 @@
       "backend": "Three.js",
       "codeLicense": "MIT",
       "assetLicense": "review-per-asset",
-      "stage": "source-verified",
+      "stage": "adapted",
       "target": "tidebound",
-      "runtimeEvidence": null,
-      "adapter": null,
+      "runtimeEvidence": "evidence/painterly/report.json",
+      "adapter": "src/painterly.js",
       "readyToUse": false,
       "absorptionRoutes": [
         "reuse-with-permission",
         "independent-implementation"
       ],
       "researchBlockedByLicense": false,
-      "releaseRoute": "undecided",
-      "implementationEvidence": null
+      "releaseRoute": "reuse-with-permission",
+      "implementationEvidence": "test/painterly.test.js"
     },
     {
       "id": "style.surface-brushwork",
@@ -274,18 +274,18 @@
       "backend": "Three.js",
       "codeLicense": "MIT",
       "assetLicense": "review-per-asset",
-      "stage": "source-verified",
+      "stage": "adapted",
       "target": "tidebound",
-      "runtimeEvidence": null,
-      "adapter": null,
+      "runtimeEvidence": "evidence/painterly/report.json",
+      "adapter": "src/painterly.js",
       "readyToUse": false,
       "absorptionRoutes": [
         "reuse-with-permission",
         "independent-implementation"
       ],
       "researchBlockedByLicense": false,
-      "releaseRoute": "undecided",
-      "implementationEvidence": null
+      "releaseRoute": "reuse-with-permission",
+      "implementationEvidence": "test/painterly.test.js"
     },
     {
       "id": "weather.collision-rain",

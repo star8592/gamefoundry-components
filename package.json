@@ -8,7 +8,8 @@
     ".": "./src/index.js",
     "./registry": "./src/registry.js",
     "./vegetation": "./src/vegetation.js",
-    "./forest": "./src/forest.js"
+    "./forest": "./src/forest.js",
+    "./painterly": "./src/painterly.js"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
