@@ -93,7 +93,11 @@ async function start(){
    const s=createWebGL2SpectralOcean(renderer,n,{length:256,windSpeed:Number(windInput.value),windDirection:[1,.12],fetch:50000,choppiness:.85,seed:0x20261209});
    const t0=performance.now();s.update(1.25);renderer.getContext().finish();const updateMs=performance.now()-t0,readbackStart=performance.now();
    const f=await s.readbackAsync(),readbackMs=performance.now()-readbackStart;let rms=0,imag=0;for(let i=0;i<f.height.length;i+=2){rms+=f.height[i]*f.height[i];imag=Math.max(imag,Math.abs(f.height[i+1]));}
-   const sample=s.sample(0,0),wrapped=s.sample(256,0);out.push({size:n,threeFieldUpdateMs:updateMs,readbackMs,heightRms:Math.sqrt(rms/(n*n)),heightImaginaryMax:imag,sampleBridgeError:Math.abs(sample.height-wrapped.height),diagnostics:s.diagnostics()});s.dispose();
+   const sample=s.sample(0,0),wrapped=s.sample(256,0),heightRms=Math.sqrt(rms/(n*n));
+   out.push({size:n,threeFieldUpdateMs:updateMs,readbackMs,heightRms,heightImaginaryMax:imag,sampleBridgeError:Math.abs(sample.height-wrapped.height),diagnostics:s.diagnostics()});
+   s.setWind(14,[.25,.97],.95);s.update(2.5);const changed=await s.readbackAsync(),changedReference=s.reference(2.5);let changedRms=0,referenceError=0;
+   for(let i=0;i<changed.height.length;i+=2){changedRms+=changed.height[i]*changed.height[i];referenceError=Math.max(referenceError,Math.abs(changed.height[i]-changedReference.height[i]),Math.abs(changed.displacementX[i]-changedReference.displacementX[i]),Math.abs(changed.displacementZ[i]-changedReference.displacementZ[i]));}
+   out[out.length-1].windRebuildRms=Math.sqrt(changedRms/(n*n));out[out.length-1].windRebuildChanged=Math.abs(out[out.length-1].windRebuildRms-heightRms)>1e-4;out[out.length-1].windReferenceError=referenceError;s.dispose();
   }
   qa.spectralBenchmarks=out;return out;
  };

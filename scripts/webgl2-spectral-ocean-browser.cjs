@@ -9,5 +9,5 @@ const {chromium}=require('playwright'),{spawn}=require('node:child_process'),fs=
  await page.evaluate(()=>window.__pauseWebGL2Spectral?.());const benchmarks=await page.evaluate(()=>window.__runWebGL2Benchmarks());report.spectralBenchmarks=benchmarks;
  fs.writeFileSync('evidence/webgl2-spectral-ocean/gtx1650-report.json',JSON.stringify(report,null,2));
  console.log(JSON.stringify(report,null,2));
- if(!report.extensions?.webgl2||!report.extensions?.floatColor||report.errors.length||errors.length||!report.field||report.field.heightImaginaryMax>2e-4||report.field.referenceMaxAbsError>1e-3||report.field.sampleBridgeError>1e-5||report.field.heightRms<.05||report.field.heightRms>2||benchmarks.length!==3||benchmarks.some(b=>b.heightImaginaryMax>2e-4||b.heightRms<.05||b.heightRms>2))process.exitCode=1;
+ if(!report.extensions?.webgl2||!report.extensions?.floatColor||report.errors.length||errors.length||!report.field||report.field.heightImaginaryMax>2e-4||report.field.referenceMaxAbsError>1e-3||report.field.sampleBridgeError>1e-5||report.field.heightRms<.05||report.field.heightRms>2||benchmarks.length!==3||benchmarks.some(b=>b.heightImaginaryMax>2e-4||b.heightRms<.05||b.heightRms>2||!b.windRebuildChanged||b.windReferenceError>1e-3))process.exitCode=1;
 }finally{await browser?.close();server.kill('SIGTERM')}})().catch(e=>{console.error(e);process.exitCode=1});
