@@ -1,0 +1,218 @@
+import * as THREE from 'three';
+import { createJonswapSpectrum, computeSpectralSpatialFields } from './spectral-ocean.js';
+
+const TAU = Math.PI * 2;
+const VERTEX_SHADER = [
+'in vec3 position;',
+'void main(){gl_Position=vec4(position,1.0);}'
+].join('\n');
+
+const FFT_FRAGMENT_SHADER = [
+'precision highp float;',
+'precision highp int;',
+'uniform sampler2D uInput;',
+'uniform int uN;',
+'uniform int uAxis;',
+'uniform int uStage;',
+'uniform int uMode;',
+'uniform int uInverse;',
+'out vec4 outColor;',
+'int reverseBits(int value,int bits){int x=value;int result=0;for(int i=0;i<bits;i++){result=(result<<1)|(x&1);x>>=1;}return result;}',
+'vec2 cmul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}',
+'void main(){',
+' ivec2 pixel=ivec2(gl_FragCoord.xy);',
+' if(uMode==0){',
+'  int bits=int(log2(float(uN)));int coord=uAxis==0?pixel.x:pixel.y;int reversed=reverseBits(coord,bits);',
+'  ivec2 source=uAxis==0?ivec2(reversed,pixel.y):ivec2(pixel.x,reversed);outColor=texelFetch(uInput,source,0);return;',
+' }',
+' if(uMode==1){',
+'  int coord=uAxis==0?pixel.x:pixel.y;int span=1<<(uStage+1);int halfSpan=span>>1;int within=coord%span;int j=within%halfSpan;',
+'  int group=coord/span;int first=group*span+j;int second=first+halfSpan;',
+'  ivec2 c0=uAxis==0?ivec2(first,pixel.y):ivec2(pixel.x,first);',
+'  ivec2 c1=uAxis==0?ivec2(second,pixel.y):ivec2(pixel.x,second);',
+'  vec4 a=texelFetch(uInput,c0,0);vec4 b=texelFetch(uInput,c1,0);',
+'  float signValue=uInverse==1?1.0:-1.0;float angle=signValue*6.283185307179586*float(j)/float(span);vec2 w=vec2(cos(angle),sin(angle));',
+'  vec2 p0=cmul(w,b.xy);vec2 p1=cmul(w,b.zw);',
+'  if(within>=halfSpan){p0=-p0;p1=-p1;}',
+'  outColor=vec4(a.xy+p0,a.zw+p1);return;',
+' }',
+' vec4 source=texelFetch(uInput,pixel,0);float scale=uInverse==1?1.0/float(uN*uN):1.0;outColor=source*scale;',
+'}'
+].join('\n');
+
+const EVOLVE_FRAGMENT_SHADER = [
+'precision highp float;',
+'precision highp int;',
+'uniform sampler2D uH0;',
+'uniform int uN;',
+'uniform float uLength;',
+'uniform float uTime;',
+'uniform float uGravity;',
+'uniform float uChoppiness;',
+'uniform int uMode;',
+'out vec4 outColor;',
+'void main(){',
+' ivec2 p=ivec2(gl_FragCoord.xy);int x=p.x;int y=p.y;',
+' float ix=x<=uN/2?float(x):float(x-uN);float iy=y<=uN/2?float(y):float(y-uN);',
+' float dk=6.283185307179586/uLength;float kx=ix*dk;float ky=iy*dk;float k=length(vec2(kx,ky));',
+' if(k<0.0000001){outColor=vec4(0.0);return;}',
+' ivec2 mirror=ivec2((uN-x)%uN,(uN-y)%uN);',
+' vec2 h=texelFetch(uH0,p,0).xy;vec2 hm=texelFetch(uH0,mirror,0).xy;hm.y=-hm.y;',
+' float phase=sqrt(uGravity*k)*uTime;vec2 forward=vec2(cos(phase),sin(phase));vec2 backward=vec2(cos(phase),-sin(phase));',
+' vec2 H=vec2(h.x*forward.x-h.y*forward.y,h.x*forward.y+h.y*forward.x)+vec2(hm.x*backward.x-hm.y*backward.y,hm.x*backward.y+hm.y*backward.x);',
+' vec2 minusI=vec2(H.y,-H.x);float dispKx=x==uN/2?0.0:kx;float dispKy=y==uN/2?0.0:ky;',
+' vec2 Dx=minusI*(-dispKx/k*uChoppiness);vec2 Dz=minusI*(-dispKy/k*uChoppiness);',
+' if(uMode==0){outColor=vec4(H,Dx);}else{outColor=vec4(Dz,0.0,0.0);}',
+'}'
+].join('\n');
+
+function isValidGrid(n) {
+  return Number.isInteger(n) && n >= 8 && n <= 512 && (n & (n - 1)) === 0;
+}
+function makeTarget(n) {
+  const target = new THREE.WebGLRenderTarget(n,n,{
+    format:THREE.RGBAFormat,type:THREE.FloatType,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,
+    depthBuffer:false,stencilBuffer:false,generateMipmaps:false,
+  });
+  target.texture.internalFormat='RGBA32F';
+  target.texture.generateMipmaps=false;
+  target.texture.colorSpace=THREE.NoColorSpace;
+  return target;
+}
+function createH0Texture(n, options) {
+  const h0Data=createJonswapSpectrum(n,options),rgba=new Float32Array(n*n*4);
+  for(let i=0;i<n*n;i++){rgba[i*4]=h0Data[i*2];rgba[i*4+1]=h0Data[i*2+1];}
+  const texture=new THREE.DataTexture(rgba,n,n,THREE.RGBAFormat,THREE.FloatType);
+  texture.internalFormat='RGBA32F';texture.magFilter=THREE.NearestFilter;texture.minFilter=THREE.NearestFilter;
+  texture.wrapS=THREE.ClampToEdgeWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;
+  texture.generateMipmaps=false;texture.flipY=false;texture.unpackAlignment=1;texture.colorSpace=THREE.NoColorSpace;texture.needsUpdate=true;
+  return {texture,h0Data};
+}
+function makeFullscreen(renderer, fragmentShader, uniforms) {
+  const material=new THREE.ShaderMaterial({
+    glslVersion:THREE.GLSL3,vertexShader:VERTEX_SHADER,fragmentShader,uniforms,
+    depthTest:false,depthWrite:false,blending:THREE.NoBlending,toneMapped:false,
+  });
+  const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  const geometry=new THREE.PlaneGeometry(2,2);const mesh=new THREE.Mesh(geometry,material);mesh.frustumCulled=false;scene.add(mesh);
+  return {scene,camera,material,geometry,mesh};
+}
+function renderToTarget(renderer,pass,target) {
+  const previous=renderer.getRenderTarget(),autoClear=renderer.autoClear;
+  renderer.autoClear=true;renderer.setRenderTarget(target);renderer.render(pass.scene,pass.camera);
+  renderer.setRenderTarget(previous);renderer.autoClear=autoClear;
+}
+
+/** WebGL2 packed-complex radix-2 IFFT: RG and BA carry two independent complex fields. */
+export function createWebGL2PackedFFT(renderer,n) {
+  if(!renderer?.capabilities?.isWebGL2)throw new Error('WebGL2 renderer required');
+  if(!isValidGrid(n))throw new RangeError('WebGL2 FFT grid must be a power of two from 8 to 512');
+  if(!renderer.extensions.has('EXT_color_buffer_float'))throw new Error('EXT_color_buffer_float is required for RGBA32F render targets');
+  const ping=makeTarget(n),pong=makeTarget(n);
+  const pass=makeFullscreen(renderer,FFT_FRAGMENT_SHADER,{
+    uInput:{value:null},uN:{value:n},uAxis:{value:0},uStage:{value:0},uMode:{value:0},uInverse:{value:1},
+  });
+  let disposed=false;
+  function draw(input,target,mode,axis,stage,inverse){
+    pass.material.uniforms.uInput.value=input;
+    pass.material.uniforms.uMode.value=mode;
+    pass.material.uniforms.uAxis.value=axis;
+    pass.material.uniforms.uStage.value=stage;
+    pass.material.uniforms.uInverse.value=inverse?1:0;
+    renderToTarget(renderer,pass,target);
+  }
+  function transform(inputTexture,outputTarget,{inverse=true}={}) {
+    if(disposed)throw new Error('WebGL2 FFT is disposed');
+    if(!inputTexture||!outputTarget||inputTexture===outputTarget.texture)throw new TypeError('FFT input and output must be distinct textures');
+    let current=ping,other=pong;
+    draw(inputTexture,current,0,0,0,inverse);
+    for(let stage=0;stage<Math.log2(n);stage++){draw(current.texture,other,1,0,stage,inverse);[current,other]=[other,current];}
+    draw(current.texture,other,0,1,0,inverse);[current,other]=[other,current];
+    for(let stage=0;stage<Math.log2(n);stage++){draw(current.texture,other,1,1,stage,inverse);[current,other]=[other,current];}
+    draw(current.texture,outputTarget,2,0,0,inverse);
+    return outputTarget;
+  }
+  return {
+    size:n,transform,
+    diagnostics(){return {size:n,passesPerTransform:2*Math.log2(n)+3,packedComplexFields:2,backend:'WebGL2 RGBA32F radix-2 DIT ping-pong'};},
+    dispose(){if(disposed)return;disposed=true;ping.dispose();pong.dispose();pass.material.dispose();pass.geometry.dispose();},
+  };
+}
+
+/** Sample the real channel of a periodic interleaved-complex height/displacement field. */
+export function samplePeriodicSpectralField(field,n,x,z,length) {
+  if(!(field instanceof Float32Array)||field.length!==n*n*2)throw new TypeError('periodic field must contain N*N complex values');
+  if(![x,z,length].every(Number.isFinite)||length<=0)throw new RangeError('invalid periodic sample coordinates');
+  const wrap=v=>((v%1)+1)%1,fx=wrap(x/length)*n,fy=wrap(z/length)*n;
+  const x0=Math.floor(fx)%n,y0=Math.floor(fy)%n,x1=(x0+1)%n,y1=(y0+1)%n,tx=fx-Math.floor(fx),ty=fy-Math.floor(fy);
+  const at=(ix,iy)=>field[(iy*n+ix)*2];
+  const a=at(x0,y0)*(1-tx)+at(x1,y0)*tx,b=at(x0,y1)*(1-tx)+at(x1,y1)*tx;
+  return a*(1-ty)+b*ty;
+}
+
+/**
+ * WebGL2 JONSWAP ocean. Two frequency passes pack height+Dx and Dz; two packed
+ * inverse FFTs leave three GPU textures ready for an existing ShaderMaterial.
+ * Readback is opt-in for CPU boat-sampling QA, not required for rendering.
+ */
+export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
+  if(!renderer?.capabilities?.isWebGL2)throw new Error('WebGL2 renderer required');
+  if(!renderer.extensions.has('EXT_color_buffer_float'))throw new Error('EXT_color_buffer_float is required');
+  if(!isValidGrid(n))throw new RangeError('WebGL2 spectral grid must be a power of two from 8 to 512');
+  const o={length:256,windSpeed:10,windDirection:[1,0],fetch:50000,gamma:3.3,alpha:.0081,gravity:9.81,directionalSpread:8,amplitude:1,choppiness:.85,seed:0x4f434541,...options};
+  const {texture:h0,h0Data}=createH0Texture(n,o),frequencyHX=makeTarget(n),frequencyZ=makeTarget(n),spatialHX=makeTarget(n),spatialZ=makeTarget(n);
+  const evolve=makeFullscreen(renderer,EVOLVE_FRAGMENT_SHADER,{
+    uH0:{value:h0},uN:{value:n},uLength:{value:o.length},uTime:{value:0},uGravity:{value:o.gravity},uChoppiness:{value:o.choppiness},uMode:{value:0},
+  });
+  const fft=createWebGL2PackedFFT(renderer,n);
+  let disposed=false,updates=0,lastTime=null,cpuFields=null;
+  function update(time) {
+    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+    if(!Number.isFinite(time))throw new RangeError('simulation time must be finite');
+    evolve.material.uniforms.uTime.value=time;
+    evolve.material.uniforms.uMode.value=0;renderToTarget(renderer,evolve,frequencyHX);
+    evolve.material.uniforms.uMode.value=1;renderToTarget(renderer,evolve,frequencyZ);
+    fft.transform(frequencyHX.texture,spatialHX,{inverse:true});
+    fft.transform(frequencyZ.texture,spatialZ,{inverse:true});
+    lastTime=time;updates++;cpuFields=null;
+    return {time,updates};
+  }
+  function readback() {
+    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+    const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
+    renderer.readRenderTargetPixels(spatialHX,0,0,n,n,hx);
+    renderer.readRenderTargetPixels(spatialZ,0,0,n,n,z);
+    const height=new Float32Array(n*n*2),displacementX=new Float32Array(n*n*2),displacementZ=new Float32Array(n*n*2);
+    for(let i=0;i<n*n;i++){
+      height[i*2]=hx[i*4];height[i*2+1]=hx[i*4+1];
+      displacementX[i*2]=hx[i*4+2];displacementX[i*2+1]=hx[i*4+3];
+      displacementZ[i*2]=z[i*4];displacementZ[i*2+1]=z[i*4+1];
+    }
+    cpuFields={height,displacementX,displacementZ};
+    return cpuFields;
+  }
+  return {
+    size:n,length:o.length,
+    heightTexture:spatialHX.texture,displacementXTexture:spatialHX.texture,displacementZTexture:spatialZ.texture,
+    update,readback,
+    reference(time){return computeSpectralSpatialFields(h0Data,n,time,o);},
+    sample(x,z) {
+      if(!cpuFields)throw new Error('Call readback() before CPU sampling');
+      return {
+        height:samplePeriodicSpectralField(cpuFields.height,n,x,z,o.length),
+        displacementX:samplePeriodicSpectralField(cpuFields.displacementX,n,x,z,o.length),
+        displacementZ:samplePeriodicSpectralField(cpuFields.displacementZ,n,x,z,o.length),
+      };
+    },
+    diagnostics() {
+      return {size:n,length:o.length,windSpeed:o.windSpeed,updates,lastTime,gpuTextures:true,
+        packedFields:['height(RG)','displacementX(BA)','displacementZ(RG)'],
+        drawCallsPerUpdate:2+2*fft.diagnostics().passesPerTransform,
+        fft:fft.diagnostics(),cpuSamplingBridge:'readRenderTargetPixels; opt-in'};
+    },
+    dispose() {
+      if(disposed)return;disposed=true;h0.dispose();frequencyHX.dispose();frequencyZ.dispose();spatialHX.dispose();spatialZ.dispose();
+      fft.dispose();evolve.material.dispose();evolve.geometry.dispose();cpuFields=null;
+    },
+  };
+}

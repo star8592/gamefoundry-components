@@ -41,3 +41,4 @@ export {solveShoreWaveNumber,shoreGroupVelocity,evaluateShoreBreaker,createShore
 export {UNDERWATER_PRESETS,evaluateUnderwaterAttenuation,evaluateUnderwaterMix,evaluateUnderwaterCaustic,UNDERWATER_GLSL,createUnderwaterUniforms} from './underwater-optics.js';
 export {fft2DReference,WEBGPU_FFT_WGSL,createWebGPUFFT} from './webgpu-fft.js';
 export {jonswapFrequencyDensity,createJonswapSpectrum,evolveJonswapSpectrum,computeSpectralSpatialFields,WEBGPU_SPECTRAL_EVOLUTION_WGSL,createWebGPUSpectralOcean} from './spectral-ocean.js';
+export {createWebGL2PackedFFT,createWebGL2SpectralOcean,samplePeriodicSpectralField} from './webgl2-spectral-ocean.js';

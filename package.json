@@ -18,7 +18,8 @@
     "./shore-breaker": "./src/shore-breaker.js",
     "./underwater-optics": "./src/underwater-optics.js",
     "./webgpu-fft": "./src/webgpu-fft.js",
-    "./spectral-ocean": "./src/spectral-ocean.js"
+    "./spectral-ocean": "./src/spectral-ocean.js",
+    "./webgl2-spectral-ocean": "./src/webgl2-spectral-ocean.js"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
