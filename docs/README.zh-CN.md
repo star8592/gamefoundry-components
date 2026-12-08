@@ -9,3 +9,5 @@
 ## 海洋技术武器库新增
 
 新增两个可独立组合的 WebGL2 低层模块：多波段 Gerstner 波谱（CPU/GPU 同参数采样）与世界坐标持久船尾流场（泡沫、尾迹、岸线湿润和位移）。可通过 gamefoundry-components/gerstner-wavefield 与 gamefoundry-components/wake-field 导入。它们尚未集成 Tidebound 正式场景；FFT/WebGPU 仍是后续高端后端路线。实测、截图、来源和限制见 docs/RESEARCH-20261208-OCEAN.md。
+
+新增船体与海岸模块：gamefoundry-components/buoyancy-rig 提供多点静水浮力、货物偏载、升沉/横摇/纵摇；gamefoundry-components/shore-breaker 提供有限水深色散、浅水变形、破波、爬升与 swash GLSL。均为独立适配，尚未标记生产集成。详见 docs/RESEARCH-20261208-BUOYANCY-SURF.md。

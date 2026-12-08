@@ -51,3 +51,10 @@ RTX 5070 Ti、1280×720：裸地形 73730 triangles / 2 draws，岩壁材质及9
 - 卡库 water.fft 由此前不准确的 built 降级为 source-verified：原始源码已核验，但 GFC 没有 FFT 适配器和运行证据，不能称为已构建。
 
 RTX 5070 Ti / Chrome / ANGLE Vulkan / 1280×720 独立组合测试：20 波；384² 场；240m 覆盖；0.625m/texel；158506 triangles、22 render calls、每帧 1 次 wake 更新 draw；浏览器帧间隔 p95 约 16.8–17.0ms，错误 0。中心滚动测试通过，海况切换及禁用路径通过。帧间隔不是 GPU 执行时间；未测低端 GPU、移动端、长时间内存压力或 Tidebound 集成。截图和 JSON 在 evidence/wake-field/。两张卡仅为 adapted，未标 readyToUse。
+
+### 船体静水力与浅水破浪（独立适配）
+
+- physics.hydrostatic-buoyancy-rig：多点静水浮力，默认8点，支持4–32点；质量/货物、偏心载荷、升沉、横摇、纵摇。CPU-only，主游戏仍负责推进、碰撞和水平运动。不是完整6DOF。
+- water.shore-breaker：有限水深色散、群速度、shoaling、深度限制破波、runup 和 swash；提供 GPU GLSL 片段，调用方必须提供真实 bathymetry 与岸线距离。GPU 使用浅水近似，不声称与 CPU 精确一致。
+- 研究来源固定在 SeedOcean 115e0ba0 与 web-ocean-3d 9a165f2f。仅独立实现，没有复制上游代码或素材。
+- 单元测试通过后仍只标记 adapted；必须完成 RTX/GTX 实时画面和 Tidebound 游戏路径验收后才考虑 integrated。

@@ -1677,9 +1677,7 @@
       "repo": "reed-soul/SeedOcean",
       "revision": "115e0ba0d79c46fcb1a0fe27df2046651aa2c103",
       "paths": [
-        "src/core/fallback/gerstner-ocean.js",
-        "src/core/fft/ocean-simulator.js",
-        "src/core/buoyancy-body.js"
+        "src/core/fallback/gerstner-ocean.js"
       ],
       "backend": "WebGL2",
       "codeLicense": "MIT",
@@ -1748,6 +1746,59 @@
           ]
         }
       ]
+    },
+    {
+      "id": "physics.hydrostatic-buoyancy-rig",
+      "category": "physics",
+      "title": "多点静水浮力与船体三自由度动力学",
+      "repo": "reed-soul/SeedOcean",
+      "revision": "115e0ba0d79c46fcb1a0fe27df2046651aa2c103",
+      "paths": [
+        "src/core/buoyancy-body.js",
+        "src/core/buoyancy.js"
+      ],
+      "backend": "CPU",
+      "codeLicense": "MIT",
+      "assetLicense": "none",
+      "stage": "adapted",
+      "target": "tidebound",
+      "adapter": "src/buoyancy-rig.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/buoyancy-rig.test.js",
+      "reviewScope": "独立静水力模型：8点（可扩展4–32点）浮力、货物质量与偏心力矩、升沉/横摇/纵摇、半隐式积分和阻尼；不接管水平推进、碰撞或完整6DOF刚体。RTX 5070 Ti 浏览器实测8探针、1.8t货载使总质量从3.2t升至5.0t、吃水增加，平水/偏载/横浪/纵浪单测通过；尚未集成 Tidebound",
+      "runtimeEvidence": "evidence/ocean-dynamics/report.json"
+    },
+    {
+      "id": "water.shore-breaker",
+      "category": "water",
+      "title": "水深驱动浅水变形、破波、爬升与回流水线",
+      "repo": "2600th/web-ocean-3d",
+      "revision": "9a165f2f980700b00ad2863accb033c28c398ed4",
+      "paths": [
+        "src/ocean/Surf.ts",
+        "src/scene/Seafloor.ts",
+        "src/physics/Wake.ts"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "none",
+      "stage": "adapted",
+      "target": "tidebound",
+      "adapter": "src/shore-breaker.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/shore-breaker.test.js",
+      "reviewScope": "CPU 端精确求解线性色散与群速度、shoaling 系数、深度限制破波阈值、Stockdon 2% runup 估计和沿岸 swash；GPU GLSL 使用浅水群速度近似，避免逐片元 Newton 迭代。RTX 5070 Ti 浏览器场景已编译运行，海况/岸距驱动破波有效、无浏览器错误；尚未接入 Tidebound 真实地形 bathymetry",
+      "runtimeEvidence": "evidence/ocean-dynamics/report.json"
     }
   ]
 }

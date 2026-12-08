@@ -1,0 +1,348 @@
+{
+  "coastal": {
+    "ready": true,
+    "frames": 181,
+    "state": "coastal",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 181,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": true,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "buoyancy": {
+      "probeCount": 8,
+      "waterplaneArea": 12.5,
+      "length": 6.8,
+      "beam": 2.3,
+      "draft": 0.2497560975609756,
+      "baseMassKg": 3200,
+      "loadKg": 0,
+      "totalMassKg": 3200,
+      "waterDensity": 1025,
+      "gravity": 9.81,
+      "backend": "CPU hydrostatic multi-point 3-DOF",
+      "heave": -0.11037669581619004,
+      "pitch": -0.018130972942361084,
+      "roll": -0.52,
+      "heaveVelocity": 0.07272107710759618,
+      "pitchVelocity": 0.16883956284242801,
+      "rollVelocity": 0,
+      "submergedFraction": 0.21072881938428364,
+      "meanDraft": 0.26341102423035456,
+      "buoyancyForce": 33108.296267403406,
+      "weightForce": 31392,
+      "pitchTorque": 19695.525959337123,
+      "rollTorque": -3149.2704937256094,
+      "sampleCount": 8,
+      "massKg": 3200,
+      "overloaded": false
+    },
+    "shore": {
+      "waveNumber": 0.2872162854815514,
+      "deepWaveNumber": 0.0952497876321286,
+      "celerity": 3.365560876158374,
+      "groupVelocity": 3.2393303224593057,
+      "deepGroupVelocity": 5.0742574731273535,
+      "shoalingCoefficient": 1.2515800496816507,
+      "unbrokenHeight": 1.5644750621020633,
+      "localWaveHeight": 0.9359999999999999,
+      "breakerRatio": 1.3037292184183862,
+      "breaking": 1,
+      "foam": 0,
+      "runup": 0.6850067626537025,
+      "swash": -0.6692986135602135,
+      "surfZoneWidth": 13.620849417757281
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 16.9,
+    "programs": 5,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 1.25,
+      "estimatedHs": 1.2500000000000004,
+      "windDirection": {
+        "x": 0.8,
+        "z": 0.6
+      },
+      "choppiness": 0.78,
+      "backend": "WebGL2 analytic Gerstner"
+    },
+    "field": {
+      "mean": [
+        0.0005,
+        0.4981,
+        0.002,
+        0
+      ],
+      "coverage": [
+        0.0031,
+        1,
+        0.0053,
+        0
+      ],
+      "max": [
+        0.149,
+        0.608,
+        0.757,
+        0
+      ],
+      "samples": []
+    }
+  },
+  "loaded": {
+    "probeCount": 8,
+    "waterplaneArea": 12.5,
+    "length": 6.8,
+    "beam": 2.3,
+    "draft": 0.2497560975609756,
+    "baseMassKg": 3200,
+    "loadKg": 1800,
+    "totalMassKg": 5000,
+    "waterDensity": 1025,
+    "gravity": 9.81,
+    "backend": "CPU hydrostatic multi-point 3-DOF",
+    "heave": -0.2767962970780968,
+    "pitch": -0.10676239020684057,
+    "roll": 0.27034343049159604,
+    "heaveVelocity": 0.1319258765092764,
+    "pitchVelocity": -0.1445827685579977,
+    "rollVelocity": -1.5925167196103878,
+    "submergedFraction": 0.3437923633617506,
+    "meanDraft": 0.4297404542021883,
+    "buoyancyForce": 54014.34627645693,
+    "weightForce": 49050,
+    "pitchTorque": -15874.841034680603,
+    "rollTorque": -39806.88809675696,
+    "sampleCount": 8,
+    "massKg": 5000,
+    "overloaded": false
+  },
+  "scroll": {
+    "frames": 298,
+    "resolution": 384,
+    "worldSize": 240,
+    "texelSize": 0.625,
+    "emitters": 1,
+    "splashes": 0,
+    "drawCallsPerUpdate": 1,
+    "enabled": true,
+    "center": {
+      "x": 5,
+      "z": -2.5
+    },
+    "channels": {
+      "r": "sea/splash foam",
+      "g": "signed wake elevation encoded 0..1",
+      "b": "hull wake foam",
+      "a": "shore wetness"
+    },
+    "field": {
+      "mean": [
+        0.0008,
+        0.498,
+        0.0025,
+        0
+      ],
+      "coverage": [
+        0.0051,
+        1,
+        0.006,
+        0
+      ],
+      "max": [
+        0.149,
+        0.588,
+        0.875,
+        0
+      ],
+      "samples": []
+    }
+  },
+  "storm": {
+    "ready": true,
+    "frames": 482,
+    "state": "storm",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 482,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": true,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "buoyancy": {
+      "probeCount": 8,
+      "waterplaneArea": 12.5,
+      "length": 6.8,
+      "beam": 2.3,
+      "draft": 0.2497560975609756,
+      "baseMassKg": 3200,
+      "loadKg": 0,
+      "totalMassKg": 3200,
+      "waterDensity": 1025,
+      "gravity": 9.81,
+      "backend": "CPU hydrostatic multi-point 3-DOF",
+      "heave": 0.012661152109420138,
+      "pitch": -0.03870944798508739,
+      "roll": 0.053909554468729026,
+      "heaveVelocity": 0.3095283685087955,
+      "pitchVelocity": -0.09781477952908585,
+      "rollVelocity": -2.6427321891128397,
+      "submergedFraction": 0.2621198527473147,
+      "meanDraft": 0.3276498159341434,
+      "buoyancyForce": 41182.510145897446,
+      "weightForce": 31392,
+      "pitchTorque": 303.52525865448547,
+      "rollTorque": -46121.50107993463,
+      "sampleCount": 8,
+      "massKg": 3200,
+      "overloaded": false
+    },
+    "shore": {
+      "waveNumber": 0.23182890616492963,
+      "deepWaveNumber": 0.0628797426165224,
+      "celerity": 3.3878353497414766,
+      "groupVelocity": 3.3034945263033375,
+      "deepGroupVelocity": 6.245239966925974,
+      "shoalingCoefficient": 1.3749527355331117,
+      "unbrokenHeight": 3.8498676594927126,
+      "localWaveHeight": 0.9359999999999999,
+      "breakerRatio": 3.208223049577261,
+      "breaking": 1,
+      "foam": 0,
+      "runup": 1.2618144558637934,
+      "swash": -0.9747144642876602,
+      "surfZoneWidth": 25.090240904904405
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 16.9,
+    "programs": 5,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 2.8,
+      "estimatedHs": 2.8,
+      "windDirection": {
+        "x": 0.5477859413637759,
+        "z": 0.8366185286283121
+      },
+      "choppiness": 1.05,
+      "backend": "WebGL2 analytic Gerstner"
+    }
+  },
+  "disabled": {
+    "ready": true,
+    "frames": 551,
+    "state": "storm",
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "wake": {
+      "frames": 551,
+      "resolution": 384,
+      "worldSize": 240,
+      "texelSize": 0.625,
+      "emitters": 1,
+      "splashes": 0,
+      "drawCallsPerUpdate": 1,
+      "enabled": false,
+      "center": {
+        "x": 0,
+        "z": 0
+      },
+      "channels": {
+        "r": "sea/splash foam",
+        "g": "signed wake elevation encoded 0..1",
+        "b": "hull wake foam",
+        "a": "shore wetness"
+      }
+    },
+    "buoyancy": {
+      "probeCount": 8,
+      "waterplaneArea": 12.5,
+      "length": 6.8,
+      "beam": 2.3,
+      "draft": 0.2497560975609756,
+      "baseMassKg": 3200,
+      "loadKg": 0,
+      "totalMassKg": 3200,
+      "waterDensity": 1025,
+      "gravity": 9.81,
+      "backend": "CPU hydrostatic multi-point 3-DOF",
+      "heave": 0.5418564929554538,
+      "pitch": 0.17803436878230258,
+      "roll": -0.1064262170607535,
+      "heaveVelocity": 0.34989820884949,
+      "pitchVelocity": 0.17827825278375203,
+      "rollVelocity": 2.4136657349006034,
+      "submergedFraction": 0.26267167096222965,
+      "meanDraft": 0.32833958870278707,
+      "buoyancyForce": 41269.20811629624,
+      "weightForce": 31392,
+      "pitchTorque": 15135.917822390958,
+      "rollTorque": 47103.01440518728,
+      "sampleCount": 8,
+      "massKg": 3200,
+      "overloaded": false
+    },
+    "shore": {
+      "waveNumber": 0.23182890616492963,
+      "deepWaveNumber": 0.0628797426165224,
+      "celerity": 3.3878353497414766,
+      "groupVelocity": 3.3034945263033375,
+      "deepGroupVelocity": 6.245239966925974,
+      "shoalingCoefficient": 1.3749527355331117,
+      "unbrokenHeight": 3.8498676594927126,
+      "localWaveHeight": 0.9359999999999999,
+      "breakerRatio": 3.208223049577261,
+      "breaking": 1,
+      "foam": 0.6720354771275934,
+      "runup": 1.2618144558637934,
+      "swash": 0.8551986871264746,
+      "surfZoneWidth": 25.090240904904405
+    },
+    "triangles": 158506,
+    "calls": 22,
+    "frameP95": 16.9,
+    "programs": 5,
+    "wave": {
+      "waveCount": 20,
+      "significantWaveHeight": 2.8,
+      "estimatedHs": 2.8,
+      "windDirection": {
+        "x": 0.5477859413637759,
+        "z": 0.8366185286283121
+      },
+      "choppiness": 1.05,
+      "backend": "WebGL2 analytic Gerstner"
+    }
+  },
+  "errors": []
+}

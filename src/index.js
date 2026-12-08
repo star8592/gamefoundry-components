@@ -36,3 +36,5 @@ export async function createEnvironment({renderer,scene,camera,options={},terrai
 
 export {createWorldWakeField,KELVIN_HALF_ANGLE,evaluateWakeKernel,snapFieldOrigin,wakeWorldToUv} from './wake-field.js';
 export {createGerstnerWaveField,GERSTNER_VERTEX_CHUNK} from './gerstner-wavefield.js';
+export {createBuoyancyRig,createHullProbeLayout} from './buoyancy-rig.js';
+export {solveShoreWaveNumber,shoreGroupVelocity,evaluateShoreBreaker,createShoreBreakerUniforms,SHORE_BREAKER_GLSL} from './shore-breaker.js';
