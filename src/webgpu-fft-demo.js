@@ -12,7 +12,7 @@ try {
   const info = adapter.info;
   const benchmarks = [];
 
-  for (const n of [128, 256, 512]) {
+  for (const n of [128, 256, 512, 1024]) {
     const fft = await createWebGPUFFT(device, n);
     const impulse = new Float32Array(n*n*2); impulse[0] = 1;
     let t0 = performance.now();

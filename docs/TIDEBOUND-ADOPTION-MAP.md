@@ -40,7 +40,7 @@ R64 currently has no audited full-scene underwater postprocess. The new optics c
 
 ## Current status
 
-GFC commit b5dc465 contains the independent modules and an RTX 5070 Ti lab scene. No Tidebound production files were modified. The independent lab has now passed on both RTX 5070 Ti and GTX 1650 4GB; actual Tidebound gameplay integration remains pending. The cards remain adapted, not integrated or readyToUse.
+GFC commit b5dc465 contains the independent modules and an RTX 5070 Ti lab scene. No Tidebound production files were modified. The independent lab has passed on both RTX 5070 Ti and GTX 1650 4GB. The 2D radix-2 WebGPU FFT kernel also passed real GTX 1650 Turing compute at 128²–1024²; it is not yet a spectral ocean. Actual Tidebound gameplay integration remains pending. The cards remain adapted, not integrated or readyToUse.
 
 ### High-end FFT backend
 

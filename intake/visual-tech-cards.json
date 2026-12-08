@@ -1770,7 +1770,7 @@
       "researchBlockedByLicense": false,
       "releaseRoute": "independent-implementation",
       "implementationEvidence": "test/buoyancy-rig.test.js",
-      "reviewScope": "独立静水力模型：8点（可扩展4–32点）浮力、货物质量与偏心力矩、升沉/横摇/纵摇、半隐式积分和阻尼；不接管水平推进、碰撞或完整6DOF刚体。RTX 5070 Ti 与 GTX 1650 4GB 两机浏览器均通过；1.8t货载使总质量从3.2t升至5.0t、平均吃水增加约0.167m；尚未集成 Tidebound；120Hz 内部子步进，限制大帧步长并记录角度安全钳制次数",
+      "reviewScope": "独立静水力模型：8点（可扩展4–32点）浮力、货物质量与偏心力矩、升沉/横摇/纵摇、120Hz 内部子步进和阻尼；局部坐标力矩不随世界 yaw 串轴；RTX 5070 Ti 与 GTX 1650 4GB 两机浏览器均通过，1.8t货载使平均吃水增加约0.168m，角度安全钳制事件为0；尚未集成 Tidebound",
       "runtimeEvidence": "evidence/ocean-dynamics/report.json"
     },
     {
@@ -1861,7 +1861,7 @@
       "releaseRoute": "independent-implementation",
       "implementationEvidence": "test/webgpu-fft.test.js",
       "runtimeEvidence": "evidence/webgpu-fft/gtx1650-report.json",
-      "reviewScope": "独立 radix-2 DIT 2D 复数 FFT：显式 bit-reversal、水平/垂直蝶形、双缓冲 storage buffer、逆变换归一化；CPU reference 通过单元测试。不是 Stockham，也不是完整海洋频谱/级联；必须通过 GTX1650 真硬件 WebGPU compute 后才能进入 runtime-validated，WebGPU 不可用时保留 Gerstner WebGL2 回退"
+      "reviewScope": "独立 radix-2 DIT 2D 复数 FFT：显式 bit-reversal、水平/垂直蝶形、双缓冲 storage buffer、逆变换归一化；CPU reference 与 GTX 1650 Turing 真硬件 WebGPU compute 均通过，128²/256²/512²/1024² 正逆变换最大往返误差 1.79e-6。不是完整海洋频谱/级联；WebGPU 不可用时保留 Gerstner WebGL2 回退"
     }
   ]
 }

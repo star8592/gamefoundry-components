@@ -69,7 +69,7 @@ Evidence: evidence/wake-field/. These are independent lab scenes, not Tidebound 
 
 ## Cross-GPU check
 
-The combined ocean-dynamics lab (Gerstner waves + persistent wake + hydrostatic boat + shore breaker) also ran on the XPS NVIDIA GTX 1650 4GB using Chrome/ANGLE Vulkan. At 1280×720 the browser reported 158,506 triangles, 22 render calls, one wake update draw, and a 17.0 ms frame-interval P95 with zero browser errors. This is a headless lab measurement, not a native-game FPS claim. Full per-device results are in evidence/ocean-dynamics/report.json and evidence/ocean-dynamics/gtx1650-report.json.
+The combined ocean-dynamics lab (Gerstner waves + persistent wake + hydrostatic boat + shore breaker) also ran on the XPS NVIDIA GTX 1650 4GB using Chrome/ANGLE Vulkan. At 1280×720 the browser reported 158,506 triangles, 22 render calls, one wake update draw, and a 17.5 ms frame-interval P95 with zero browser errors. This is a headless lab measurement, not a native-game FPS claim. Full per-device results are in evidence/ocean-dynamics/report.json and evidence/ocean-dynamics/gtx1650-report.json.
 
 ## Next high-value modules
 

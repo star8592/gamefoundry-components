@@ -1,0 +1,66 @@
+{
+  "ready": true,
+  "errors": [],
+  "adapter": {
+    "vendor": "nvidia",
+    "architecture": "turing",
+    "device": "",
+    "description": ""
+  },
+  "benchmarks": [
+    {
+      "size": 128,
+      "complexSamples": 16384,
+      "passesPerTransform": 17,
+      "workgroupSize": 64,
+      "bufferBytes": 131072,
+      "backend": "WebGPU radix-2 DIT ping-pong",
+      "impulseError": 0,
+      "roundTripError": 0.0000010728836059570312,
+      "impulseMs": 9,
+      "forwardMs": 3.8999996185302734,
+      "inverseMs": 4.100000381469727
+    },
+    {
+      "size": 256,
+      "complexSamples": 65536,
+      "passesPerTransform": 19,
+      "workgroupSize": 64,
+      "bufferBytes": 524288,
+      "backend": "WebGPU radix-2 DIT ping-pong",
+      "impulseError": 0,
+      "roundTripError": 0.0000015497207641601562,
+      "impulseMs": 6.40000057220459,
+      "forwardMs": 4.800000190734863,
+      "inverseMs": 4.5
+    },
+    {
+      "size": 512,
+      "complexSamples": 262144,
+      "passesPerTransform": 21,
+      "workgroupSize": 64,
+      "bufferBytes": 2097152,
+      "backend": "WebGPU radix-2 DIT ping-pong",
+      "impulseError": 0,
+      "roundTripError": 0.0000015497207641601562,
+      "impulseMs": 12.100000381469727,
+      "forwardMs": 7.399999618530273,
+      "inverseMs": 7
+    },
+    {
+      "size": 1024,
+      "complexSamples": 1048576,
+      "passesPerTransform": 23,
+      "workgroupSize": 64,
+      "bufferBytes": 8388608,
+      "backend": "WebGPU radix-2 DIT ping-pong",
+      "impulseError": 0,
+      "roundTripError": 0.0000017881393432617188,
+      "impulseMs": 41.30000019073486,
+      "forwardMs": 24.199999809265137,
+      "inverseMs": 24.700000762939453
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "browserErrors": []
+}

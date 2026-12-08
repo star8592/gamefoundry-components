@@ -21,4 +21,4 @@ The combined lab applies the optics to the underwater-facing water-surface shade
 
 ## Runtime evidence and limits
 
-The shader compiled and ran on RTX 5070 Ti and GTX 1650 4GB in the combined WebGL2 lab. Unit tests cover RGB attenuation, single-scatter convergence, camera transition, caustic determinism and bounds. The module remains adapted, not integrated or readyToUse. Tidebound has no audited full-scene underwater postprocess path yet; see TIDEBOUND-ADOPTION-MAP.md.
+The shader compiled and ran on RTX 5070 Ti and GTX 1650 4GB in the combined WebGL2 lab; the underwater toggle, scattering, caustic path and bounded particle field were exercised on both GPUs with zero browser errors. Unit tests cover RGB attenuation, single-scatter convergence, camera transition, caustic determinism and bounds. The module remains adapted, not integrated or readyToUse. Tidebound has no audited full-scene underwater postprocess path yet; see TIDEBOUND-ADOPTION-MAP.md.

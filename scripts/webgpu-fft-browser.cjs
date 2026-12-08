@@ -7,5 +7,5 @@ await page.goto('http://127.0.0.1:43485/webgpu-fft.html');await page.waitForFunc
 const report=await page.evaluate(()=>({...window.__fftQA}));report.browserErrors=errors;
 fs.mkdirSync('evidence/webgpu-fft',{recursive:true});fs.writeFileSync('evidence/webgpu-fft/gtx1650-report.json',JSON.stringify(report,null,2));await page.screenshot({path:'evidence/webgpu-fft/gtx1650.png'});
 console.log(report);
-if(!report.adapter?.vendor?.toLowerCase().includes('nvidia')||!report.adapter?.architecture?.toLowerCase().includes('turing')||report.errors.length||errors.length||report.benchmarks?.length!==3||report.benchmarks.some(b=>b.impulseError>1e-3||b.roundTripError>1e-3))process.exitCode=1;
+if(!report.adapter?.vendor?.toLowerCase().includes('nvidia')||!report.adapter?.architecture?.toLowerCase().includes('turing')||report.errors.length||errors.length||report.benchmarks?.length!==4||report.benchmarks.some(b=>b.impulseError>1e-3||b.roundTripError>1e-3))process.exitCode=1;
 }finally{await browser?.close();server.kill('SIGTERM')}})().catch(e=>{console.error(e);process.exitCode=1});

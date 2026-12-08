@@ -46,9 +46,9 @@ The combined lab scene was compiled and rendered on both NVIDIA devices using Ch
 | Device | Wake field | Triangles | Render calls | Wake update draws | Frame interval P95 | Browser errors |
 |---|---:|---:|---:|---:|---:|---:|
 | RTX 5070 Ti | 384² | 158,506 | 22 | 1 | 16.9 ms | 0 |
-| GTX 1650 4GB | 384² | 158,506 | 22 | 1 | 17.0 ms | 0 |
+| GTX 1650 4GB | 384² | 158,506 | 22 | 1 | 17.5 ms | 0 |
 
-The GTX 1650 run also exercised calm/coastal/storm presets, field-origin scrolling, wake disable, GLSL program compilation and the 1.8-tonne cargo toggle. In the sampled state, total mass changed from 3,200 kg to 5,000 kg and mean draft from about 0.264 m to 0.431 m. These are headless lab frame-interval measurements, not a native Tidebound FPS guarantee or isolated GPU timing. They do not cover mobile, thermal soak, long-session memory pressure or actual game integration.
+The GTX 1650 run also exercised calm/coastal/storm presets, field-origin scrolling, wake disable, GLSL program compilation and the 1.8-tonne cargo toggle. In the sampled state, total mass changed from 3,200 kg to 5,000 kg. Mean draft changed from 0.253 m to 0.421 m on GTX 1650 and from 0.253 m to 0.419 m on RTX 5070 Ti. Both runs recorded zero angle-safety clamp events after correcting torque resolution to hull-local axes and using 120Hz internal substeps. These are headless lab frame-interval measurements, not a native Tidebound FPS guarantee or isolated GPU timing. They do not cover mobile, thermal soak, long-session memory pressure or actual game integration.
 
 The Z890 full suite passes 35/35 tests; the XPS sparse targeted suite passes 19/19 tests. npm audit on the XPS install reported zero vulnerabilities.
 

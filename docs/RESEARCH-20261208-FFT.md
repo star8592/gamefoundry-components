@@ -26,7 +26,18 @@ Algorithm distinction: this is radix-2 decimation-in-time with explicit bit reve
 
 Chrome/ANGLE WebGL2 was already hardware accelerated on both development GPUs. A separate WebGPU adapter probe showed that headless Chrome on Z890 without a desktop display returned no usable WebGPU adapter. On the XPS desktop session, Chrome with the Vulkan WebGPU backend returned an NVIDIA Turing adapter on the GTX 1650 4GB. This is why WebGPU validation is run on the XPS display session rather than treating a SwiftShader adapter as hardware evidence.
 
-The actual FFT kernel must still pass the hardware compute tests before the card can claim runtime validation. The WebGL2 Gerstner backend remains the fallback on machines without a hardware WebGPU adapter.
+## Actual GTX 1650 WebGPU compute result
+
+The kernel has now passed headed Chrome/Vulkan WebGPU compute on the XPS NVIDIA GTX 1650 4GB (adapter vendor NVIDIA, architecture Turing). Impulse spectra were exact; deterministic complex round-trip maximum error was 1.79e-6; browser errors were zero.
+
+| Grid | Complex samples | Compute passes | Forward | Inverse |
+|---:|---:|---:|---:|---:|
+| 128² | 16,384 | 17 | 3.9 ms | 4.1 ms |
+| 256² | 65,536 | 19 | 4.8 ms | 4.5 ms |
+| 512² | 262,144 | 21 | 7.4 ms | 7.0 ms |
+| 1024² | 1,048,576 | 23 | 24.2 ms | 24.7 ms |
+
+Timings include command submission and GPU readback; they are kernel validation measurements, not a complete ocean-frame budget. The 512² result is a useful candidate for a future mid-tier cascade; 1024² is suitable for slower/high-quality updates rather than an assumed 60Hz per-frame transform. The WebGL2 Gerstner backend remains the fallback on machines without a hardware WebGPU adapter.
 
 ## Adoption boundary
 
