@@ -58,3 +58,15 @@ test('invalid probes, loads and wave samples are rejected', () => {
   rig.dispose();
   assert.throws(()=>rig.step({sampleWave:flat}));
 });
+
+test('yaw rotation preserves local pitch and roll torque axes',()=>{
+  const rig=createBuoyancyRig();
+  const beamSea=(x,z)=>({height:z<0?0.75:-0.2});
+  for(let i=0;i<90;i++)rig.step({dt:1/60,time:i/60,yaw:Math.PI/2,sampleWave:beamSea});
+  assert.ok(Math.abs(rig.state.roll)>0.01);
+  assert.ok(Math.abs(rig.state.roll)>Math.abs(rig.state.pitch)*1.2);
+  rig.reset();
+  rig.setLoad(600,{x:1.0,y:0,z:0});
+  for(let i=0;i<300;i++)rig.step({dt:1/60,time:i/60,yaw:Math.PI/2,sampleWave:flat});
+  assert.ok(Math.abs(rig.state.roll)>Math.abs(rig.state.pitch)*1.2);
+});

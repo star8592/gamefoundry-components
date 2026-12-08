@@ -61,3 +61,7 @@ These are low-level modules and are not silently substituted into createEnvironm
 - gamefoundry-components/shore-breaker: finite-depth dispersion, shoaling, depth-limited breaking, Stockdon-style runup and a GLSL shoreline fragment chunk.
 
 See docs/RESEARCH-20261208-BUOYANCY-SURF.md; both adapters remain unintegrated until GPU and gameplay validation.
+
+- gamefoundry-components/underwater-optics: RGB Beer-Lambert attenuation, single-scatter approximation, animated world-space caustics and a smooth surface-crossing mix. This is a low-cost shader building block, not a complete volumetric underwater postprocess.
+
+- gamefoundry-components/webgpu-fft: renderer-independent 2D radix-2 DIT complex FFT compute kernel for WebGPU. It is not yet a full spectral-ocean backend; keep Gerstner as the WebGL2 fallback.

@@ -15,7 +15,9 @@
     "./wake-field": "./src/wake-field.js",
     "./gerstner-wavefield": "./src/gerstner-wavefield.js",
     "./buoyancy-rig": "./src/buoyancy-rig.js",
-    "./shore-breaker": "./src/shore-breaker.js"
+    "./shore-breaker": "./src/shore-breaker.js",
+    "./underwater-optics": "./src/underwater-optics.js",
+    "./webgpu-fft": "./src/webgpu-fft.js"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

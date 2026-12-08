@@ -4,6 +4,7 @@ import {createWorldWakeField} from './wake-field.js';
 import {createGerstnerWaveField} from './gerstner-wavefield.js';
 import {createBuoyancyRig} from './buoyancy-rig.js';
 import {createShoreBreakerUniforms,SHORE_BREAKER_GLSL,evaluateShoreBreaker} from './shore-breaker.js';
+import {createUnderwaterUniforms,UNDERWATER_GLSL} from './underwater-optics.js';
 
 const canvas=document.querySelector('canvas');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
@@ -21,12 +22,13 @@ const waveField=createGerstnerWaveField({seed:91827,waveCount:20,significantWave
 const wakeField=createWorldWakeField(renderer,{size:384,worldSize:240,foamLifetime:1.7,wakeLifetime:6.5,wetLifetime:12,heightLifetime:1.4,heightRange:.5});
 const buoyancyRig=createBuoyancyRig({massKg:3200,hull:{length:6.8,beam:2.3,waterplaneArea:12.5,stations:4},maxSubmergence:1.25,angularDampingRatio:1.2,stiffnessScale:.8,maxAngle:.52});
 const shoreUniforms=createShoreBreakerUniforms({deepWaterHeight:1.25,period:6.5,beachSlope:.075});
+const underwaterUniforms=createUnderwaterUniforms({preset:'coastal'});
 window.__buoyancyDiagnostics=()=>buoyancyRig.diagnostics();
 window.__wakeInspect=(points=[])=>wakeField.inspect(points);
 const waterUniforms={
  ...waveField.uniforms,
  uWake:{value:wakeField.texture},uWakeOrigin:{value:new THREE.Vector2()},uWakeSize:{value:240},uWakeHeightScale:{value:.62},
- uSunDirection:{value:sun.clone().normalize()},uSkyColor:{value:new THREE.Color(0x8fc6dc)},uFogColor:{value:new THREE.Color(0x9bc6d4)},uFogNear:{value:180},uFogFar:{value:350},uDebug:{value:0},uShoreRadius:{value:20.6},...shoreUniforms,
+ uSunDirection:{value:sun.clone().normalize()},uSkyColor:{value:new THREE.Color(0x8fc6dc)},uFogColor:{value:new THREE.Color(0x9bc6d4)},uFogNear:{value:180},uFogFar:{value:350},uDebug:{value:0},uShoreRadius:{value:20.6},...shoreUniforms,...underwaterUniforms,
 };
 const waterVertex=/* glsl */`
 ${waveField.shaderChunk}
@@ -49,8 +51,10 @@ precision highp float;
 uniform sampler2D uWake;uniform vec2 uWakeOrigin;uniform float uWakeSize;
 uniform vec3 uSunDirection;uniform vec3 uSkyColor;uniform vec3 uFogColor;uniform float uFogNear;uniform float uFogFar;uniform float uTime;uniform float uDebug;
 uniform float uGfcDeepWaveHeight;uniform float uGfcWavePeriod;uniform float uGfcBeachSlope;uniform float uGfcShoreTime;uniform float uGfcShorePhase;
+uniform vec3 uGfcWaterAbsorption;uniform vec3 uGfcWaterScattering;uniform float uGfcCausticStrength;uniform float uGfcCausticScale;uniform float uGfcCausticSpeed;uniform float uGfcUnderwaterMix;
 varying vec3 vWorldPos;varying vec3 vNormal;varying float vBreaking;varying float vShoreDistance;varying float vDepth;
 __GFC_SHORE_BREAKER__
+__GFC_UNDERWATER_OPTICS__
 float hash(vec2 p){p=fract(p*vec2(127.1,311.7));p+=dot(p,p+34.5);return fract(p.x*p.y);}
 float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.0),f.x),f.y);}
 void main(){
@@ -77,10 +81,11 @@ void main(){
  color+=vec3(1.0,.91,.76)*spec*1.35;
  color=mix(color,vec3(.88,.96,.96),smoothstep(.07,.34,foam));
  color*=1.0-wet*.12;
+ if(uGfcUnderwaterMix>0.001){float rayDistance=length(cameraPosition-vWorldPos);vec3 submerged=gfcApplyUnderwater(color,uGfcWaterAbsorption,uGfcWaterScattering,rayDistance);float caustic=gfcUnderwaterCaustic(vWorldPos.xz,uTime,uGfcCausticScale,uGfcCausticSpeed);submerged+=vec3(.025,.11,.12)*caustic*uGfcCausticStrength;color=mix(color,submerged,clamp(uGfcUnderwaterMix,0.0,1.0));}
  float fog=smoothstep(uFogNear,uFogFar,length(cameraPosition-vWorldPos));color=mix(color,uFogColor,fog);
  gl_FragColor=vec4(color,1.0);
 }`;
-const compiledWaterFragment=waterFragment.replace('__GFC_SHORE_BREAKER__',SHORE_BREAKER_GLSL);
+const compiledWaterFragment=waterFragment.replace('__GFC_SHORE_BREAKER__',SHORE_BREAKER_GLSL).replace('__GFC_UNDERWATER_OPTICS__',UNDERWATER_GLSL);
 const waterMat=new THREE.ShaderMaterial({uniforms:waterUniforms,vertexShader:waterVertex,fragmentShader:compiledWaterFragment,side:THREE.DoubleSide});
 const waterGeo=new THREE.PlaneGeometry(500,500,280,280);waterGeo.rotateX(-Math.PI/2);
 const water=new THREE.Mesh(waterGeo,waterMat);water.frustumCulled=false;scene.add(water);
@@ -120,7 +125,7 @@ const states={
  coastal:{significantWaveHeight:1.25,choppiness:.78,windDirection:{x:.8,z:.6},windSpeed:8.5},
  storm:{significantWaveHeight:2.8,choppiness:1.05,windDirection:{x:.55,z:.84},windSpeed:16},
 };
-let currentState='coastal',wakeEnabled=true,cargoLoaded=false,last=0,frames=0,frameIntervals=[],fieldCenter={x:0,z:0};
+let currentState='coastal',wakeEnabled=true,cargoLoaded=false,underwaterMode=false,last=0,frames=0,frameIntervals=[],fieldCenter={x:0,z:0};
 window.__wakeSetCenter=(x,z)=>{if(!Number.isFinite(x)||!Number.isFinite(z))throw new RangeError('Invalid center');fieldCenter={x,z};};
 const sample={};
 const stats={frames:0,errors:0};
@@ -131,7 +136,10 @@ document.querySelectorAll('[data-state]').forEach(button=>button.addEventListene
 }));
 document.getElementById('toggle').addEventListener('click',e=>{wakeEnabled=!wakeEnabled;e.currentTarget.textContent=wakeEnabled?'Hide wake':'Show wake';});
 document.getElementById('load').addEventListener('click',e=>{cargoLoaded=!cargoLoaded;buoyancyRig.setLoad(cargoLoaded?1800:0,{x:0,y:0,z:-.75});e.currentTarget.textContent=cargoLoaded?'Unload 1.8t':'Load 1.8t';});
+document.getElementById('underwater').addEventListener('click',e=>{underwaterMode=!underwaterMode;waterUniforms.uGfcUnderwaterMix.value=underwaterMode?1:0;camera.position.set(0,underwaterMode?-9:58,underwaterMode?42:105);camera.lookAt(0,0,0);underwaterParticles.visible=underwaterMode;e.currentTarget.textContent=underwaterMode?'Surface':'Dive';});
 let debugField=false;document.getElementById('debug').addEventListener('click',e=>{debugField=!debugField;waterUniforms.uDebug.value=debugField?1:0;e.currentTarget.textContent=debugField?'Show water':'Field view';});
+
+const particleCount=900,particlePositions=new Float32Array(particleCount*3);let particleSeed=0x51f15e;const particleRandom=()=>{particleSeed=(particleSeed*1664525+1013904223)>>>0;return particleSeed/4294967296;};for(let i=0;i<particleCount;i++){particlePositions[i*3]=(particleRandom()-.5)*70;particlePositions[i*3+1]=-1-particleRandom()*17;particlePositions[i*3+2]=(particleRandom()-.5)*70;}const particleGeometry=new THREE.BufferGeometry();particleGeometry.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));const particleMaterial=new THREE.PointsMaterial({color:0x9edbd6,size:.075,transparent:true,opacity:.24,depthWrite:false});const underwaterParticles=new THREE.Points(particleGeometry,particleMaterial);underwaterParticles.visible=false;scene.add(underwaterParticles);
 
 let previousFrame=performance.now(),time=0;
 renderer.setAnimationLoop(()=>{
@@ -146,9 +154,9 @@ renderer.setAnimationLoop(()=>{
  renderer.render(scene,camera);
  frames++;if(last){frameIntervals.push((performance.now()-last));if(frameIntervals.length>180)frameIntervals.shift()}last=performance.now();
  const sorted=[...frameIntervals].sort((a,b)=>a-b),p95=sorted.length?sorted[Math.floor((sorted.length-1)*.95)]:0;
- const f=wakeField.diagnostics();const shore=evaluateShoreBreaker({depth:1.2,deepWaterHeight:w.significantWaveHeight,period:currentState==='storm'?8:6.5,beachSlope:.075,shoreDistance:3,alongshore:x,time});Object.assign(window.__wakeQA,{ready:true,frames:frames,state:currentState,gpu:renderer.getContext().getParameter(renderer.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??0x1f01),wake:f,buoyancy:{...buoyancyRig.diagnostics(),...physics},shore,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,frameP95:+p95.toFixed(2),programs:renderer.info.programs?.length??0,wave:waveField.diagnostics()});
+ const f=wakeField.diagnostics();const shore=evaluateShoreBreaker({depth:1.2,deepWaterHeight:w.significantWaveHeight,period:currentState==='storm'?8:6.5,beachSlope:.075,shoreDistance:3,alongshore:x,time});Object.assign(window.__wakeQA,{ready:true,frames:frames,state:currentState,underwaterMode,underwaterMix:waterUniforms.uGfcUnderwaterMix.value,gpu:renderer.getContext().getParameter(renderer.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL??0x1f01),wake:f,buoyancy:{...buoyancyRig.diagnostics(),...physics},shore,triangles:renderer.info.render.triangles,calls:renderer.info.render.calls,frameP95:+p95.toFixed(2),programs:renderer.info.programs?.length??0,wave:waveField.diagnostics()});
  document.getElementById('physicsStats').textContent='Buoyancy: '+physics.sampleCount+' probes · heave '+physics.heave.toFixed(2)+'m · roll '+physics.roll.toFixed(2)+' · load '+physics.loadKg+'kg | Surf foam '+shore.foam.toFixed(2)+' · runup '+shore.runup.toFixed(2)+'m';
  document.getElementById('stats').textContent=`GPU: ${window.__wakeQA.gpu}\n${f.resolution}² field · ${f.emitters} emitter · ${f.drawCallsPerUpdate} update draw\n${window.__wakeQA.triangles.toLocaleString()} triangles · ${window.__wakeQA.calls} calls\nFrame interval p95: ${p95.toFixed(1)} ms · ${currentState}`;
 });
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)},{passive:true});
-addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);wakeField.dispose();waveField.dispose();buoyancyRig.dispose();waterGeo.dispose();waterMat.dispose();hullGeo.dispose();renderer.dispose()},{once:true});
+addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);wakeField.dispose();waveField.dispose();buoyancyRig.dispose();waterGeo.dispose();waterMat.dispose();hullGeo.dispose();particleGeometry.dispose();particleMaterial.dispose();renderer.dispose()},{once:true});

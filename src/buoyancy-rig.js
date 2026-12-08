@@ -126,7 +126,7 @@ export function createBuoyancyRig({
     submergedFraction: 0, meanDraft: 0,
     buoyancyForce: 0, weightForce: 0,
     pitchTorque: 0, rollTorque: 0,
-    sampleCount: 0, massKg: massKg + loadKg, loadKg, overloaded: false,
+    sampleCount: 0, massKg: massKg + loadKg, loadKg, overloaded: false, clampEvents: 0,
   };
   const sampleTargets = layout.probes.map(() => ({}));
   let disposed = false;
@@ -165,7 +165,7 @@ export function createBuoyancyRig({
     if (dt < 0) throw new RangeError('dt cannot be negative');
     const frameDt = clamp(dt, 0, maxDt);
     if (frameDt <= 0) return state;
-    const substeps = Math.max(1, Math.min(4, Math.ceil(frameDt / (1 / 60))));
+    const substeps = Math.max(1, Math.min(6, Math.ceil(frameDt / (1 / 120))));
     const h = frameDt / substeps;
     const dynamics = updateMass();
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
@@ -195,17 +195,16 @@ export function createBuoyancyRig({
         p.force = force;
         totalBuoyancy += force;
         volume += p.area * immersion;
-        const rx = wx - x, rz = wz - z;
-        pitchTorque -= rz * force;
-        rollTorque += rx * force;
+        // Torque is resolved in the hull's local axes, independent of world yaw.
+        // Local +Z is bow/forward (pitch axis X); local +X is starboard (roll axis Z).
+        pitchTorque -= pz * force;
+        rollTorque += px * force;
         sampled++;
       }
 
       const loadWeight = currentLoadKg * gravity;
-      const loadX = currentLoadPosition.x * cy + currentLoadPosition.z * sy;
-      const loadZ = -currentLoadPosition.x * sy + currentLoadPosition.z * cy;
-      pitchTorque += loadZ * loadWeight;
-      rollTorque -= loadX * loadWeight;
+      pitchTorque += currentLoadPosition.z * loadWeight;
+      rollTorque -= currentLoadPosition.x * loadWeight;
 
       const weightForce = dynamics.totalMass * gravity;
       const heaveDamping = dynamics.heaveDamping * state.heaveVelocity;
@@ -224,10 +223,12 @@ export function createBuoyancyRig({
       if (Math.abs(state.pitch) > maxAngle) {
         state.pitch = Math.sign(state.pitch) * maxAngle;
         state.pitchVelocity = 0;
+        state.clampEvents++;
       }
       if (Math.abs(state.roll) > maxAngle) {
         state.roll = Math.sign(state.roll) * maxAngle;
         state.rollVelocity = 0;
+        state.clampEvents++;
       }
       state.submergedFraction = clamp(volume / (totalArea * maxSubmergence), 0, 1);
       state.meanDraft = volume / totalArea;
@@ -248,7 +249,7 @@ export function createBuoyancyRig({
     state.heaveVelocity = 0; state.pitchVelocity = 0; state.rollVelocity = 0;
     state.submergedFraction = 0; state.meanDraft = 0;
     state.buoyancyForce = 0; state.weightForce = state.massKg * gravity;
-    state.pitchTorque = 0; state.rollTorque = 0; state.sampleCount = 0; state.overloaded = false;
+    state.pitchTorque = 0; state.rollTorque = 0; state.sampleCount = 0; state.overloaded = false; state.clampEvents = 0;
     return state;
   }
 

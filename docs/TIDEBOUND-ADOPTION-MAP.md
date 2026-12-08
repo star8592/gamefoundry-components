@@ -13,6 +13,10 @@ This is an integration plan, not a code-change authorization for the Tidebound g
 | src/game/landscape/LandmassShoreSurf.tsx | Existing shoreline mesh strip; shares the main ocean Gerstner uniforms; animated foam and shallow tint | Candidate consumer for the shore-breaker GLSL chunk after a real depth field is supplied. Retain the contour mesh and terrain-derived boundary. |
 | src/game/ocean/RippleSim.tsx | Localized impact/ripple response | Keep for short-lived local impacts; persistent boat wake and shoreline surf have different temporal/spatial scales. |
 
+### Underwater path
+
+R64 currently has no audited full-scene underwater postprocess. The new optics chunk can be shared by the water, terrain, fish and boat material paths, but applying it only to the water surface is not sufficient. A future implementation needs a camera/submersion state, scene-colour/depth inputs, per-material attenuation or a depth-aware postprocess, and a separate shadow-aware caustics/shaft budget. Do not enable an underwater mode until the whole scene crosses the surface without an obvious colour discontinuity.
+
 ## Safe integration sequence
 
 1. Add a disabled-by-default feature flag and a deterministic replay fixture. Keep the existing five-point sampler as the rollback path.
@@ -37,3 +41,7 @@ This is an integration plan, not a code-change authorization for the Tidebound g
 ## Current status
 
 GFC commit b5dc465 contains the independent modules and an RTX 5070 Ti lab scene. No Tidebound production files were modified. The independent lab has now passed on both RTX 5070 Ti and GTX 1650 4GB; actual Tidebound gameplay integration remains pending. The cards remain adapted, not integrated or readyToUse.
+
+### High-end FFT backend
+
+The existing Gerstner sampler remains the WebGL2 baseline. A future FFT ocean must be capability-gated on a real hardware WebGPU adapter, with no SwiftShader accepted as GPU validation. Keep the 2D FFT kernel renderer-independent; add the spectral evolution and GPU-resident height/displacement textures as separate layers. Do not read back the FFT field to CPU per frame. If WebGPU is unavailable, fall back to the existing Gerstner path without changing boat physics or gameplay state.

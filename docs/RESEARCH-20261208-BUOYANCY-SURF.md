@@ -15,7 +15,7 @@ src/buoyancy-rig.js is deliberately more physical than a spring-following float 
 
 - 4–32 hull probes, default 8 points over four longitudinal stations and port/starboard.
 - Per-probe hydrostatic force rho * g * area * immersion, with bounded submergence.
-- Semi-implicit integration of heave, pitch and roll with damping.
+- Semi-implicit integration of heave, pitch and roll with damping; torque is resolved in hull-local axes so changing world yaw cannot swap pitch and roll.
 - Cargo changes total mass and inertia; off-centre cargo adds its own moment.
 - CPU-only and renderer-agnostic. Host propulsion, yaw, horizontal collision, hull mesh and gameplay remain authoritative.
 - sampleWave(x,z,time,target) accepts the same height source used by the rendered ocean; the wave module's reusable sample target avoids per-probe object allocation.

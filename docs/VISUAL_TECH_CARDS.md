@@ -58,3 +58,15 @@ RTX 5070 Ti 与 GTX 1650 4GB / Chrome / ANGLE Vulkan / 1280×720 双机独立组
 - water.shore-breaker：有限水深色散、群速度、shoaling、深度限制破波、runup 和 swash；提供 GPU GLSL 片段，调用方必须提供真实 bathymetry 与岸线距离。GPU 使用浅水近似，不声称与 CPU 精确一致。
 - 研究来源固定在 SeedOcean 115e0ba0 与 web-ocean-3d 9a165f2f。仅独立实现，没有复制上游代码或素材。
 - 单元测试通过后仍只标记 adapted；必须完成 RTX/GTX 实时画面和 Tidebound 游戏路径验收后才考虑 integrated。
+
+### 水下光学与焦散
+
+- water.underwater-optics：按 RGB 通道 Beer-Lambert 吸收、单次散射近似、世界坐标动态焦散和相机穿越水面的平滑混合；提供 WebGL2 GLSL chunk 与 clear/coastal/turbid 预设。
+- 研究来源：web-ocean-3d 9a165f2f 与 SeedOcean 115e0ba0，均为 MIT；未复制上游代码或纹理。
+- 当前是低成本水面/材质光学组件，不是完整水下后处理；尚无全场景衰减、真实 Snell 折射、阴影感知焦散或体积光束。保持 adapted，不标 integrated。
+
+### WebGPU 2D FFT 计算内核
+
+- water.fft-radix2-webgpu：独立 radix-2 DIT 2D 复数 FFT，显式 bit reversal，水平/垂直蝶形，双 storage buffer ping-pong，逆变换归一化。提供 GPUDevice API 与 CPU reference。
+- 注意它不是 Stockham，也不是完整海洋频谱；还需要 JONSWAP/Phillips 谱演化、多级联、GPU 高度/位移输出。原 water.fft 仍保持 source-verified。
+- WebGPU 必须通过真实硬件 adapter 验收；SwiftShader 不算 GPU 证据。WebGL2 Gerstner 保留为兼容回退。
