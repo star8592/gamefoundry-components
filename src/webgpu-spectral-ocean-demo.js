@@ -8,6 +8,8 @@ const qa={ready:false,frames:0,errors:[]};window.__spectralOceanQA=qa;
 let device,context,format,depthTexture,depthView,pipeline,bindGroup,indexBuffer,uniformBuffer,ocean,grid=256,lastUpdate=0,updating=false,paused=false,disposed=false;
 const camera=new THREE.PerspectiveCamera(46,1,.1,1800);camera.position.set(0,75,92);camera.lookAt(0,0,0);
 const viewProjection=new THREE.Matrix4();
+// Three.js uses OpenGL NDC depth [-1,1]; WebGPU clips depth to [0,1].
+const clipSpaceFix=new THREE.Matrix4().set(1,0,0,0,0,1,0,0,0,0,.5,.5,0,0,0,1);
 const renderWGSL = [
 'struct RenderParams { viewProjection:mat4x4<f32>, n:u32, length:f32, heightScale:f32, pad:u32, };',
 '@group(0) @binding(0) var<storage,read> heightField:array<vec2<f32>>;',
@@ -35,7 +37,7 @@ const renderWGSL = [
 ].join('\n');
 function makeIndices(n){const out=new Uint32Array(n*n*6);let p=0;for(let y=0;y<n;y++)for(let x=0;x<n;x++){const a=y*(n+1)+x,b=a+1,c=a+n+1,d=c+1;out[p++]=a;out[p++]=c;out[p++]=b;out[p++]=b;out[p++]=c;out[p++]=d;}return out;}
 function updateUniforms(heightScale=1){
- camera.aspect=canvas.width/Math.max(1,canvas.height);camera.updateProjectionMatrix();camera.updateMatrixWorld();viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
+ camera.aspect=canvas.width/Math.max(1,canvas.height);camera.updateProjectionMatrix();camera.updateMatrixWorld();viewProjection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse).premultiply(clipSpaceFix);
  const data=new ArrayBuffer(80);new Float32Array(data,0,16).set(viewProjection.elements);const u32=new Uint32Array(data),f32=new Float32Array(data);u32[16]=grid;f32[17]=256;f32[18]=heightScale;device.queue.writeBuffer(uniformBuffer,0,data);
 }
 function resize(){
@@ -49,7 +51,7 @@ function render(){
  resize();
  const encoder=device.createCommandEncoder({label:'GFC spectral ocean render'}),view=context.getCurrentTexture().createView();
  const pass=encoder.beginRenderPass({colorAttachments:[{view,clearValue:{r:.008,g:.045,b:.075,a:1},loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:depthView,depthClearValue:1,depthLoadOp:'clear',depthStoreOp:'store'}});
- pass.setPipeline(pipeline);pass.setBindGroup(0,bindGroup);pass.setIndexBuffer(indexBuffer,'uint32');pass.drawIndexed(grid*grid*6);pass.end();device.queue.submit([encoder.finish()]);qa.frames++;
+ pass.setPipeline(pipeline);pass.setBindGroup(0,bindGroup);pass.setIndexBuffer(indexBuffer,'uint32');pass.drawIndexed(grid*grid*6);pass.end();device.queue.submit([encoder.finish()]);qa.frames++;qa.render={indexCount:grid*grid*6,canvas:[canvas.width,canvas.height],clipSpace:'WebGPU 0..1'};
 }
 async function rebuild(){
  if(!device)return;
