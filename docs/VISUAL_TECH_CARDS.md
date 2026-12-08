@@ -17,3 +17,7 @@
 `import {createProceduralTree,loadOakTextures} from 'gamefoundry-components/vegetation'`。使用共享材质贴图、指定米制高度、seed、LOD 距离。调用方负责贴图生命周期，组件负责自身几何与材质释放。原始 EZ-Tree 代码的 MIT 声明及纹理来源保存在 vendor/ez-tree。Bark001 贴图缩小到 512px。
 
 RTX 5070 Ti 1280×720 独立实验：13 棵树，近景 71142 三角面 / 21 draw calls，远景 49168 / 27；浏览器无错误。已查看截图，树皮与枝叶可辨，远景树群稀疏；尚未取得森林实例化、帧时间、低端 GPU 或 Tidebound 实机集成验收，故仍为 adapted 而非 integrated。
+
+### 批量森林实例化（实验适配）
+
+`createForest({placements,seeds,distances,textures})`：三种随机树形共享三档 LOD 几何与材质，按相机距离更新实例矩阵。上游风动着色器未支持实例矩阵，本实验使用标准 PBR 材质，暂不提供批量风动。100 树 RTX 5070 Ti、1280×720 独立实验：近 13 draw calls / 442266 triangles，远 7 / 378202；浏览器无报错，近期帧间隔样本 p95 16.7ms。两张截图已检查：可辨树冠，但远景稀疏、地表简单，尚非合格游戏森林。证据 evidence/forest-oak/。不推断低端性能。
