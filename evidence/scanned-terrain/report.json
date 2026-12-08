@@ -1,0 +1,29 @@
+{
+  "near": {
+    "frames": 70,
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "source": [
+      1024,
+      945
+    ],
+    "trees": 900,
+    "mode": "plain",
+    "calls": 2,
+    "triangles": 73730
+  },
+  "far": {
+    "frames": 228,
+    "ready": true,
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "source": [
+      1024,
+      945
+    ],
+    "trees": 900,
+    "mode": "textured",
+    "calls": 10,
+    "triangles": 75530
+  },
+  "errors": []
+}

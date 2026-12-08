@@ -1,0 +1,30 @@
+import * as T from 'three';
+import {createHeightSampler,createScannedTerrain,createCliffMaterial,loadScannedTerrainData,loadCliffTextures} from './scanned-terrain.js';
+import {createProceduralTree,loadOakTextures} from './vegetation.js';
+import {bakeTreeViews,createImpostorForest} from './forest-impostor.js';
+const r=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true});r.setSize(innerWidth,innerHeight);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+const scene=new T.Scene();scene.background=new T.Color('#a7c3d5');scene.fog=new T.Fog('#a7c3d5',450,900);
+const camera=new T.PerspectiveCamera(43,innerWidth/innerHeight,.1,1500);camera.position.set(150,90,310);camera.lookAt(0,38,0);
+scene.add(new T.HemisphereLight(0xe1f1ff,0x7e7460,1.8));const sun=new T.DirectionalLight(0xffe7c5,3.0);sun.position.set(-120,160,90);scene.add(sun);
+const [{data,meta},maps,treeMaps]=await Promise.all([loadScannedTerrainData(),loadCliffTextures(),loadOakTextures()]);
+const rawHeight=createHeightSampler(data,meta);
+const h=(x,z)=>{const edge=Math.max(Math.abs(x)/160,Math.abs(z)/147.5);const fade=1-T.MathUtils.smoothstep(edge,.82,1);return rawHeight(x,z)*fade};
+const plain=new T.MeshStandardMaterial({color:0x777e65,roughness:.93}),cliff=createCliffMaterial({...maps,tileMeters:7});
+const terrain=createScannedTerrain({heightAt:h,material:cliff});scene.add(terrain.object);
+const sea=new T.Mesh(new T.PlaneGeometry(1400,1400),new T.MeshStandardMaterial({color:0x2b8391,roughness:.58,metalness:.12}));sea.rotation.x=-Math.PI/2;sea.position.y=1.2;scene.add(sea);
+const tree=createProceduralTree({height:1,...treeMaps});
+const atlas=bakeTreeViews(r,tree.object,{views:8,size:256});tree.dispose();treeMaps.dispose();
+let seed=217;const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const placements=[];
+for(let i=0;i<18000&&placements.length<900;i++){
+ const x=(rand()-.5)*290,z=(rand()-.5)*270,y=h(x,z);
+ const slope=Math.hypot(h(x+1,z)-y,h(x,z+1)-y);
+ if(y<4||slope>.72||rand()<.25)continue;
+ placements.push({x,y,z,height:2.5+rand()*3.8,yaw:rand()*Math.PI*2});
+}
+const forest=createImpostorForest({atlas,placements});scene.add(forest.object);forest.update(camera.position);
+const gl=r.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');const qa={frames:0,ready:true,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'unknown',source:[meta.w,meta.h],trees:placements.length,mode:'textured'};window.__terrainQA=qa;
+const select=mode=>{terrain.object.material=mode==='plain'?plain:cliff;forest.object.visible=mode!=='plain';qa.mode=mode;};
+document.getElementById('near').onclick=()=>select('plain');document.getElementById('far').onclick=()=>select('textured');
+r.setAnimationLoop(()=>{r.render(scene,camera);Object.assign(qa,{frames:qa.frames+1,calls:r.info.render.calls,triangles:r.info.render.triangles});document.getElementById('info').textContent=qa.mode+' · '+qa.trees+' trees · '+qa.triangles+' triangles'});
+addEventListener('pagehide',()=>{r.setAnimationLoop(null);forest.dispose();atlas.dispose();terrain.dispose();plain.dispose();cliff.dispose();maps.dispose();sea.geometry.dispose();sea.material.dispose();r.dispose()},{once:true});

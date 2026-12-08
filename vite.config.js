@@ -1,3 +1,3 @@
 import {defineConfig} from 'vite';
 import {resolve} from 'node:path';
-export default defineConfig({build:{rollupOptions:{input:{main:resolve('index.html'),vegetation:resolve('vegetation.html'),forest:resolve('forest.html'),painterly:resolve('painterly.html'),impostor:resolve('impostor.html')}}}});
+export default defineConfig({build:{rollupOptions:{input:{main:resolve('index.html'),vegetation:resolve('vegetation.html'),forest:resolve('forest.html'),painterly:resolve('painterly.html'),impostor:resolve('impostor.html'),terrain:resolve('terrain.html')}}}});

@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {createHeightSampler,createScannedTerrain} from '../src/scanned-terrain.js';
+test('DEM bilinear interpolation and boundary handling',()=>{const h=createHeightSampler(new Uint16Array([0,10,20,30]),{w:2,h:2,scale:1},{width:2,depth:2,heightScale:1});assert.equal(h(0,0),15);assert.equal(h(-100,-100),0);assert.equal(h(100,100),30);const t=createScannedTerrain({heightAt:h,width:2,depth:2,segments:2});assert.equal(t.object.geometry.attributes.position.count,9);t.dispose()});

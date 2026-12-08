@@ -15,18 +15,18 @@
       "backend": "WebGL2",
       "codeLicense": "MIT",
       "assetLicense": "review-per-asset",
-      "stage": "built",
+      "stage": "adapted",
       "target": "tidebound",
-      "runtimeEvidence": null,
-      "adapter": null,
+      "runtimeEvidence": "evidence/scanned-terrain/report.json",
+      "adapter": "src/scanned-terrain.js",
       "readyToUse": false,
       "absorptionRoutes": [
         "reuse-with-permission",
         "independent-implementation"
       ],
       "researchBlockedByLicense": false,
-      "releaseRoute": "undecided",
-      "implementationEvidence": null
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/scanned-terrain.test.js"
     },
     {
       "id": "water.fft",
@@ -1641,6 +1641,33 @@
       "releaseRoute": "independent-implementation",
       "implementationEvidence": "test/forest-impostor.test.js",
       "reviewScope": "基于多视角烘焙原理独立实现；仅固定光照颜色与透明度，无深度法线融合；通过千树独立场景测试"
+    },
+    {
+      "id": "material.cliff-triplanar",
+      "category": "materials",
+      "title": "坡度混合三平面岩壁材质",
+      "repo": "billpwchan/halcyon",
+      "revision": "d06d15dec5c768d45397845dc627915f17f7150b",
+      "paths": [
+        "src/world/massif.js",
+        "src/world/heightfield.js"
+      ],
+      "backend": "WebGL2",
+      "codeLicense": "MIT",
+      "assetLicense": "Poly Haven CC0 textures; Halcyon provenance retained",
+      "stage": "adapted",
+      "target": "tidebound",
+      "runtimeEvidence": "evidence/scanned-terrain/report.json",
+      "adapter": "src/scanned-terrain.js",
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "independent-implementation",
+      "implementationEvidence": "test/scanned-terrain.test.js",
+      "reviewScope": "独立 WebGL2 三平面材质，颜色和法线贴图，按地形坡度混合；独立场景通过，游戏集成待验证"
     }
   ]
 }
