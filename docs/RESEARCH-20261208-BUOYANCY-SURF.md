@@ -39,4 +39,17 @@ The GPU chunk uses a shallow-water group-velocity approximation to avoid a per-f
 
 Unit tests cover probe layout, flat-water equilibrium, load-induced draft and moment, independent roll/pitch response, bounded frame steps, wave dispersion limits, shoaling, breaker onset, runup and GLSL exports.
 
-These are mathematical/unit-test results only. The adapters remain adapted, not integrated or readyToUse, until a rendered scene and a real Tidebound gameplay path pass browser tests on both RTX 5070 Ti and GTX 1650.
+## Cross-GPU browser validation
+
+The combined lab scene was compiled and rendered on both NVIDIA devices using Chrome/ANGLE Vulkan at 1280×720:
+
+| Device | Wake field | Triangles | Render calls | Wake update draws | Frame interval P95 | Browser errors |
+|---|---:|---:|---:|---:|---:|---:|
+| RTX 5070 Ti | 384² | 158,506 | 22 | 1 | 16.9 ms | 0 |
+| GTX 1650 4GB | 384² | 158,506 | 22 | 1 | 17.0 ms | 0 |
+
+The GTX 1650 run also exercised calm/coastal/storm presets, field-origin scrolling, wake disable, GLSL program compilation and the 1.8-tonne cargo toggle. In the sampled state, total mass changed from 3,200 kg to 5,000 kg and mean draft from about 0.264 m to 0.431 m. These are headless lab frame-interval measurements, not a native Tidebound FPS guarantee or isolated GPU timing. They do not cover mobile, thermal soak, long-session memory pressure or actual game integration.
+
+The Z890 full suite passes 35/35 tests; the XPS sparse targeted suite passes 19/19 tests. npm audit on the XPS install reported zero vulnerabilities.
+
+The adapters remain adapted, not integrated or readyToUse, until the actual Tidebound gameplay path and terrain-derived bathymetry pass regression and visual acceptance. See TIDEBOUND-ADOPTION-MAP.md for the audited insertion points and rollback sequence.

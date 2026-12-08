@@ -55,7 +55,7 @@ The package also exports independent WebGL2 building blocks:
 - gamefoundry-components/gerstner-wavefield: seeded 4–24 component Gerstner spectrum, shared CPU sampling and GLSL chunk for consistent boat buoyancy and visible waves.
 - gamefoundry-components/wake-field: world-anchored ping-pong wake/foam/shore wetness texture, with a signed elevation channel for actual water-surface displacement.
 
-These are low-level modules and are not silently substituted into createEnvironment. They remain adapted, not production-integrated. See docs/RESEARCH-20261208-OCEAN.md.
+These are low-level modules and are not silently substituted into createEnvironment. They remain adapted, not production-integrated. The combined lab scene has rendered without browser errors on RTX 5070 Ti and GTX 1650 4GB. See docs/RESEARCH-20261208-OCEAN.md.
 
 - gamefoundry-components/buoyancy-rig: renderer-independent multi-point hydrostatic buoyancy with cargo mass/moments and heave/pitch/roll.
 - gamefoundry-components/shore-breaker: finite-depth dispersion, shoaling, depth-limited breaking, Stockdon-style runup and a GLSL shoreline fragment chunk.

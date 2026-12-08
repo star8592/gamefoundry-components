@@ -50,7 +50,7 @@ RTX 5070 Ti、1280×720：裸地形 73730 triangles / 2 draws，岩壁材质及9
 - **gamefoundry-components/wake-field**：384² RGBA8 双缓冲世界坐标场，支持 Kelvin 船尾臂、中央湍流、溅水、岸边湿润、场景中心滚动和海面位移采样。每次更新一次全屏 draw；调用方每帧把新的 texture 绑定回水面材质。
 - 卡库 water.fft 由此前不准确的 built 降级为 source-verified：原始源码已核验，但 GFC 没有 FFT 适配器和运行证据，不能称为已构建。
 
-RTX 5070 Ti / Chrome / ANGLE Vulkan / 1280×720 独立组合测试：20 波；384² 场；240m 覆盖；0.625m/texel；158506 triangles、22 render calls、每帧 1 次 wake 更新 draw；浏览器帧间隔 p95 约 16.8–17.0ms，错误 0。中心滚动测试通过，海况切换及禁用路径通过。帧间隔不是 GPU 执行时间；未测低端 GPU、移动端、长时间内存压力或 Tidebound 集成。截图和 JSON 在 evidence/wake-field/。两张卡仅为 adapted，未标 readyToUse。
+RTX 5070 Ti 与 GTX 1650 4GB / Chrome / ANGLE Vulkan / 1280×720 双机独立组合测试：20 波；384² 场；240m 覆盖；0.625m/texel；158506 triangles、22 render calls、每帧 1 次 wake 更新 draw；浏览器帧间隔 p95 约 16.9–17.0ms，错误 0。中心滚动测试通过，海况切换及禁用路径通过。帧间隔不是 GPU 执行时间；未测低端 GPU、移动端、长时间内存压力或 Tidebound 集成。截图和 JSON 在 evidence/wake-field/。双机实验室结果不等于 Tidebound 原生 FPS；两张卡仅为 adapted，未标 readyToUse。
 
 ### 船体静水力与浅水破浪（独立适配）
 
