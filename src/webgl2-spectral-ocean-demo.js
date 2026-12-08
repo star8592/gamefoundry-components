@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { createWebGL2SpectralOcean, samplePeriodicSpectralField } from './webgl2-spectral-ocean.js';
-import { computeSpectralSpatialFields } from './spectral-ocean.js';
+import { computeSpectralHeightField } from './spectral-ocean.js';
 
 const canvas=document.getElementById('ocean'),status=document.getElementById('status'),metrics=document.getElementById('metrics');
 const gridSelect=document.getElementById('grid'),windInput=document.getElementById('wind'),windValue=document.getElementById('windValue');
@@ -95,17 +95,21 @@ async function start(){
    const t0=performance.now();s.update(1.25);renderer.getContext().finish();const updateMs=performance.now()-t0,readbackStart=performance.now();
    const f=await s.readbackAsync(),readbackMs=performance.now()-readbackStart;let rms=0,imag=0;for(let i=0;i<f.height.length;i+=2){rms+=f.height[i]*f.height[i];imag=Math.max(imag,Math.abs(f.height[i+1]));}
    const sample=s.sample(0,0),wrapped=s.sample(256,0),heightRms=Math.sqrt(rms/(n*n));
-   const cpuRef=s.cpuReferenceSpectrum(64),cpuStart=performance.now(),cpuFields=computeSpectralSpatialFields(cpuRef.h0,cpuRef.size,1.25,cpuRef.options),cpuReferenceMs=performance.now()-cpuStart;
-   let lowpassSquaredError=0,lowpassMaxError=0,lowpassSamples=0;
+   const cpuRef=s.cpuReferenceSpectrum(64),cpuStart=performance.now(),cpuFields=computeSpectralHeightField(cpuRef.h0,cpuRef.size,1.25,cpuRef.options),cpuReferenceMs=performance.now()-cpuStart;
+   const cpuRef32=s.cpuReferenceSpectrum(32),cpuStart32=performance.now(),cpuFields32=computeSpectralHeightField(cpuRef32.h0,cpuRef32.size,1.25,cpuRef32.options),cpuReference32Ms=performance.now()-cpuStart32;
+   let lowpassSquaredError=0,lowpassMaxError=0,lowpassSquaredError32=0,lowpassMaxError32=0,lowpassSamples=0;
    for(let gy=0;gy<16;gy++)for(let gx=0;gx<16;gx++){
     const x=(gx+.5)/16*256,z=(gy+.5)/16*256;
-    const error=Math.abs(samplePeriodicSpectralField(f.height,n,x,z,256)-samplePeriodicSpectralField(cpuFields.height,64,x,z,256));
-    lowpassSquaredError+=error*error;lowpassMaxError=Math.max(lowpassMaxError,error);lowpassSamples++;
+    const gpuHeight=samplePeriodicSpectralField(f.height,n,x,z,256);
+    const error=Math.abs(gpuHeight-samplePeriodicSpectralField(cpuFields,64,x,z,256));
+    const error32=Math.abs(gpuHeight-samplePeriodicSpectralField(cpuFields32,32,x,z,256));
+    lowpassSquaredError+=error*error;lowpassMaxError=Math.max(lowpassMaxError,error);
+    lowpassSquaredError32+=error32*error32;lowpassMaxError32=Math.max(lowpassMaxError32,error32);lowpassSamples++;
    }
-   const lowpassRmsError=Math.sqrt(lowpassSquaredError/lowpassSamples);
+   const lowpassRmsError=Math.sqrt(lowpassSquaredError/lowpassSamples),lowpass32RmsError=Math.sqrt(lowpassSquaredError32/lowpassSamples);
    const patchStartedAt=performance.now(),patch=await s.readbackPatchAsync(12,-5,128),patchReadbackMs=performance.now()-patchStartedAt;
    const patchSample=s.sample(12,-5);
-   out.push({size:n,threeFieldUpdateMs:updateMs,readbackMs,heightRms,heightImaginaryMax:imag,sampleBridgeError:Math.abs(sample.height-wrapped.height),patchReadbackMs,patchGrid:patch.size,cpuReferenceMs,lowpassRmsError,lowpassMaxError,patchSampleHeight:patchSample.height,patchSampleFinite:Number.isFinite(patchSample.height),diagnostics:s.diagnostics()});
+   out.push({size:n,threeFieldUpdateMs:updateMs,readbackMs,heightRms,heightImaginaryMax:imag,sampleBridgeError:Math.abs(sample.height-wrapped.height),patchReadbackMs,patchGrid:patch.size,cpuReferenceMs,lowpassRmsError,lowpassMaxError,cpuReference32Ms,lowpass32RmsError,lowpassMaxError32,patchSampleHeight:patchSample.height,patchSampleFinite:Number.isFinite(patchSample.height),diagnostics:s.diagnostics()});
    s.setWind(14,[.25,.97],.95);s.update(2.5);const changed=await s.readbackAsync(),changedReference=s.reference(2.5);let changedRms=0,referenceError=0;
    for(let i=0;i<changed.height.length;i+=2){changedRms+=changed.height[i]*changed.height[i];referenceError=Math.max(referenceError,Math.abs(changed.height[i]-changedReference.height[i]),Math.abs(changed.displacementX[i]-changedReference.displacementX[i]),Math.abs(changed.displacementZ[i]-changedReference.displacementZ[i]));}
    out[out.length-1].windRebuildRms=Math.sqrt(changedRms/(n*n));out[out.length-1].windRebuildChanged=Math.abs(out[out.length-1].windRebuildRms-heightRms)>1e-4;out[out.length-1].windReferenceError=referenceError;s.dispose();

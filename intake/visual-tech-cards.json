@@ -1895,7 +1895,7 @@
       "category": "water",
       "title": "JONSWAP spectral ocean with WebGL2 MRT and CPU worker bridge",
       "repo": "star8592/gamefoundry-components",
-      "revision": "9efcc32",
+      "revision": "9efcc32be6f65f2f3d4a0d4d2568f7a7bd78f03c",
       "paths": [
         "src/webgl2-spectral-ocean.js",
         "src/webgl2-spectral-ocean-demo.js",
@@ -1915,7 +1915,7 @@
       "releaseRoute": "independent-implementation",
       "implementationEvidence": "test/webgl2-spectral-ocean.test.js",
       "runtimeEvidence": "evidence/webgl2-spectral-ocean/gtx1650-report.json",
-      "reviewScope": "方向性 JONSWAP H0(k)、深水时间演化、height/X/Z 三路频域场；WebGL2 RGBA32F MRT 将 256² 更新压缩为 20 次 draw；Three.js 顶点着色器直接采样 GPU texture。游戏 CPU 物理通过同源 H0 的 64² worker low-pass FFT，无 GPU readback。GTX1650 和 RTX5070Ti 浏览器验收；仍需六渔场视觉、风暴、船体浮力、低配持续帧率回归后才能替换正式 Gerstner"
+      "reviewScope": "方向性 JONSWAP H0(k)、深水时间演化、height/X/Z 三路频域场；WebGL2 RGBA32F MRT 将 256² 更新压缩为 20 次 draw；Three.js 顶点着色器直接采样 GPU texture。游戏 CPU 物理通过同源 H0 的 64² worker height-only low-pass IFFT，无 GPU readback；低配视觉 128²、高配视觉 256²。GTX1650 和 RTX5070Ti 浏览器验收；仍需六渔场视觉、风暴、船体浮力、低配持续帧率回归后才能替换正式 Gerstner"
     }
   ]
 }

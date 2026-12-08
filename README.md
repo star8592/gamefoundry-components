@@ -66,4 +66,4 @@ See docs/RESEARCH-20261208-BUOYANCY-SURF.md; both adapters remain unintegrated u
 
 - gamefoundry-components/webgpu-fft: renderer-independent 2D radix-2 DIT complex FFT compute kernel for WebGPU. It passed real NVIDIA Turing WebGPU compute on GTX 1650 at 128²–1024² with a maximum inverse round-trip error of 1.79e-6. It is not yet a full spectral-ocean backend; keep Gerstner as the WebGL2 fallback.
 
-- gamefoundry-components/spectral-ocean: directional JONSWAP H0 spectrum, deep-water time evolution, horizontal displacement and three GPU-resident inverse FFT fields. WebGPU spectral lab plus a Three.js-compatible WebGL2 MRT adapter; gameplay CPU sampling can use a matching 64² worker low-pass field.
+- gamefoundry-components/spectral-ocean: directional JONSWAP H0 spectrum, deep-water time evolution, horizontal displacement and three GPU-resident inverse FFT fields. WebGPU spectral lab plus a Three.js-compatible WebGL2 MRT adapter; gameplay CPU sampling uses a 64² worker height-only low-pass IFFT; visual grid scales between 128² low-tier and 256² high-tier.

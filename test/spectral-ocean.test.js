@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createJonswapSpectrum, jonswapFrequencyDensity, evolveJonswapSpectrum,
-  computeSpectralSpatialFields, WEBGPU_SPECTRAL_EVOLUTION_WGSL,
+  computeSpectralSpatialFields, computeSpectralHeightField, WEBGPU_SPECTRAL_EVOLUTION_WGSL,
 } from '../src/spectral-ocean.js';
 
 test('JONSWAP frequency density is finite, positive and peaks near peak frequency',()=>{
@@ -40,6 +40,15 @@ test('inverse FFT produces real, finite height and displacement fields',()=>{
     for(let i=0;i<field.length;i+=2){real=Math.max(real,Math.abs(field[i]));imag=Math.max(imag,Math.abs(field[i+1]));}
     assert.ok(imag<1e-5);assert.ok(real>1e-6);
   }
+});
+test('height-only CPU IFFT exactly matches the full spatial height field',()=>{
+  const n=64,h0=createJonswapSpectrum(n,{seed:20261209,windSpeed:10,windDirection:[1,.12]});
+  const full=computeSpectralSpatialFields(h0,n,3.75,{length:256,windSpeed:10,windDirection:[1,.12]});
+  const heightOnly=computeSpectralHeightField(h0,n,3.75,{length:256,windSpeed:10,windDirection:[1,.12]});
+  assert.equal(heightOnly.length,full.height.length);
+  let maxError=0;
+  for(let i=0;i<heightOnly.length;i++)maxError=Math.max(maxError,Math.abs(heightOnly[i]-full.height[i]));
+  assert.ok(maxError<1e-6,'height-only IFFT must match the full height field');
 });
 test('spectrum and evolution reject invalid inputs',()=>{
   assert.throws(()=>createJonswapSpectrum(12));

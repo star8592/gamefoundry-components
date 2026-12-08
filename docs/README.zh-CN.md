@@ -12,3 +12,4 @@
 
 新增船体与海岸模块：gamefoundry-components/buoyancy-rig 提供多点静水浮力、货物偏载、升沉/横摇/纵摇；gamefoundry-components/shore-breaker 提供有限水深色散、浅水变形、破波、爬升与 swash GLSL。均为独立适配，尚未标记生产集成。详见 docs/RESEARCH-20261208-BUOYANCY-SURF.md 与 docs/TIDEBOUND-ADOPTION-MAP.md。
 \n新增水下光学组件：gamefoundry-components/underwater-optics，提供分通道吸收、散射近似、焦散和水面穿越混合；完整水下后处理仍待研发。\n\n新增 WebGPU 2D FFT 内核：gamefoundry-components/webgpu-fft，提供 2D radix-2 正/逆变换；它已在 GTX1650 真硬件 WebGPU 上通过 128²–1024² 正逆变换验证，但只是海洋频谱后端的计算基础，不等于完整 FFT 海洋。\n\n新增 JONSWAP 频谱海洋实验：方向性风浪谱、时间演化、高度与水平位移三路 GPU 逆 FFT。仅为 WebGPU 实验室后端，不能直接替换 Tidebound 当前 WebGL2 海面。\n\n新增 WebGL2 MRT 频谱海洋适配器：两路 RGBA32F attachment 并行执行 FFT，256² 更新 20 次 draw；游戏物理采样使用同源 H0(k) 的 64² Web Worker 低通场，避免 GPU readback 阻塞。\n
+Tidebound 低配设备采用 128² GPU 海面，高配采用 256²；两者使用同源 64² CPU height-only worker 物理采样，不做游戏帧内 GPU readback。

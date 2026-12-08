@@ -83,5 +83,7 @@ RTX 5070 Ti 与 GTX 1650 4GB / Chrome / ANGLE Vulkan / 1280×720 双机独立组
 
 - 两个 RGBA32F MRT attachment 同步计算 height / displacement X / displacement Z，256² 更新从 40 次 draw 降到 20 次。
 - 游戏视觉海面保持 256² GPU texture，Three.js 顶点着色器直接采样。
-- CPU 船体/环境采样使用相同 H0(k) 的 64² 低通频谱，在 Web Worker 内执行 IFFT；游戏帧循环不做 GPU readback。
+- CPU 船体/环境采样使用相同 H0(k) 的 64² 低通频谱，在 Web Worker 内只执行 height-only IFFT；游戏帧循环不做 GPU readback。
 - 64² 低通主要保留船体尺度主浪；高频细纹由 GPU 视觉场负责。QA 仍保留完整 GPU readback 和局部 patch readback。
+
+- 设备分级：GTX 1650 等低配默认 128² GPU 海面，高配使用 256²；CPU 物理仍统一 64² 低通，避免硬件间物理口径分叉。

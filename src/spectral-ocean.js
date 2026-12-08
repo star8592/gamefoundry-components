@@ -134,6 +134,32 @@ export function evolveJonswapSpectrum(h0, n, time, options = {}) {
   return { height, displacementX, displacementZ };
 }
 
+/** Height-only CPU evolution for low-cost boat physics snapshots; skips both horizontal-displacement IFFTs. */
+export function evolveJonswapHeightSpectrum(h0, n, time, options = {}) {
+  if (!validGrid(n)) throw new RangeError('spectral grid must be a power of two from 8 to 1024');
+  if (!(h0 instanceof Float32Array) || h0.length !== n * n * 2) throw new TypeError('H0 must contain N*N complex values');
+  if (!Number.isFinite(time)) throw new RangeError('time must be finite');
+  const o = validateOptions(options), height = new Float32Array(h0.length), dk = TAU / o.length;
+  for (let y = 0; y < n; y++) {
+    const iy = y <= n / 2 ? y : y - n, ky = iy * dk;
+    for (let x = 0; x < n; x++) {
+      const ix = x <= n / 2 ? x : x - n, kx = ix * dk, k = Math.hypot(kx, ky);
+      if (k < 1e-8) continue;
+      const index = (y * n + x) * 2, mirror = (((n - y) % n) * n + ((n - x) % n)) * 2;
+      const phase = Math.sqrt(o.gravity * k) * time, c = Math.cos(phase), sn = Math.sin(phase);
+      const ar = h0[index], ai = h0[index + 1], br = h0[mirror], bi = -h0[mirror + 1];
+      height[index] = ar * c - ai * sn + br * c + bi * sn;
+      height[index + 1] = ar * sn + ai * c - br * sn + bi * c;
+    }
+  }
+  return height;
+}
+
+/** CPU IFFT for the height field only; used by the low-frequency physics worker. */
+export function computeSpectralHeightField(h0, n, time, options = {}) {
+  return fft2DReference(evolveJonswapHeightSpectrum(h0, n, time, options), n, { inverse: true });
+}
+
 /** CPU reference IFFT for validation; each returned field is interleaved complex data. */
 export function computeSpectralSpatialFields(h0, n, time, options = {}) {
   const frequency = evolveJonswapSpectrum(h0, n, time, options);

@@ -52,3 +52,6 @@ The independent lab now adds a directional JONSWAP spectrum, time-evolved H(k,t)
 
 
 The WebGL2 spectral adapter now uses MRT to halve the ocean FFT draw count. Tidebound's CPU followers consume a 64² low-pass FFT snapshot generated in a Web Worker from the same directional JONSWAP H0 coefficients; no GPU readback is performed in the gameplay loop. This keeps the visual field at 256² while limiting CPU sampling to the dominant boat-scale waves. The measured low-pass error and worker cost are recorded in the spectral-ocean research note; keep the worker resolution and update cadence as explicit performance controls.
+
+
+The Tidebound integration now uses a height-only CPU IFFT in the worker, avoiding two unnecessary displacement transforms for buoyancy sampling. GPU visual resolution is adaptive: 128² on the GTX 1650 low-tier profile and 256² on RTX 5070 Ti. Both share the same directional H0 spectrum and 64² low-pass physics snapshot; the GPU visual path remains fully resident.
