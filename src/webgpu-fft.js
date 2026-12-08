@@ -144,7 +144,6 @@ export async function createWebGPUFFT(device, n = 128) {
       ],
     });
     passes.push({ mode, axis, stage, params, bindGroup });
-    current = dstIndex;
   };
   addPass(0, 0, 0, current, 1 - current); current = 1 - current;
   for (let stage = 0; stage < Math.log2(n); stage++) {
