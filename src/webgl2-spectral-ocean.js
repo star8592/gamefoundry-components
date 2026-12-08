@@ -154,60 +154,145 @@ export function samplePeriodicSpectralField(field,n,x,z,length) {
  * inverse FFTs leave three GPU textures ready for an existing ShaderMaterial.
  * Readback is opt-in for CPU boat-sampling QA, not required for rendering.
  */
+
+function makeMrtTarget(n) {
+  const target=new THREE.WebGLRenderTarget(n,n,{
+    count:2,format:THREE.RGBAFormat,type:THREE.FloatType,
+    minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,
+    depthBuffer:false,stencilBuffer:false,generateMipmaps:false,
+  });
+  for(const texture of target.textures){
+    texture.internalFormat='RGBA32F';texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.RepeatWrapping;
+    texture.generateMipmaps=false;texture.colorSpace=THREE.NoColorSpace;
+  }
+  return target;
+}
+
+const FFT_MRT_FRAGMENT_SHADER = [
+'precision highp float;',
+'precision highp int;',
+'uniform sampler2D uInput0;',
+'uniform sampler2D uInput1;',
+'uniform int uN;',
+'uniform int uAxis;',
+'uniform int uStage;',
+'uniform int uMode;',
+'layout(location=0) out vec4 out0;',
+'layout(location=1) out vec4 out1;',
+'int reverseBits(int value,int bits){int x=value;int result=0;for(int i=0;i<bits;i++){result=(result<<1)|(x&1);x>>=1;}return result;}',
+'vec2 cmul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}',
+'void main(){',
+' ivec2 pixel=ivec2(gl_FragCoord.xy);',
+' if(uMode==0){',
+'  int bits=int(log2(float(uN)));int coord=uAxis==0?pixel.x:pixel.y;int reversed=reverseBits(coord,bits);',
+'  ivec2 source=uAxis==0?ivec2(reversed,pixel.y):ivec2(pixel.x,reversed);',
+'  out0=texelFetch(uInput0,source,0);out1=texelFetch(uInput1,source,0);return;',
+' }',
+' if(uMode==1){',
+'  int coord=uAxis==0?pixel.x:pixel.y;int span=1<<(uStage+1);int halfSpan=span>>1;int within=coord%span;int j=within%halfSpan;',
+'  int group=coord/span;int first=group*span+j;int second=first+halfSpan;',
+'  ivec2 c0=uAxis==0?ivec2(first,pixel.y):ivec2(pixel.x,first);',
+'  ivec2 c1=uAxis==0?ivec2(second,pixel.y):ivec2(pixel.x,second);',
+'  vec4 a0=texelFetch(uInput0,c0,0);vec4 b0=texelFetch(uInput0,c1,0);',
+'  vec4 a1=texelFetch(uInput1,c0,0);vec4 b1=texelFetch(uInput1,c1,0);',
+'  float angle=6.283185307179586*float(j)/float(span);vec2 w=vec2(cos(angle),sin(angle));',
+'  vec2 p00=cmul(w,b0.xy);vec2 p01=cmul(w,b0.zw);',
+'  vec2 p10=cmul(w,b1.xy);vec2 p11=cmul(w,b1.zw);',
+'  if(within>=halfSpan){p00=-p00;p01=-p01;p10=-p10;p11=-p11;}',
+'  out0=vec4(a0.xy+p00,a0.zw+p01);out1=vec4(a1.xy+p10,a1.zw+p11);return;',
+' }',
+' float scale=1.0/float(uN*uN);',
+' out0=texelFetch(uInput0,pixel,0)*scale;out1=texelFetch(uInput1,pixel,0)*scale;',
+'}'
+].join('\n');
+
+const EVOLVE_MRT_FRAGMENT_SHADER = [
+'precision highp float;',
+'precision highp int;',
+'uniform sampler2D uH0;',
+'uniform int uN;',
+'uniform float uLength;',
+'uniform float uTime;',
+'uniform float uGravity;',
+'uniform float uChoppiness;',
+'layout(location=0) out vec4 outHX;',
+'layout(location=1) out vec4 outZ;',
+'void main(){',
+' ivec2 p=ivec2(gl_FragCoord.xy);int x=p.x;int y=p.y;',
+' float ix=x<=uN/2?float(x):float(x-uN);float iy=y<=uN/2?float(y):float(y-uN);',
+' float dk=6.283185307179586/uLength;float kx=ix*dk;float ky=iy*dk;float k=length(vec2(kx,ky));',
+' if(k<0.0000001){outHX=vec4(0.0);outZ=vec4(0.0);return;}',
+' ivec2 mirror=ivec2((uN-x)%uN,(uN-y)%uN);',
+' vec2 h=texelFetch(uH0,p,0).xy;vec2 hm=texelFetch(uH0,mirror,0).xy;hm.y=-hm.y;',
+' float phase=sqrt(uGravity*k)*uTime;vec2 forward=vec2(cos(phase),sin(phase));vec2 backward=vec2(cos(phase),-sin(phase));',
+' vec2 H=vec2(h.x*forward.x-h.y*forward.y,h.x*forward.y+h.y*forward.x)+vec2(hm.x*backward.x-hm.y*backward.y,hm.x*backward.y+hm.y*backward.x);',
+' vec2 minusI=vec2(H.y,-H.x);float dispKx=x==uN/2?0.0:kx;float dispKy=y==uN/2?0.0:ky;',
+' vec2 Dx=minusI*(-dispKx/k*uChoppiness);vec2 Dz=minusI*(-dispKy/k*uChoppiness);',
+' outHX=vec4(H,Dx);outZ=vec4(Dz,0.0,0.0);',
+'}'
+].join('\n');
+
+/** JONSWAP spectral ocean: two packed complex fields transformed together through WebGL2 MRT. */
 export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
   if(!renderer?.capabilities?.isWebGL2)throw new Error('WebGL2 renderer required');
   if(!renderer.extensions.has('EXT_color_buffer_float'))throw new Error('EXT_color_buffer_float is required');
+  if(!renderer.extensions.has('EXT_draw_buffers_indexed') && renderer.capabilities.maxTextures < 2)throw new Error('WebGL2 MRT is unavailable');
   if(!isValidGrid(n))throw new RangeError('WebGL2 spectral grid must be a power of two from 8 to 512');
   const o={length:256,windSpeed:10,windDirection:[1,0],fetch:50000,gamma:3.3,alpha:.0081,gravity:9.81,directionalSpread:8,amplitude:1,choppiness:.85,seed:0x4f434541,...options};
-  const {texture:h0,h0Data}=createH0Texture(n,o),frequencyHX=makeTarget(n),frequencyZ=makeTarget(n),spatialHX=makeTarget(n),spatialZ=makeTarget(n);
+  const {texture:h0,h0Data}=createH0Texture(n,o);
+  const frequency=makeMrtTarget(n),spatial=makeMrtTarget(n),ping=makeMrtTarget(n),pong=makeMrtTarget(n);
   const linearFiltering=renderer.extensions.has('OES_texture_float_linear');
-  if(linearFiltering)for(const target of [spatialHX,spatialZ]){
-    target.texture.minFilter=THREE.LinearFilter;target.texture.magFilter=THREE.LinearFilter;target.texture.needsUpdate=true;
+  if(linearFiltering)for(const texture of spatial.textures){
+    texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
   }
-  const evolve=makeFullscreen(renderer,EVOLVE_FRAGMENT_SHADER,{
-    uH0:{value:h0},uN:{value:n},uLength:{value:o.length},uTime:{value:0},uGravity:{value:o.gravity},uChoppiness:{value:o.choppiness},uMode:{value:0},
+  const evolve=makeFullscreen(renderer,EVOLVE_MRT_FRAGMENT_SHADER,{
+    uH0:{value:h0},uN:{value:n},uLength:{value:o.length},uTime:{value:0},uGravity:{value:o.gravity},uChoppiness:{value:o.choppiness},
   });
-  const fft=createWebGL2PackedFFT(renderer,n);
+  const fft=makeFullscreen(renderer,FFT_MRT_FRAGMENT_SHADER,{
+    uInput0:{value:null},uInput1:{value:null},uN:{value:n},uAxis:{value:0},uStage:{value:0},uMode:{value:0},
+  });
   let disposed=false,updates=0,lastTime=null,cpuFields=null;
-  function update(time) {
-    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
-    if(!Number.isFinite(time))throw new RangeError('simulation time must be finite');
-    evolve.material.uniforms.uTime.value=time;
-    evolve.material.uniforms.uMode.value=0;renderToTarget(renderer,evolve,frequencyHX);
-    evolve.material.uniforms.uMode.value=1;renderToTarget(renderer,evolve,frequencyZ);
-    fft.transform(frequencyHX.texture,spatialHX,{inverse:true});
-    fft.transform(frequencyZ.texture,spatialZ,{inverse:true});
-    lastTime=time;updates++;
-    return {time,updates};
+  function draw(input,target,mode,axis,stage){
+    const uniforms=fft.material.uniforms;
+    uniforms.uInput0.value=input.textures[0];uniforms.uInput1.value=input.textures[1];
+    uniforms.uMode.value=mode;uniforms.uAxis.value=axis;uniforms.uStage.value=stage;
+    renderToTarget(renderer,fft,target);
   }
-  function decodeReadback(hx,z) {
+  function transform(input,output){
+    let current=ping,other=pong;
+    draw(input,current,0,0,0);
+    for(let stage=0;stage<Math.log2(n);stage++){draw(current,other,1,0,stage);[current,other]=[other,current];}
+    draw(current,other,0,1,0);[current,other]=[other,current];
+    for(let stage=0;stage<Math.log2(n);stage++){draw(current,other,1,1,stage);[current,other]=[other,current];}
+    draw(current,output,2,0,0);
+  }
+  function decodeReadback(hx,z){
     const height=new Float32Array(n*n*2),displacementX=new Float32Array(n*n*2),displacementZ=new Float32Array(n*n*2);
     for(let i=0;i<n*n;i++){
       height[i*2]=hx[i*4];height[i*2+1]=hx[i*4+1];
       displacementX[i*2]=hx[i*4+2];displacementX[i*2+1]=hx[i*4+3];
       displacementZ[i*2]=z[i*4];displacementZ[i*2+1]=z[i*4+1];
     }
-    cpuFields={height,displacementX,displacementZ};
-    return cpuFields;
+    cpuFields={height,displacementX,displacementZ};return cpuFields;
   }
-  function readback() {
+  function readback(){
     if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
     const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
-    renderer.readRenderTargetPixels(spatialHX,0,0,n,n,hx);
-    renderer.readRenderTargetPixels(spatialZ,0,0,n,n,z);
+    renderer.readRenderTargetPixels(spatial,0,0,n,n,hx,0,0);
+    renderer.readRenderTargetPixels(spatial,0,0,n,n,z,0,1);
     return decodeReadback(hx,z);
   }
-  async function readbackAsync() {
+  async function readbackAsync(){
     if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
     if(typeof renderer.readRenderTargetPixelsAsync!=='function')throw new Error('Asynchronous WebGL2 readback is unavailable');
     const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
     await Promise.all([
-      renderer.readRenderTargetPixelsAsync(spatialHX,0,0,n,n,hx),
-      renderer.readRenderTargetPixelsAsync(spatialZ,0,0,n,n,z),
+      renderer.readRenderTargetPixelsAsync(spatial,0,0,n,n,hx,undefined,0),
+      renderer.readRenderTargetPixelsAsync(spatial,0,0,n,n,z,undefined,1),
     ]);
     return decodeReadback(hx,z);
   }
-  function setWind(windSpeed,windDirection,choppiness=o.choppiness) {
+  function setWind(windSpeed,windDirection,choppiness=o.choppiness){
     if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
     const nextDirection=[windDirection[0],windDirection[1]],length=Math.hypot(...nextDirection);
     if(!Number.isFinite(windSpeed)||windSpeed<=0||!Number.isFinite(length)||length<1e-8||!Number.isFinite(choppiness)||choppiness<0)throw new RangeError('invalid spectral wind settings');
@@ -223,26 +308,30 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
   }
   return {
     size:n,length:o.length,linearFiltering,
-    heightTexture:spatialHX.texture,displacementXTexture:spatialHX.texture,displacementZTexture:spatialZ.texture,
-    update,readback,readbackAsync,setWind,
-    reference(time){return computeSpectralSpatialFields(h0Data,n,time,o);},
-    sample(x,z) {
-      if(!cpuFields)throw new Error('Call readback() before CPU sampling');
-      return {
-        height:samplePeriodicSpectralField(cpuFields.height,n,x,z,o.length),
-        displacementX:samplePeriodicSpectralField(cpuFields.displacementX,n,x,z,o.length),
-        displacementZ:samplePeriodicSpectralField(cpuFields.displacementZ,n,x,z,o.length),
-      };
+    heightTexture:spatial.textures[0],displacementXTexture:spatial.textures[0],displacementZTexture:spatial.textures[1],
+    update(time){
+      if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+      if(!Number.isFinite(time))throw new RangeError('simulation time must be finite');
+      evolve.material.uniforms.uTime.value=time;renderToTarget(renderer,evolve,frequency);transform(frequency,spatial);
+      lastTime=time;updates++;return {time,updates};
     },
-    diagnostics() {
+    setWind,readback,readbackAsync,
+    reference(time){return computeSpectralSpatialFields(h0Data,n,time,o);},
+    sample(x,z){
+      if(!cpuFields)throw new Error('Call readback() before CPU sampling');
+      return {height:samplePeriodicSpectralField(cpuFields.height,n,x,z,o.length),displacementX:samplePeriodicSpectralField(cpuFields.displacementX,n,x,z,o.length),displacementZ:samplePeriodicSpectralField(cpuFields.displacementZ,n,x,z,o.length)};
+    },
+    diagnostics(){
+      const passesPerTransform=2*Math.log2(n)+3;
       return {size:n,length:o.length,windSpeed:o.windSpeed,updates,lastTime,gpuTextures:true,linearFiltering,
         packedFields:['height(RG)','displacementX(BA)','displacementZ(RG)'],
-        drawCallsPerUpdate:2+2*fft.diagnostics().passesPerTransform,
-        fft:fft.diagnostics(),cpuSamplingBridge:'async readRenderTargetPixelsAsync; sync readback retained for QA'};
+        drawCallsPerUpdate:1+passesPerTransform,
+        fft:{size:n,passesPerTransform,packedComplexFields:2,backend:'WebGL2 RGBA32F MRT radix-2 DIT ping-pong'},
+        cpuSamplingBridge:'async readRenderTargetPixelsAsync; sync readback retained for QA'};
     },
-    dispose() {
-      if(disposed)return;disposed=true;h0.dispose();frequencyHX.dispose();frequencyZ.dispose();spatialHX.dispose();spatialZ.dispose();
-      fft.dispose();evolve.material.dispose();evolve.geometry.dispose();cpuFields=null;
+    dispose(){
+      if(disposed)return;disposed=true;h0.dispose();frequency.dispose();spatial.dispose();ping.dispose();pong.dispose();
+      evolve.material.dispose();evolve.geometry.dispose();fft.material.dispose();fft.geometry.dispose();cpuFields=null;
     },
   };
 }
