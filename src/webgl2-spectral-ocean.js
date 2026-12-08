@@ -15,7 +15,7 @@ const FFT_FRAGMENT_SHADER = [
 'uniform int uStage;',
 'uniform int uMode;',
 'uniform int uInverse;',
-'out vec4 gl_FragColor;',
+
 'int reverseBits(int value,int bits){int x=value;int result=0;for(int i=0;i<bits;i++){result=(result<<1)|(x&1);x>>=1;}return result;}',
 'vec2 cmul(vec2 a,vec2 b){return vec2(a.x*b.x-a.y*b.y,a.x*b.y+a.y*b.x);}',
 'void main(){',
@@ -49,7 +49,7 @@ const EVOLVE_FRAGMENT_SHADER = [
 'uniform float uGravity;',
 'uniform float uChoppiness;',
 'uniform int uMode;',
-'out vec4 gl_FragColor;',
+
 'void main(){',
 ' ivec2 p=ivec2(gl_FragCoord.xy);int x=p.x;int y=p.y;',
 ' float ix=x<=uN/2?float(x):float(x-uN);float iy=y<=uN/2?float(y):float(y-uN);',
@@ -177,7 +177,7 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
     evolve.material.uniforms.uMode.value=1;renderToTarget(renderer,evolve,frequencyZ);
     fft.transform(frequencyHX.texture,spatialHX,{inverse:true});
     fft.transform(frequencyZ.texture,spatialZ,{inverse:true});
-    lastTime=time;updates++;cpuFields=null;
+    lastTime=time;updates++;
     return {time,updates};
   }
   function decodeReadback(hx,z) {
