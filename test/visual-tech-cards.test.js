@@ -12,3 +12,13 @@ test('unique revision-pinned cards without unsupported readiness claims',()=>{
   if(c.stage!=='integrated') assert.equal(c.readyToUse,false)
  }
 })
+test('research is independent from permission to distribute an implementation',()=>{
+ for(const c of data.cards){
+  assert.equal(c.researchBlockedByLicense,false)
+  assert.ok(c.absorptionRoutes.includes('independent-implementation'))
+  if(c.readyToUse){
+   assert.notEqual(c.releaseRoute,'undecided')
+   assert.ok(c.implementationEvidence)
+  }
+ }
+})

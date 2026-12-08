@@ -19,7 +19,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "water.fft",
@@ -38,7 +45,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vegetation.scan-atlas",
@@ -57,7 +71,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "asset.coastal",
@@ -76,7 +97,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vegetation.canopy",
@@ -95,7 +123,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "terrain.erosion",
@@ -113,7 +148,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vegetation.impostor",
@@ -132,7 +174,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vegetation.leaf-mesh",
@@ -151,7 +200,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vegetation.parametric-tree",
@@ -170,7 +226,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "style.painterly",
@@ -189,7 +252,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "style.surface-brushwork",
@@ -208,7 +278,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "weather.collision-rain",
@@ -227,7 +304,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "lighting.cinematic-grade",
@@ -246,7 +330,14 @@
       "target": "all",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "sky.cloud-material",
@@ -265,7 +356,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "terrain.glsl-studies",
@@ -283,7 +381,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "water.glsl-studies",
@@ -301,7 +406,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "material.weathering",
@@ -319,7 +431,14 @@
       "target": "all",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vfx.volumes",
@@ -337,7 +456,14 @@
       "target": "all",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vfx.stylized",
@@ -355,7 +481,14 @@
       "target": "all",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "vfx.particle-morph",
@@ -373,7 +506,14 @@
       "target": "all",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     },
     {
       "id": "terrain.shader-lab",
@@ -391,7 +531,14 @@
       "target": "tidebound",
       "runtimeEvidence": null,
       "adapter": null,
-      "readyToUse": false
+      "readyToUse": false,
+      "absorptionRoutes": [
+        "reuse-with-permission",
+        "independent-implementation"
+      ],
+      "researchBlockedByLicense": false,
+      "releaseRoute": "undecided",
+      "implementationEvidence": null
     }
   ]
 }
