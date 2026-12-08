@@ -45,3 +45,7 @@ GFC commit b5dc465 contains the independent modules and an RTX 5070 Ti lab scene
 ### High-end FFT backend
 
 The existing Gerstner sampler remains the WebGL2 baseline. A future FFT ocean must be capability-gated on a real hardware WebGPU adapter, with no SwiftShader accepted as GPU validation. Keep the 2D FFT kernel renderer-independent; add the spectral evolution and GPU-resident height/displacement textures as separate layers. Do not read back the FFT field to CPU per frame. If WebGPU is unavailable, fall back to the existing Gerstner path without changing boat physics or gameplay state.
+
+### JONSWAP spectral ocean
+
+The independent lab now adds a directional JONSWAP spectrum, time-evolved H(k,t), horizontal displacement spectra and three GPU-resident inverse FFT outputs. A WebGPU vertex shader consumes the height buffer directly. This is a validated high-end research path only; Tidebound's current Three.js WebGL2 renderer cannot bind WebGPU storage buffers. The next compatibility task is a WebGL2 texture-backed FFT path and a shared CPU sampling bridge. Keep Gerstner as the production baseline until all vessel, coast, fauna and low-tier regression gates pass.

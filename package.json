@@ -17,7 +17,8 @@
     "./buoyancy-rig": "./src/buoyancy-rig.js",
     "./shore-breaker": "./src/shore-breaker.js",
     "./underwater-optics": "./src/underwater-optics.js",
-    "./webgpu-fft": "./src/webgpu-fft.js"
+    "./webgpu-fft": "./src/webgpu-fft.js",
+    "./spectral-ocean": "./src/spectral-ocean.js"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",

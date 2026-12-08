@@ -65,3 +65,5 @@ See docs/RESEARCH-20261208-BUOYANCY-SURF.md; both adapters remain unintegrated u
 - gamefoundry-components/underwater-optics: RGB Beer-Lambert attenuation, single-scatter approximation, animated world-space caustics and a smooth surface-crossing mix. This is a low-cost shader building block, not a complete volumetric underwater postprocess.
 
 - gamefoundry-components/webgpu-fft: renderer-independent 2D radix-2 DIT complex FFT compute kernel for WebGPU. It passed real NVIDIA Turing WebGPU compute on GTX 1650 at 128²–1024² with a maximum inverse round-trip error of 1.79e-6. It is not yet a full spectral-ocean backend; keep Gerstner as the WebGL2 fallback.
+
+- gamefoundry-components/spectral-ocean: directional JONSWAP H0 spectrum, deep-water time evolution, horizontal displacement and three GPU-resident inverse FFT fields. WebGPU lab only; not yet a drop-in replacement for a WebGL2 renderer.

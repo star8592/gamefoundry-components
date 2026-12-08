@@ -70,3 +70,10 @@ RTX 5070 Ti 与 GTX 1650 4GB / Chrome / ANGLE Vulkan / 1280×720 双机独立组
 - water.fft-radix2-webgpu：独立 radix-2 DIT 2D 复数 FFT，显式 bit reversal，水平/垂直蝶形，双 storage buffer ping-pong，逆变换归一化。提供 GPUDevice API 与 CPU reference。
 - 注意它不是 Stockham，也不是完整海洋频谱；还需要 JONSWAP/Phillips 谱演化、多级联、GPU 高度/位移输出。原 water.fft 仍保持 source-verified。
 - WebGPU 必须通过真实硬件 adapter 验收；SwiftShader 不算 GPU 证据。WebGL2 Gerstner 保留为兼容回退。
+
+### JONSWAP 频谱海洋
+
+- water.spectral-jonswap-webgpu：方向性 JONSWAP 风浪谱、H0(k) 随时间演化、深水色散关系、海面高度与 X/Z 水平位移三个频域场、三路 GPU 逆 FFT。
+- 输出留在 WebGPU storage buffer，WebGPU 顶点着色器直接采样高度；CPU readback 仅用于验收。
+- Nyquist 奇位移分量归零，保持 Hermitian 对称，避免 IFFT 出现虚部残差。
+- 目前是独立高端实验室路径；Tidebound 正式版仍使用 WebGL2 Gerstner。下一步必须研发 WebGL2 texture FFT 适配器，不能直接混绑 WebGPU buffer。

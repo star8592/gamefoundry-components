@@ -40,3 +40,4 @@ export {createBuoyancyRig,createHullProbeLayout} from './buoyancy-rig.js';
 export {solveShoreWaveNumber,shoreGroupVelocity,evaluateShoreBreaker,createShoreBreakerUniforms,SHORE_BREAKER_GLSL} from './shore-breaker.js';
 export {UNDERWATER_PRESETS,evaluateUnderwaterAttenuation,evaluateUnderwaterMix,evaluateUnderwaterCaustic,UNDERWATER_GLSL,createUnderwaterUniforms} from './underwater-optics.js';
 export {fft2DReference,WEBGPU_FFT_WGSL,createWebGPUFFT} from './webgpu-fft.js';
+export {jonswapFrequencyDensity,createJonswapSpectrum,evolveJonswapSpectrum,computeSpectralSpatialFields,WEBGPU_SPECTRAL_EVOLUTION_WGSL,createWebGPUSpectralOcean} from './spectral-ocean.js';

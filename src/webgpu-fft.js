@@ -184,9 +184,37 @@ export async function createWebGPUFFT(device, n = 128) {
     return output;
   }
 
+  async function transformToBuffer(inputBuffer, outputBuffer, { inverse = false } = {}) {
+    if (disposed) throw new Error('WebGPUFFT is disposed');
+    if (!inputBuffer || !outputBuffer || inputBuffer === outputBuffer ||
+        inputBuffer.size < byteSize || outputBuffer.size < byteSize) {
+      throw new TypeError('FFT source and destination GPU buffers must be distinct and at least N*N complex pairs');
+    }
+    const inverseFlag = inverse ? 1 : 0;
+    for (const pass of passes) {
+      device.queue.writeBuffer(pass.params, 0, new Uint32Array([
+        n, pass.axis, pass.stage, pass.mode, inverseFlag, 0, 0, 0,
+      ]));
+    }
+    const encoder = device.createCommandEncoder({ label: 'GFC FFT buffer transform' });
+    encoder.copyBufferToBuffer(inputBuffer, 0, buffers[0], 0, byteSize);
+    for (const pass of passes) {
+      const compute = encoder.beginComputePass();
+      compute.setPipeline(pipeline);
+      compute.setBindGroup(0, pass.bindGroup);
+      compute.dispatchWorkgroups(Math.ceil(total / 64));
+      compute.end();
+    }
+    encoder.copyBufferToBuffer(buffers[outputIndex], 0, outputBuffer, 0, byteSize);
+    device.queue.submit([encoder.finish()]);
+    await device.queue.onSubmittedWorkDone();
+    return outputBuffer;
+  }
+
   return {
     size: n,
     transform,
+    transformToBuffer,
     diagnostics() {
       return { size: n, complexSamples: total, passesPerTransform: passes.length, workgroupSize: 64, bufferBytes: byteSize, backend: 'WebGPU radix-2 DIT ping-pong' };
     },
