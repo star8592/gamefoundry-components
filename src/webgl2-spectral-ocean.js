@@ -176,11 +176,7 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
     lastTime=time;updates++;cpuFields=null;
     return {time,updates};
   }
-  function readback() {
-    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
-    const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
-    renderer.readRenderTargetPixels(spatialHX,0,0,n,n,hx);
-    renderer.readRenderTargetPixels(spatialZ,0,0,n,n,z);
+  function decodeReadback(hx,z) {
     const height=new Float32Array(n*n*2),displacementX=new Float32Array(n*n*2),displacementZ=new Float32Array(n*n*2);
     for(let i=0;i<n*n;i++){
       height[i*2]=hx[i*4];height[i*2+1]=hx[i*4+1];
@@ -190,10 +186,41 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
     cpuFields={height,displacementX,displacementZ};
     return cpuFields;
   }
+  function readback() {
+    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+    const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
+    renderer.readRenderTargetPixels(spatialHX,0,0,n,n,hx);
+    renderer.readRenderTargetPixels(spatialZ,0,0,n,n,z);
+    return decodeReadback(hx,z);
+  }
+  async function readbackAsync() {
+    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+    if(typeof renderer.readRenderTargetPixelsAsync!=='function')throw new Error('Asynchronous WebGL2 readback is unavailable');
+    const hx=new Float32Array(n*n*4),z=new Float32Array(n*n*4);
+    await Promise.all([
+      renderer.readRenderTargetPixelsAsync(spatialHX,0,0,n,n,hx),
+      renderer.readRenderTargetPixelsAsync(spatialZ,0,0,n,n,z),
+    ]);
+    return decodeReadback(hx,z);
+  }
+  function setWind(windSpeed,windDirection,choppiness=o.choppiness) {
+    if(disposed)throw new Error('WebGL2 spectral ocean is disposed');
+    const nextDirection=[windDirection[0],windDirection[1]],length=Math.hypot(...nextDirection);
+    if(!Number.isFinite(windSpeed)||windSpeed<=0||!Number.isFinite(length)||length<1e-8||!Number.isFinite(choppiness)||choppiness<0)throw new RangeError('invalid spectral wind settings');
+    nextDirection[0]/=length;nextDirection[1]/=length;
+    const spectrum=createJonswapSpectrum(n,{...o,windSpeed,windDirection:nextDirection,choppiness});
+    const rgba=h0.image.data;
+    for(let i=0;i<n*n;i++){
+      h0Data[i*2]=spectrum[i*2];h0Data[i*2+1]=spectrum[i*2+1];
+      rgba[i*4]=spectrum[i*2];rgba[i*4+1]=spectrum[i*2+1];
+    }
+    h0.needsUpdate=true;o.windSpeed=windSpeed;o.windDirection=nextDirection;o.choppiness=choppiness;
+    evolve.material.uniforms.uChoppiness.value=choppiness;cpuFields=null;
+  }
   return {
     size:n,length:o.length,
     heightTexture:spatialHX.texture,displacementXTexture:spatialHX.texture,displacementZTexture:spatialZ.texture,
-    update,readback,
+    update,readback,readbackAsync,setWind,
     reference(time){return computeSpectralSpatialFields(h0Data,n,time,o);},
     sample(x,z) {
       if(!cpuFields)throw new Error('Call readback() before CPU sampling');
@@ -207,7 +234,7 @@ export function createWebGL2SpectralOcean(renderer,n=128,options={}) {
       return {size:n,length:o.length,windSpeed:o.windSpeed,updates,lastTime,gpuTextures:true,
         packedFields:['height(RG)','displacementX(BA)','displacementZ(RG)'],
         drawCallsPerUpdate:2+2*fft.diagnostics().passesPerTransform,
-        fft:fft.diagnostics(),cpuSamplingBridge:'readRenderTargetPixels; opt-in'};
+        fft:fft.diagnostics(),cpuSamplingBridge:'async readRenderTargetPixelsAsync; sync readback retained for QA'};
     },
     dispose() {
       if(disposed)return;disposed=true;h0.dispose();frequencyHX.dispose();frequencyZ.dispose();spatialHX.dispose();spatialZ.dispose();
