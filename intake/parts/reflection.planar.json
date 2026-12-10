@@ -1,0 +1,95 @@
+{
+  "part_id": "reflection.planar",
+  "name": "Planar reflection / 平面反射",
+  "summary_en": "Mirrored camera with oblique clipping and HDR render target.",
+  "summary_zh": "镜像相机、斜裁剪平面和HDR反射目标。",
+  "category": "lighting/reflection",
+  "tags": [
+    "mirror",
+    "wet-floor"
+  ],
+  "author": "three.js contributors",
+  "source": "https://github.com/mrdoob/three.js/blob/0de0346de82a0d01923ffeb27f33240ad8b4863f/examples/jsm/objects/Reflector.js",
+  "source_revision": "0de0346de82a0d01923ffeb27f33240ad8b4863f",
+  "publication_time": "2026-11-27T10:57:38Z (source commit)",
+  "collected": "2026-12-09",
+  "source_package": "three@0.185.1",
+  "installed_source_sha256": "57836df976f02a474b2dcfbb6609bca8bde0ccc6e77159ad8e418fa11c065d3b",
+  "source_revision_equivalence": "not-verified",
+  "code_license": "MIT",
+  "asset_license": "no external assets; procedural test geometry",
+  "attribution": "three.js authors; retain dependency MIT notice",
+  "api": "createPlanarReflection",
+  "schema": {
+    "width": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 8,
+      "unit": "scene units"
+    },
+    "height": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 8,
+      "unit": "scene units"
+    },
+    "resolution": {
+      "enum": [
+        256,
+        512,
+        1024
+      ],
+      "default": 512,
+      "unit": "pixels"
+    },
+    "samples": {
+      "enum": [
+        0,
+        4
+      ],
+      "default": 0
+    },
+    "clipBias": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 0.05,
+      "default": 0.003
+    },
+    "scene": {
+      "type": "Three.Scene"
+    },
+    "color": {
+      "default": 10066329
+    }
+  },
+  "output": "object, dispose()",
+  "backend": "WebGL2",
+  "dependencies": [
+    "three@0.185.1"
+  ],
+  "demo": "reflector.html",
+  "evidence": [
+    "evidence/reflector-review.json",
+    "evidence/reflector-256.jpg",
+    "evidence/reflector-512.jpg",
+    "evidence/reflector-1024.jpg"
+  ],
+  "performance": "960x720, RTX 5070 Ti ANGLE Vulkan, cumulative FPS; not isolated comparative benchmark",
+  "compatibility": {
+    "WebGL2": "reproduced",
+    "WebGPU": "not-verified",
+    "mobile": "not-verified"
+  },
+  "limitations": [
+    "flat surfaces only",
+    "extra scene render",
+    "no roughness blur",
+    "MSAA 4 not browser-tested"
+  ],
+  "difference": "new independent reflection capability; not replacement for water optics",
+  "state": "reproduced",
+  "human_approval": null,
+  "video_timecodes": "not-applicable",
+  "implementation": "src/reflector.js",
+  "implementation_version": "0.1.0 candidate"
+}

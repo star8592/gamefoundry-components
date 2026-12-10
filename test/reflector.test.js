@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {Scene} from 'three';import {createPlanarReflection} from '../src/reflector.js';
+test('reflection lifecycle and target dimensions',()=>{const scene=new Scene();const p=createPlanarReflection({scene,resolution:256});assert.equal(p.object.parent,scene);assert.equal(p.object.getRenderTarget().width,256);let n=0;p.object.geometry.addEventListener('dispose',()=>n++);p.dispose();p.dispose();assert.equal(n,1);assert.equal(scene.children.length,0)});
+test('reject invalid options',()=>{assert.throws(()=>createPlanarReflection({scene:new Scene(),resolution:3}));assert.throws(()=>createPlanarReflection({scene:new Scene(),width:0}))});
