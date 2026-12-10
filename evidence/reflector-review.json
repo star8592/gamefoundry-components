@@ -1,0 +1,23 @@
+{
+  "256": {
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "frames": 132,
+    "resolution": 256,
+    "fps": 56.89655172413793,
+    "consoleErrors": []
+  },
+  "512": {
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "frames": 256,
+    "resolution": 512,
+    "fps": 58.36620232144441,
+    "consoleErrors": []
+  },
+  "1024": {
+    "gpu": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA NVIDIA GeForce RTX 5070 Ti (0x00002C05)), NVIDIA)",
+    "frames": 380,
+    "resolution": 1024,
+    "fps": 58.89007702213058,
+    "consoleErrors": []
+  }
+}

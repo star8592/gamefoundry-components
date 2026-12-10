@@ -47,3 +47,7 @@ Promote components by actual visual comparisons, independent loading, compositio
 - Other intake sources are candidates, not bundled code.
 
 MIT for GFC's original code; dependencies retain their own notices.
+
+## Planar reflection candidate
+
+Use `createPlanarReflection({scene,width:8,height:8,resolution:512})`; rotate the returned object as needed and call dispose when removing it. See [live lab](reflector.html) and [evidence card](intake/parts/reflection.planar.json). WebGL2 only; human review pending.
